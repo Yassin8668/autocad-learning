@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اتوکد از صفر | AutoCAD — نقشه‌کشی قدم‌به‌قدم</title>
+<meta name="description" content="با این سایت می‌تونی اتوکد یاد بگیری؛ رودمپ شش‌مرحله‌ای از رابط کاربری و ترسیم پایه تا نقشه‌کشی کاربردی و سه‌بعدی، با ثبت پیشرفت هر روز.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A111E; --bg2:#0E1830; --panel:#111E36; --panel2:#152642;
+  --ink:#E8EEF7; --muted:#93A5BF; --faint:#5E7191;
+  --cyan:#38BDF8; --cyan-deep:#0284C7; --cyan-soft:rgba(56,189,248,.13);
+  --amber:#F5B544; --amber-soft:rgba(245,181,68,.13);
+  --green:#4ADE80; --red:#F87171;
+  --line:rgba(120,160,220,.18); --radius:18px;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0; color:var(--ink); font-family:"Vazirmatn",Tahoma,system-ui,sans-serif;
+  line-height:1.85; font-size:16px;
+  background:
+    linear-gradient(rgba(80,140,220,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(80,140,220,.055) 1px, transparent 1px),
+    linear-gradient(rgba(80,140,220,.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(80,140,220,.11) 1px, transparent 1px),
+    radial-gradient(1100px 600px at 85% -10%, #16305C 0%, transparent 60%),
+    var(--bg);
+  background-size:24px 24px,24px 24px,120px 120px,120px 120px,auto,auto;}
+a{color:var(--cyan); text-decoration:none}
+button{font-family:inherit; cursor:pointer}
+.wrap{max-width:780px; margin:0 auto; padding:0 16px 116px}
+[hidden]{display:none !important}
+.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace; direction:ltr; unicode-bidi:embed}
+
+/* header */
+header{padding:30px 0 4px; text-align:center}
+.logo{display:inline-flex; align-items:center; gap:13px}
+.logo svg{width:50px; height:50px}
+.logo .name{font-size:33px; font-weight:800; line-height:1.15; text-align:right}
+.logo .latin{font-size:12.5px; letter-spacing:5px; color:var(--amber); font-weight:700; direction:ltr; text-align:right}
+.tagline{color:var(--muted); margin:4px 0 0; font-size:15px}
+.sync{font-size:12px; color:var(--faint); margin-top:8px; display:flex; align-items:center; justify-content:center; gap:6px}
+.sync .dot{width:8px; height:8px; border-radius:50%; background:var(--green)}
+
+/* login */
+#login{position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:20px;
+  background:
+    linear-gradient(rgba(80,140,220,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(80,140,220,.07) 1px, transparent 1px),
+    radial-gradient(900px 520px at 80% -10%, #17345F 0%, transparent 60%), var(--bg);
+  background-size:24px 24px,24px 24px,auto,auto}
+.login-card{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line);
+  border-radius:26px; box-shadow:var(--shadow); padding:34px 26px; width:100%; max-width:400px;
+  text-align:center; animation:rise .5s ease both}
+.login-card h1{margin:10px 0 2px; font-size:29px}
+.login-card p{color:var(--muted); margin:0 0 20px; font-size:14px}
+.field{text-align:right; margin-bottom:14px}
+.field label{display:block; font-size:13px; font-weight:700; color:var(--cyan); margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%; padding:12px 14px; border:1.5px solid var(--line);
+  border-radius:14px; background:rgba(6,12,24,.55); font-family:inherit; font-size:16px; color:var(--ink);
+  outline:none; transition:border-color .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan)}
+.field select option{background:var(--panel); color:var(--ink)}
+.field input.pin{letter-spacing:8px; text-align:center; font-size:20px; direction:ltr}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:none;
+  background:linear-gradient(180deg,#0EA5E9,#0369A1); color:#fff; font-weight:700; font-size:16px;
+  padding:13px 26px; border-radius:15px; transition:transform .15s, filter .2s; width:100%}
+.btn:active{transform:scale(.98)}
+.btn.amber{background:linear-gradient(180deg,#F59E0B,#B45309)}
+.btn.ghost{background:transparent; color:var(--cyan); border:1.5px solid rgba(56,189,248,.5);
+  width:auto; padding:9px 18px; font-size:14px}
+.login-err{color:var(--red); font-size:13px; min-height:22px; margin-top:10px}
+.login-note{font-size:12px; color:var(--faint); margin-top:6px}
+
+/* tabs */
+nav.tabs{position:fixed; bottom:0; right:0; left:0; z-index:40;
+  background:rgba(10,17,30,.92); backdrop-filter:blur(12px);
+  border-top:1px solid var(--line); padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+nav.tabs .inner{max-width:780px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:4px}
+nav.tabs button{background:none; border:none; border-radius:14px; padding:7px 2px 5px;
+  color:var(--muted); font-size:12.5px; font-weight:500; display:flex; flex-direction:column;
+  align-items:center; gap:2px; transition:background .2s,color .2s}
+nav.tabs button svg{width:23px; height:23px}
+nav.tabs button.active{color:var(--cyan); background:var(--cyan-soft); font-weight:800}
+section.page{display:none; animation:fade .35s ease both}
+section.page.active{display:block}
+@keyframes fade{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+@keyframes rise{from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:none}}
+
+/* cards */
+.card{background:linear-gradient(180deg,rgba(26,45,78,.75),rgba(17,30,54,.85));
+  border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);
+  padding:20px; margin:16px 0}
+h2.sec{font-size:20px; margin:28px 4px 4px; display:flex; align-items:center; gap:10px}
+h2.sec .n{display:inline-flex; width:31px; height:31px; border-radius:9px; background:var(--cyan-soft);
+  border:1px solid rgba(56,189,248,.4); color:var(--cyan); align-items:center; justify-content:center;
+  font-size:15px; font-weight:800; flex:none}
+.sec-sub{color:var(--muted); font-size:14px; margin:0 45px 6px}
+.bar{height:10px; background:rgba(90,130,190,.16); border-radius:99px; overflow:hidden}
+.bar>i{display:block; height:100%; border-radius:99px;
+  background:linear-gradient(90deg,var(--cyan-deep),var(--cyan)); transition:width .7s cubic-bezier(.22,1,.36,1)}
+.chip{display:inline-flex; align-items:center; gap:6px; background:var(--amber-soft); color:var(--amber);
+  border:1px solid rgba(245,181,68,.35); border-radius:99px; padding:3px 13px; font-size:13px; font-weight:700}
+.chip.cy{background:var(--cyan-soft); color:var(--cyan); border-color:rgba(56,189,248,.35)}
+
+/* home */
+.hello{font-size:22px; font-weight:800; margin:18px 4px 0}
+.hello-sub{color:var(--muted); margin:0 4px; font-size:14px}
+.next-card{overflow:hidden; padding:0}
+.next-blue{position:relative; height:150px; overflow:hidden;
+  background:
+    linear-gradient(rgba(90,160,240,.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(90,160,240,.14) 1px, transparent 1px),
+    linear-gradient(160deg,#12315F,#0A1B38);
+  background-size:20px 20px,20px 20px,auto}
+.next-blue svg{position:absolute; inset:0; width:100%; height:100%}
+.next-body{padding:18px 20px 20px}
+.next-body .kicker{font-size:12.5px; font-weight:800; color:var(--amber)}
+.next-body h3{margin:2px 0; font-size:21px}
+.next-body .en{color:var(--muted); font-size:13.5px; direction:ltr; text-align:right}
+.next-body p{margin:8px 0 12px; color:#C4D2E6; font-size:14.5px}
+.cmds{display:flex; flex-wrap:wrap; gap:7px; margin:10px 0}
+.cmd{background:rgba(6,12,24,.6); border:1px solid var(--line); border-radius:10px;
+  padding:4px 11px; font-size:13px; direction:ltr}
+.cmd b{color:var(--cyan); font-family:ui-monospace,Consolas,monospace; font-weight:700}
+.cmd span{color:var(--amber); font-family:ui-monospace,Consolas,monospace; font-size:12px}
+.exercise{background:var(--amber-soft); border:1px solid rgba(245,181,68,.3); border-radius:14px;
+  padding:11px 16px; font-size:14px; color:#F3D9A4; margin:12px 0}
+.exercise b{color:var(--amber)}
+.stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0}
+.stat{background:linear-gradient(180deg,rgba(26,45,78,.75),rgba(17,30,54,.85));
+  border:1px solid var(--line); border-radius:16px; padding:14px 8px; text-align:center; box-shadow:var(--shadow)}
+.stat b{display:block; font-size:24px; color:var(--cyan); line-height:1.3}
+.stat span{font-size:12.5px; color:var(--muted)}
+.note{background:var(--cyan-soft); border:1px solid rgba(56,189,248,.3); border-radius:var(--radius);
+  padding:16px 20px; margin:16px 0; font-size:14px; color:#BFE3F8}
+.note b{color:var(--cyan)}
+.res-row{display:flex; flex-direction:column; gap:10px; margin-top:12px}
+.res-row a{display:flex; justify-content:space-between; align-items:center; gap:10px;
+  background:rgba(6,12,24,.45); border:1px solid var(--line); border-radius:14px; padding:12px 16px;
+  color:var(--ink); font-size:14.5px; font-weight:600}
+.res-row a small{color:var(--muted); font-weight:400; display:block; font-size:12.5px}
+.res-row a .arr{color:var(--amber); flex:none}
+
+/* roadmap */
+.phase-head{display:flex; align-items:center; gap:12px; margin:14px 4px 2px}
+.phase-head .pct{margin-inline-start:auto; font-weight:800; color:var(--cyan)}
+.phase-bar{margin:8px 4px 14px}
+.item{background:linear-gradient(180deg,rgba(26,45,78,.7),rgba(17,30,54,.85));
+  border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);
+  padding:16px 18px; margin:12px 0; transition:border-color .25s}
+.item.done{border-color:rgba(74,222,128,.45)}
+.item .top{display:flex; align-items:flex-start; gap:10px}
+.item .num{flex:none; width:34px; height:34px; border-radius:10px; display:flex; align-items:center;
+  justify-content:center; font-weight:800; font-size:14px; color:var(--cyan);
+  background:var(--cyan-soft); border:1px solid rgba(56,189,248,.35)}
+.item.done .num{color:var(--green); background:rgba(74,222,128,.12); border-color:rgba(74,222,128,.4)}
+.item h3{margin:0; font-size:16.5px; line-height:1.55}
+.item .en{color:var(--muted); font-size:12.5px; direction:ltr; text-align:right; line-height:1.5}
+.item .learn{font-size:13.5px; color:#C4D2E6; margin:8px 0 4px}
+.item .meta{font-size:12px; color:var(--faint); margin-top:9px; display:flex; gap:14px; flex-wrap:wrap; align-items:center}
+.seg{display:flex; background:rgba(6,12,24,.55); border:1px solid var(--line); border-radius:12px; padding:3px; gap:3px; margin-top:12px}
+.seg button{flex:1; border:none; background:transparent; border-radius:9px; padding:7px 2px;
+  font-size:12.5px; color:var(--muted); font-weight:500; transition:all .2s; white-space:nowrap}
+.seg button.on{background:var(--panel2); color:var(--cyan); font-weight:800}
+.seg button.on.s2{background:var(--cyan-deep); color:#fff}
+.count-ctl{display:inline-flex; align-items:center; gap:8px}
+.count-ctl button{width:26px; height:26px; border-radius:50%; border:1.5px solid rgba(56,189,248,.5);
+  background:transparent; color:var(--cyan); font-size:16px; line-height:1;
+  display:flex; align-items:center; justify-content:center}
+.quick-mark{margin:2px 4px 0; background:none; border:1.5px dashed rgba(56,189,248,.55); color:var(--cyan);
+  border-radius:12px; padding:7px 16px; font-size:13px; font-weight:700}
+.group-head{margin:26px 4px 4px; font-size:17.5px; display:flex; align-items:center; gap:9px}
+.group-head::after{content:""; flex:1; height:1px; background:var(--line)}
+.week{margin:6px 0 2px}
+.week .row{display:flex; gap:12px; padding:8px 2px; border-bottom:1px solid var(--line); font-size:14px}
+.week .row:last-child{border-bottom:none}
+.week .day{flex:none; width:74px; font-weight:800; color:var(--cyan)}
+.week .rest{color:var(--muted)}
+
+/* log */
+.mood-row{display:flex; gap:8px}
+.mood-row button{flex:1; padding:10px 0; border-radius:14px; border:1.5px solid var(--line);
+  background:rgba(6,12,24,.45); font-size:13px; color:var(--muted); font-weight:500; transition:all .2s}
+.mood-row button.on{border-color:var(--cyan); background:var(--cyan-soft); color:var(--cyan); font-weight:800}
+.mood-row button .face{display:block; margin:0 auto 2px}
+.hist-item{display:flex; gap:12px; padding:13px 2px; border-bottom:1px solid var(--line)}
+.hist-item:last-child{border-bottom:none}
+.hist-item .d{flex:none; width:74px; text-align:center; background:var(--cyan-soft); border-radius:14px; padding:7px 2px}
+.hist-item .d b{display:block; color:var(--cyan); font-size:15px; line-height:1.4}
+.hist-item .d span{font-size:11.5px; color:var(--muted)}
+.hist-item .what{font-weight:700; font-size:14.5px}
+.hist-item .sub{font-size:12.5px; color:var(--muted)}
+.empty{text-align:center; color:var(--muted); padding:26px 10px; font-size:14px}
+
+/* progress */
+.heat{display:grid; grid-template-rows:repeat(7,1fr); grid-auto-flow:column; gap:3px; direction:ltr; margin:10px 0 4px}
+.heat i{aspect-ratio:1; border-radius:3.5px; background:rgba(90,130,190,.15)}
+.heat i.l1{background:#155E86}.heat i.l2{background:#0284C7}.heat i.l3{background:#38BDF8}.heat i.l4{background:#A5E3FF}
+.heat-legend{display:flex; align-items:center; gap:5px; font-size:11.5px; color:var(--muted); justify-content:flex-end}
+.heat-legend i{width:11px; height:11px; border-radius:3px; display:inline-block}
+.badges{display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:10px; margin-top:12px}
+.badge{text-align:center; padding:16px 6px 12px; border-radius:16px; border:1px solid var(--line);
+  background:rgba(17,30,54,.7); opacity:.42; filter:grayscale(.8); transition:all .3s}
+.badge.got{opacity:1; filter:none; border-color:rgba(245,181,68,.55);
+  background:linear-gradient(180deg,rgba(245,181,68,.12),rgba(17,30,54,.85))}
+.badge svg{width:36px; height:36px; margin:0 auto}
+.badge b{display:block; font-size:13px; margin-top:6px}
+.badge span{font-size:11px; color:var(--muted); line-height:1.6; display:block}
+footer{text-align:center; padding:34px 0 8px; color:var(--faint); font-size:13px}
+footer .ghost{margin-top:14px; font-size:12px; letter-spacing:1.5px; color:var(--faint); direction:ltr}
+.logout{margin-top:18px; text-align:center; display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
+@media (max-width:430px){ .seg button{font-size:11.5px} .logo .name{font-size:28px} }
+
+/* placement */
+#placement{position:fixed; inset:0; z-index:55; overflow-y:auto; animation:fade .4s ease both;
+  background:
+    linear-gradient(rgba(80,140,220,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(80,140,220,.06) 1px, transparent 1px), var(--bg);
+  background-size:24px 24px,24px 24px,auto}
+.place-wrap{max-width:560px; margin:0 auto; padding:34px 18px 60px}
+.place-wrap h2{font-size:26px; margin:0 0 4px; text-align:center}
+.place-wrap .place-sub{color:var(--muted); text-align:center; margin:0 0 8px; font-size:14.5px}
+.q-card{background:linear-gradient(180deg,rgba(26,45,78,.75),rgba(17,30,54,.85));
+  border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; margin:14px 0}
+.q-card h3{margin:0 0 4px; font-size:16.5px}
+.q-card .hint{color:var(--muted); font-size:12.5px; margin:0 0 10px}
+.opts{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+.opts button{border:1.5px solid var(--line); background:rgba(6,12,24,.45); border-radius:99px;
+  padding:9px 17px; font-size:14px; color:#C4D2E6; font-weight:500; transition:all .18s}
+.opts button.on{border-color:var(--cyan); background:var(--cyan-deep); color:#fff; font-weight:800}
+.place-result{text-align:center; padding:10px 4px}
+.place-result .lvl{font-size:30px; font-weight:800; color:var(--cyan); margin:8px 0 2px}
+.place-result p{color:#C4D2E6; font-size:15px}
+.place-actions{display:flex; flex-direction:column; gap:10px; margin-top:20px}
+.place-skip{display:block; margin:16px auto 0; background:none; border:none; color:var(--muted);
+  font-size:14px; text-decoration:underline; padding:8px}
+
+/* splash */
+#splash{position:fixed; inset:0; z-index:60; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; gap:14px; opacity:0; transform:scale(1.04);
+  transition:opacity .8s ease, transform .8s ease; cursor:pointer;
+  background:
+    linear-gradient(rgba(80,140,220,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(80,140,220,.07) 1px, transparent 1px),
+    radial-gradient(900px 520px at 80% -10%, #17345F 0%, transparent 60%), var(--bg);
+  background-size:24px 24px,24px 24px,auto,auto}
+#splash.show{opacity:1; transform:none}
+body.entered #app>*{animation:rise .8s ease both}
+body.entered #app>*:nth-child(2){animation-delay:.08s}
+body.entered #app>*:nth-child(3){animation-delay:.16s}
+body.entered #app>*:nth-child(4){animation-delay:.24s}
+body.entered #app>*:nth-child(5){animation-delay:.32s}
+#splash .mark{width:74px; height:74px; animation:rise 1s ease both}
+#splash .made{font-size:32px; font-weight:800; animation:rise 1s .15s ease both}
+#splash .sub{font-size:13px; color:var(--muted); animation:rise 1s .35s ease both; letter-spacing:3px}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="login-card">
+    <svg width="62" height="62" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <rect x="6" y="6" width="52" height="52" rx="4" stroke="#38BDF8" stroke-width="2.5"/>
+      <circle cx="32" cy="32" r="13" stroke="#F5B544" stroke-width="2.5"/>
+      <path d="M32 6v16M32 42v16M6 32h16M42 32h16" stroke="#38BDF8" stroke-width="2"/>
+      <circle cx="32" cy="32" r="2.6" fill="#E8EEF7"/>
+    </svg>
+    <h1>اتوکد از صفر</h1>
+    <p>نقشه‌کشی رو قدم‌به‌قدم یاد بگیر؛ از اولین خط تا نقشه‌ی کامل و آماده‌ی چاپ.</p>
+    <div class="field"><label for="loginName">اسمت</label>
+      <input id="loginName" type="text" placeholder="مثلاً: علی" autocomplete="name"></div>
+    <div class="field"><label for="loginPin">رمز چهاررقمی</label>
+      <input id="loginPin" class="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••"></div>
+    <button class="btn" id="loginBtn">شروع کن</button>
+    <div class="login-err" id="loginErr"></div>
+    <div class="login-note">بار اول با هر اسم، همون رمز برات ثبت می‌شه؛ دفعات بعد با همون رمز وارد شو تا پیشرفتت رو ببینی. پیشرفت روی همین دستگاه ذخیره می‌شه.</div>
+  </div>
+</div>
+
+<div id="splash" hidden>
+  <svg class="mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <rect x="6" y="6" width="52" height="52" rx="4" stroke="#38BDF8" stroke-width="2.5"/>
+    <circle cx="32" cy="32" r="13" stroke="#F5B544" stroke-width="2.5"/>
+    <path d="M32 6v16M32 42v16M6 32h16M42 32h16" stroke="#38BDF8" stroke-width="2"/>
+    <circle cx="32" cy="32" r="2.6" fill="#E8EEF7"/>
+  </svg>
+  <div class="made">اتوکد از صفر</div>
+  <div class="sub">AUTOCAD · STEP BY STEP</div>
+</div>
+
+<div id="placement" hidden><div class="place-wrap" id="placeWrap"></div></div>
+
+<div class="wrap" id="app" hidden>
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="6" y="6" width="52" height="52" rx="4" stroke="#38BDF8" stroke-width="2.5"/>
+        <circle cx="32" cy="32" r="13" stroke="#F5B544" stroke-width="2.5"/>
+        <path d="M32 6v16M32 42v16M6 32h16M42 32h16" stroke="#38BDF8" stroke-width="2"/>
+        <circle cx="32" cy="32" r="2.6" fill="#E8EEF7"/>
+      </svg>
+      <span><span class="name">اتوکد از صفر</span><br><span class="latin">AUTOCAD</span></span>
+    </div>
+    <p class="tagline">نقشه‌کشی قدم‌به‌قدم، از اولین خط تا چاپ نقشه</p>
+    <div class="sync"><span class="dot"></span><span>پیشرفت روی همین دستگاه ذخیره می‌شه</span></div>
+  </header>
+
+  <!-- خانه -->
+  <section class="page active" id="page-home">
+    <div class="hello" id="helloName">سلام</div>
+    <p class="hello-sub" id="helloDate"></p>
+    <div id="nextBox"></div>
+    <div class="stat-row">
+      <div class="stat"><b id="stStreak">۰</b><span>روز زنجیره</span></div>
+      <div class="stat"><b id="stMinutes">۰</b><span>دقیقه تمرین</span></div>
+      <div class="stat"><b id="stPct">۰٪</b><span>پیشرفت رودمپ</span></div>
+    </div>
+    <div class="card">
+      <b style="color:var(--cyan)">برنامه‌ی هفته — کم ولی هر روز</b>
+      <div class="week">
+        <div class="row"><span class="day">شنبه</span><span>درس جدید از رودمپ + تمرینش</span></div>
+        <div class="row"><span class="day">یکشنبه</span><span>تکرار فرمان‌ها با میانبر، بدون موس</span></div>
+        <div class="row"><span class="day">دوشنبه</span><span>درس جدید از رودمپ + تمرینش</span></div>
+        <div class="row"><span class="day">سه‌شنبه</span><span>تمرین نقشه‌ی کوچک (قطعه یا پلان ساده)</span></div>
+        <div class="row"><span class="day">چهارشنبه</span><span>درس جدید از رودمپ + تمرینش</span></div>
+        <div class="row"><span class="day">پنجشنبه</span><span>پروژه‌ی هفته: یک نقشه‌ی کامل با اندازه و چاپ</span></div>
+        <div class="row"><span class="day">جمعه</span><span class="rest">استراحت یا مرور سبک میانبرها</span></div>
+      </div>
+      <p style="margin:10px 0 0;font-size:13.5px;color:var(--muted)">قانون طلایی: هر درس رو همون روز با دست خودت توی اتوکد بکش. دیدن بدون کشیدن، یادگیری نیست.</p>
+    </div>
+    <div class="card">
+      <b style="color:var(--cyan)">مسیرت تا اینجا</b>
+      <div class="bar" style="margin:12px 0 8px"><i id="homeBar" style="width:0%"></i></div>
+      <div id="homeSummary" style="font-size:14px;color:#C4D2E6"></div>
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
+        <button class="btn ghost" data-go="roadmap">دیدن رودمپ</button>
+        <button class="btn ghost" data-go="log">ثبت تمرین امروز</button>
+        <button class="btn ghost" id="placeBtnHome">تست تعیین سطح</button>
+      </div>
+    </div>
+    <div class="card">
+      <b style="color:var(--cyan)">منابع رایگان کنار مسیر</b>
+      <div class="res-row">
+        <a href="https://help.autodesk.com/view/ACD/2027/ENU?guid=ACD_FOUNDATIONS_STEP_BY_STEP_LANDING" target="_blank" rel="noopener">
+          <span>AutoCAD Foundations — آموزش رسمی اتودسک<small>مسیر قدم‌به‌قدم رسمی، از رابط کاربری تا چاپ نقشه</small></span><span class="arr">←</span></a>
+        <a href="https://www.autodesk.com/solutions/aec/autocad-tutorials" target="_blank" rel="noopener">
+          <span>آموزش‌های اتوکد در سایت اتودسک<small>مرکز آموزش رسمی برای مبتدی تا حرفه‌ای</small></span><span class="arr">←</span></a>
+        <a href="https://www.youtube.com/watch?v=cmR9cfWJRUU" target="_blank" rel="noopener">
+          <span>دوره‌ی مبتدی SourceCAD در یوتیوب<small>آموزش تصویری مرتب، از اولین خط تا پروژه و چاپ</small></span><span class="arr">←</span></a>
+        <a href="https://www.youtube.com/watch?v=OL_csE-5Wd8" target="_blank" rel="noopener">
+          <span>آموزش کامل مبتدی CAD in Black<small>یک ویدیوی جامع برای مرور همه‌ی ابزارهای اصلی</small></span><span class="arr">←</span></a>
+      </div>
+    </div>
+    <div class="note"><b>یه نکته‌ی مهم:</b> اتوکد با میانبرها سریع می‌شه، نه با موس. از همین هفته هر فرمانی رو با تایپ اسم یا میانبرش اجرا کن؛
+      هفته‌ی اول کنده، ولی بعدش دستت خودش می‌ره. و همیشه با اندازه‌ی واقعی بکش؛ مقیاس مال موقع چاپه، نه موقع کشیدن.</div>
+  </section>
+
+  <!-- رودمپ -->
+  <section class="page" id="page-roadmap">
+    <div id="roadmapBox"></div>
+  </section>
+
+  <!-- ثبت تمرین -->
+  <section class="page" id="page-log">
+    <h2 class="sec"><span class="n">✎</span> تمرین امروز</h2>
+    <p class="sec-sub">هر روز حتی بیست دقیقه کشیدن هم حسابه. ثبتش کن تا زنجیره‌ت ساخته بشه.</p>
+    <div class="card">
+      <div class="field"><label for="logDate">تاریخ</label><input id="logDate" type="date"></div>
+      <div class="field"><label for="logWhat">چی تمرین کردی؟</label>
+        <select id="logWhat"></select></div>
+      <div class="field" id="logWhatFreeWrap" hidden><label for="logWhatFree">توضیح تمرین</label>
+        <input id="logWhatFree" type="text" placeholder="مثلاً: کشیدن پلان اتاقم"></div>
+      <div class="field"><label for="logMinutes">چند دقیقه؟</label>
+        <input id="logMinutes" type="text" inputmode="numeric" placeholder="۳۰"></div>
+      <div class="field"><label>تمرکز و حال‌وهوات چطور بود؟</label>
+        <div class="mood-row" id="moodRow"></div></div>
+      <div class="field"><label for="logNote">یادداشت (اختیاری)</label>
+        <textarea id="logNote" rows="2" placeholder="امروز چی یاد گرفتی؟ کجا گیر کردی؟"></textarea></div>
+      <button class="btn amber" id="logSave">ثبت تمرین</button>
+      <div class="login-err" id="logMsg" style="color:var(--green)"></div>
+    </div>
+    <h2 class="sec"><span class="n">≡</span> سابقه‌ی تمرین‌ها</h2>
+    <div class="card" id="historyBox"></div>
+  </section>
+
+  <!-- پیشرفت من -->
+  <section class="page" id="page-progress">
+    <h2 class="sec"><span class="n">٪</span> پیشرفت من</h2>
+    <p class="sec-sub">هر خطی که کشیدی اینجاست.</p>
+    <div class="stat-row">
+      <div class="stat"><b id="pStreak">۰</b><span>زنجیره‌ی فعلی (روز)</span></div>
+      <div class="stat"><b id="pDays">۰</b><span>روز تمرین</span></div>
+      <div class="stat"><b id="pMinutes">۰</b><span>مجموع دقیقه</span></div>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><b id="pLessons">۰</b><span>درس کامل‌شده</span></div>
+      <div class="stat"><b id="pProjects">۰</b><span>پروژه انجام‌شده</span></div>
+      <div class="stat"><b id="pPct">۰٪</b><span>پیشرفت رودمپ</span></div>
+    </div>
+    <div class="card">
+      <b style="color:var(--cyan)">تقویم تمرین — ۱۲ هفته‌ی اخیر</b>
+      <div class="heat" id="heatBox"></div>
+      <div class="heat-legend">کم <i style="background:rgba(90,130,190,.15)"></i><i style="background:#155E86"></i><i style="background:#0284C7"></i><i style="background:#38BDF8"></i><i style="background:#A5E3FF"></i> زیاد</div>
+    </div>
+    <div class="card">
+      <b style="color:var(--cyan)">نشان‌ها</b>
+      <div class="badges" id="badgeBox"></div>
+    </div>
+    <div class="card">
+      <b style="color:var(--cyan)">پشتیبان پیشرفت</b>
+      <p style="margin:6px 0 12px;font-size:13.5px;color:var(--muted)">پیشرفت فقط روی همین دستگاه ذخیره می‌شه. برای انتقال به دستگاه دیگه، فایل پشتیبان بگیر و اونجا واردش کن.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn ghost" id="exportBtn">گرفتن پشتیبان</button>
+        <button class="btn ghost" id="importBtn">وارد کردن پشتیبان</button>
+        <input type="file" id="importFile" accept="application/json" hidden>
+      </div>
+      <div class="login-err" id="backupMsg" style="color:var(--green)"></div>
+    </div>
+    <div class="logout"><button class="btn ghost" id="placeBtnProgress">تست تعیین سطح</button>
+    <button class="btn ghost" id="logoutBtn">خروج از حساب</button></div>
+  </section>
+
+  <footer>
+    منابع آموزشی از اتودسک و کانال‌های SourceCAD و CAD in Black در یوتیوب‌اند.
+    <div class="ghost">made by Ghost</div>
+  </footer>
+</div>
+
+<nav class="tabs" id="tabBar" hidden>
+  <div class="inner">
+    <button data-tab="home" class="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>خانه</button>
+    <button data-tab="roadmap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20c6 0 4-6 9-8 3.5-1.4 4-4 4-7"/><circle cx="5" cy="20" r="1.6" fill="currentColor"/><path d="M18 2.5v6M18 3l4 1.6-4 1.6"/></svg>رودمپ</button>
+    <button data-tab="log">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 2 0 1 3 3L8 18l-4 1 1-4Z"/></svg>ثبت تمرین</button>
+    <button data-tab="progress">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>پیشرفت من</button>
+  </div>
+</nav>
+
+<script>
+"use strict";
+/* ================= داده‌ی رودمپ (قابل ویرایش) =================
+   هر درس: id یکتا، fa عنوان، en عنوان انگلیسی، min زمان تقریبی تمرین (دقیقه)،
+   learn چه یاد می‌گیری، cmds فرمان‌ها به شکل [نام, میانبر]، ex تمرین عملی.
+   برای اضافه/حذف درس کافی است همین ساختار را ویرایش کنی. */
+const PHASES = [
+ { id:"p1", title:"مرحله‌ی اول — آشنایی و رابط کاربری", kind:"lesson",
+   sub:"قبل از کشیدن، محیط رو بشناس: کجا چی هست، واحد چیه و مختصات چطور کار می‌کنه. این مرحله پایه‌ی دقت همه‌ی نقشه‌های بعدیته.",
+   labels:["شروع نکردم","در حال یادگیری","یاد گرفتم"],
+   items:[
+    {id:"s1-1", fa:"محیط اتوکد و ریبون", en:"Workspace & Ribbon", min:25,
+     learn:"ریبون و تب‌های Home/Insert/Annotate، نوار وضعیت پایین صفحه، تب‌های Model و Layout و فضای کاری Drafting & Annotation رو می‌شناسی.",
+     cmds:[["WORKSPACE","WS"],["OPTIONS","OP"]],
+     ex:"فضای کاری رو روی Drafting & Annotation بذار و جای هر تب ریبون رو یک بار باز کن و ببین چی توشه."},
+    {id:"s1-2", fa:"فایل، قالب و ذخیره‌سازی", en:"Files & Templates", min:20,
+     learn:"ساختن فایل جدید از قالب acadiso.dwt (متریک)، ذخیره با Ctrl+S، تفاوت DWG و DXF و تنظیم ذخیره‌ی خودکار.",
+     cmds:[["NEW","Ctrl+N"],["QSAVE","Ctrl+S"],["SAVEAS","Ctrl+Shift+S"]],
+     ex:"یک فایل جدید از قالب متریک بساز، توی پوشه‌ی تمرین‌هات با اسم مشخص ذخیره‌اش کن و autosave رو روی ۵ دقیقه بذار."},
+    {id:"s1-3", fa:"واحدها و دقت نمایش", en:"Units", min:20,
+     learn:"با UNITS واحد طول و زاویه و تعداد رقم اعشار رو تنظیم می‌کنی و می‌فهمی اتوکد همیشه با «واحد نقشه» می‌کشه؛ تو تصمیم می‌گیری هر واحد یعنی میلی‌متر یا متر.",
+     cmds:[["UNITS","UN"],["-DWGUNITS",""]],
+     ex:"واحد رو میلی‌متر و دقت رو دو رقم اعشار کن؛ بعد یک خط ۱۰۰ واحدی بکش و با دستور DIST طولش رو چک کن."},
+    {id:"s1-4", fa:"مختصات: مطلق، نسبی و قطبی", en:"Coordinates", min:35,
+     learn:"نقطه رو با مختصات مطلق (x,y)، نسبی (@dx,dy) و قطبی (@فاصله<زاویه) دقیق وارد می‌کنی؛ قلب نقشه‌کشی دقیق همینه.",
+     cmds:[["LINE","L"],["DIST","DI"],["ID","ID"]],
+     ex:"یک مربع ۵۰×۵۰ فقط با تایپ مختصات نسبی بکش، بعد یک خط ۸۰ واحدی با زاویه‌ی ۳۰ درجه با مختصات قطبی."},
+    {id:"s1-5", fa:"ناوبری: زوم و جابه‌جایی", en:"Zoom & Pan", min:15,
+     learn:"با چرخ موس زوم، با نگه داشتن چرخ جابه‌جایی (Pan) و با دوبار کلیک روی چرخ، کل نقشه رو می‌بینی (Zoom Extents).",
+     cmds:[["ZOOM","Z"],["PAN","P"],["REGEN","RE"]],
+     ex:"یک شکل بزرگ و یک شکل خیلی کوچک بکش و بینشون فقط با موس و Zoom Extents رفت‌وبرگشت کن."},
+    {id:"s1-6", fa:"اسنپ، گرید، ارتو و پولار", en:"Snap, Grid, Ortho, Polar", min:30,
+     learn:"Grid و Snap (F9)، حالت Ortho (F8) برای خط‌های افقی/عمودی و Polar Tracking (F10) برای زاویه‌های مشخص؛ سه ابزار سرعت و دقت.",
+     cmds:[["DSETTINGS","DS"],["ORTHO","F8"],["POLAR","F10"]],
+     ex:"با Ortho یک قاب مستطیلی بکش، بعد Polar رو روی ۴۵ درجه بذار و یک هشت‌ضلعی دستی با خط‌های ۴۵ درجه بساز."},
+    {id:"s1-7", fa:"انتخاب اشیا", en:"Selecting Objects", min:25,
+     learn:"کلیک تکی، پنجره‌ی آبی (فقط کامل داخل) و پنجره‌ی سبز (هرچی رو قطع کنه)، انتخاب با Shift برای کم کردن و Esc برای لغو.",
+     cmds:[["SELECT",""],["QSELECT",""],["ERASE","E"]],
+     ex:"ده شکل پراکنده بکش و با پنجره‌ی آبی و سبز جداگانه انتخابشون کن و تفاوتش رو با چشم ببین؛ بعد همه رو پاک کن."},
+    {id:"s1-8", fa:"خط فرمان و ورودی پویا", en:"Command Line & Dynamic Input", min:25,
+     learn:"هر فرمانی رو با تایپ اسمش اجرا می‌کنی، گزینه‌هاش رو از خط فرمان می‌خونی و با Dynamic Input (F12) اندازه رو کنار نشانگر وارد می‌کنی.",
+     cmds:[["COMMANDLINE","Ctrl+9"],["DYNMODE","F12"]],
+     ex:"سه فرمان LINE و CIRCLE و RECTANG رو فقط با تایپ اسم اجرا کن و موقع کشیدن، اندازه‌ها رو با Dynamic Input بده."}
+   ]},
+ { id:"p2", title:"مرحله‌ی دوم — ترسیم پایه", kind:"lesson",
+   sub:"ابزارهای کشیدن: خط، دایره، کمان و چندضلعی. هر درس رو با تمرینش بکش؛ دستت باید به میانبرها عادت کنه.",
+   labels:["شروع نکردم","در حال تمرین","یاد گرفتم"],
+   items:[
+    {id:"s2-1", fa:"خط و خط‌های پیوسته", en:"Line", min:25,
+     learn:"با LINE خط‌های مستقیم می‌کشی، با Close شکل رو می‌بندی و با Undo آخرین تکه رو برمی‌گردونی.",
+     cmds:[["LINE","L"],["UNDO","U"]],
+     ex:"نقشه‌ی ساده‌ی یک اتاق ۴×۳ متر (۴۰۰۰×۳۰۰۰ میلی‌متر) رو فقط با LINE و مختصات نسبی بکش و ببندش."},
+    {id:"s2-2", fa:"دایره", en:"Circle", min:25,
+     learn:"دایره با مرکز و شعاع، مرکز و قطر، دو نقطه و سه نقطه و مماس بر سه شیء؛ هر روش جایی به کار میاد.",
+     cmds:[["CIRCLE","C"]],
+     ex:"پنج دایره با هر پنج روش بکش و زیر هرکدوم با متن بنویس با کدوم روش کشیده شده."},
+    {id:"s2-3", fa:"کمان", en:"Arc", min:30,
+     learn:"کمان با سه نقطه، مرکز-شروع-پایان و شروع-پایان-زاویه؛ جهت کشیدن کمان (پادساعتگرد) رو هم یاد می‌گیری.",
+     cmds:[["ARC","A"]],
+     ex:"یک درِ بازشو با کمان ۹۰ درجه بکش: خط در و مسیر باز شدنش با کمان."},
+    {id:"s2-4", fa:"مستطیل", en:"Rectangle", min:20,
+     learn:"مستطیل با دو گوشه، با ابعاد دقیق (Dimensions) و با گوشه‌های گرد (Fillet) یا پخ‌خورده (Chamfer) از همان اول.",
+     cmds:[["RECTANG","REC"]],
+     ex:"سه مستطیل بکش: ساده، با ابعاد ۱۲۰×۸۰، و یکی با گوشه‌های گرد شعاع ۱۰."},
+    {id:"s2-5", fa:"چندخطی (پلی‌لاین)", en:"Polyline", min:35,
+     learn:"Polyline یک شیء یکپارچه است: خط و کمان پشت سر هم، با ضخامت قابل تنظیم و قابل ویرایش با PEDIT؛ برای مسیر و قاب عالیه.",
+     cmds:[["PLINE","PL"],["PEDIT","PE"],["EXPLODE","X"]],
+     ex:"مسیر یک لوله‌ی خم‌دار رو با PLINE بکش که وسطش دو تا کمان داشته باشه، بعد ضخامتش رو عوض کن."},
+    {id:"s2-6", fa:"چندضلعی منتظم", en:"Polygon", min:20,
+     learn:"چندضلعی با تعداد ضلع دلخواه، محاطی (Inscribed) و محیطی (Circumscribed)؛ برای مهره و پیچ شش‌گوش واجبه.",
+     cmds:[["POLYGON","POL"]],
+     ex:"یک شش‌ضلعی محاطی در دایره‌ی شعاع ۲۵ بکش و دایره‌ی راهنما رو بعدش پاک کن؛ این می‌شه نمای مهره."},
+    {id:"s2-7", fa:"بیضی و اسپلاین", en:"Ellipse & Spline", min:25,
+     learn:"بیضی با دو محور و اسپلاین برای منحنی‌های آزاد؛ جایی که کمان جواب نمی‌ده.",
+     cmds:[["ELLIPSE","EL"],["SPLINE","SPL"]],
+     ex:"یک بیضی ۱۰۰×۶۰ بکش و کنارش یک منحنی آزاد با SPLINE، مثل مسیر یک جاده‌ی کوهستانی."},
+    {id:"s2-8", fa:"نقطه، تقسیم و اندازه‌گذاری روی مسیر", en:"Point, Divide, Measure", min:25,
+     learn:"با DIVIDE یک مسیر رو به قسمت‌های مساوی تقسیم و با MEASURE هر فاصله‌ی مشخص یک نقطه می‌ذاری؛ برای ستون و پیچ روی مسیر.",
+     cmds:[["POINT","PO"],["DIVIDE","DIV"],["MEASURE","ME"],["PTYPE",""]],
+     ex:"یک خط ۶۰۰ واحدی بکش و با DIVIDE به ۶ قسمت مساوی تقسیمش کن؛ استایل نقطه رو طوری کن که دیده بشن."},
+    {id:"s2-9", fa:"خط ساختمانی و نیم‌خط", en:"Construction Line & Ray", min:20,
+     learn:"XLINE خط بی‌نهایت برای راهنمای ترسیم و RAY نیم‌خط؛ اسکلت نامرئی نقشه‌های دقیق.",
+     cmds:[["XLINE","XL"],["RAY",""]],
+     ex:"با دو XLINE افقی و عمودی مرکز صفحه رو مشخص کن و یک دایره دقیقاً روی تقاطعشون بکش."}
+   ]},
+ { id:"p3", title:"مرحله‌ی سوم — ویرایش و دقت", kind:"lesson",
+   sub:"نصف سرعت نقشه‌کشی اینجاست: جابه‌جا کن، کپی کن، ببر، گرد کن و با لایه‌ها نظم بده. از اینجا به بعد نقشه‌ت حرفه‌ای می‌شه.",
+   labels:["شروع نکردم","در حال تمرین","یاد گرفتم"],
+   items:[
+    {id:"s3-1", fa:"جابه‌جایی و کپی", en:"Move & Copy", min:25,
+     learn:"MOVE و COPY با نقطه‌ی مبنا و مقصد دقیق؛ کپی چندتایی و کپی با فاصله‌ی مشخص.",
+     cmds:[["MOVE","M"],["COPY","CO"]],
+     ex:"یک دایره بکش و با COPY پنج نسخه‌اش رو با فاصله‌های دقیق ۶۰ واحدی کنار هم بچین."},
+    {id:"s3-2", fa:"چرخش و تغییر مقیاس", en:"Rotate & Scale", min:25,
+     learn:"ROTATE با زاویه و با مرجع (Reference) و SCALE با ضریب و مرجع؛ بدون به‌هم ریختن تناسب‌ها.",
+     cmds:[["ROTATE","RO"],["SCALE","SC"]],
+     ex:"یک مستطیل رو ۳۰ درجه بچرخون، بعد با SCALE مرجع طولش رو دقیقاً ۱۵۰ کن."},
+    {id:"s3-3", fa:"آینه", en:"Mirror", min:20,
+     learn:"MIRROR حول یک خط؛ نصف نقشه‌ی متقارن رو بکش و آینه کن. رفتار متن‌ها با MIRRTEXT رو هم می‌شناسی.",
+     cmds:[["MIRROR","MI"],["MIRRTEXT",""]],
+     ex:"نصف یک پلان متقارن ساده رو بکش و با MIRROR کاملش کن."},
+    {id:"s3-4", fa:"برش و امتداد", en:"Trim & Extend", min:35,
+     learn:"TRIM قسمت‌های اضافه رو می‌بره و EXTEND خط رو تا مرز می‌رسونه؛ با Shift بینشون جابه‌جا می‌شی.",
+     cmds:[["TRIM","TR"],["EXTEND","EX"]],
+     ex:"دو دایره‌ی متقاطع بکش و با TRIM یک شکل هلالی ازشون بساز."},
+    {id:"s3-5", fa:"گرد کردن و پخ زدن گوشه", en:"Fillet & Chamfer", min:30,
+     learn:"FILLET گوشه رو با شعاع گرد می‌کنه و CHAMFER پخ می‌زنه؛ با شعاع صفر هم دو خط رو به هم می‌رسونی.",
+     cmds:[["FILLET","F"],["CHAMFER","CHA"]],
+     ex:"یک مستطیل بکش، دو گوشه‌اش رو با شعاع ۱۵ گرد و دو گوشه‌ی دیگه رو با پخ ۱۰×۱۰ ببر."},
+    {id:"s3-6", fa:"آفست (موازی‌سازی)", en:"Offset", min:25,
+     learn:"OFFSET خط و منحنی رو با فاصله‌ی دقیق موازی می‌کنه؛ دیوار، قاب و مسیر لوله با همینه.",
+     cmds:[["OFFSET","O"]],
+     ex:"پلان یک اتاق رو با یک مستطیل بکش و با OFFSET به فاصله‌ی ۲۰۰ (ضخامت دیوار) قاب داخلیش رو بساز."},
+    {id:"s3-7", fa:"آرایه: مستطیلی، قطبی و مسیری", en:"Array", min:35,
+     learn:"ARRAY مستطیلی برای شبکه، قطبی برای چیدمان دور مرکز (پیچ‌های فلنج) و مسیری برای تکرار روی یک مسیر.",
+     cmds:[["ARRAY","AR"],["ARRAYPOLAR",""],["ARRAYPATH",""]],
+     ex:"یک فلنج بکش: دایره‌ی بزرگ، و ۸ سوراخ کوچک با آرایه‌ی قطبی دورش."},
+    {id:"s3-8", fa:"کشش، هم‌ترازی و شکستن", en:"Stretch, Align, Break", min:30,
+     learn:"STRETCH بخشی از شکل رو می‌کشه، ALIGN شیء رو روی دو نقطه‌ی مقصد می‌نشونه و BREAK خط رو از یک نقطه می‌شکنه.",
+     cmds:[["STRETCH","S"],["ALIGN","AL"],["BREAK","BR"]],
+     ex:"طول یک مستطیل رو با STRETCH بیست واحد بیشتر کن، بدون اینکه عرضش عوض بشه."},
+    {id:"s3-9", fa:"اسنپ اشیا (Object Snap)", en:"Object Snap", min:35,
+     learn:"Endpoint، Midpoint، Center، Intersection، Tangent و Perpendicular؛ با F3 روشن/خاموش و با نگه داشتن Shift+راست‌کلیک انتخاب لحظه‌ای.",
+     cmds:[["OSNAP","OS"],["DSETTINGS","DS"]],
+     ex:"دو دایره بکش و خط مماس مشترک و خط وصل‌کننده‌ی مرکزها رو فقط با اسنپ دقیق بکش."},
+    {id:"s3-10", fa:"لایه‌ها و خواص اشیا", en:"Layers & Properties", min:40,
+     learn:"LAYER برای نظم نقشه: رنگ، نوع خط و ضخامت هر لایه؛ خاموش/قفل کردن لایه و کپی خواص با MATCHPROP.",
+     cmds:[["LAYER","LA"],["MATCHPROP","MA"],["PROPERTIES","PR"]],
+     ex:"برای پلان اتاقت سه لایه بساز (دیوار، در و پنجره، اندازه) با رنگ‌های جدا و هر بخش رو توی لایه‌ی خودش بکش."}
+   ]},
+ { id:"p4", title:"مرحله‌ی چهارم — اندازه‌گذاری، متن و بلوک", kind:"lesson",
+   sub:"نقشه بدون اندازه و توضیح، فقط یک نقاشیه. اینجا نقشه‌ت خوانا و قابل ساخت می‌شه.",
+   labels:["شروع نکردم","در حال تمرین","یاد گرفتم"],
+   items:[
+    {id:"s4-1", fa:"متن تک‌خطی و چندخطی", en:"Text & MText", min:30,
+     learn:"TEXT برای برچسب کوتاه و MTEXT برای پاراگراف؛ استایل متن، ارتفاع و ترازبندی رو تنظیم می‌کنی.",
+     cmds:[["TEXT","DT"],["MTEXT","T"],["STYLE","ST"]],
+     ex:"زیر سه شکل مختلف اسمشون رو با TEXT بنویس و یک توضیح دوخطی با MTEXT کنار نقشه بذار."},
+    {id:"s4-2", fa:"اندازه‌گذاری خطی و زاویه‌ای", en:"Dimensions", min:40,
+     learn:"DIMLINEAR، DIMALIGNED، DIMANGULAR، DIMRADIUS و DIMDIAMETER؛ اندازه‌ی درست برای هر نوع هندسه.",
+     cmds:[["DIM",""],["DIMLINEAR","DLI"],["DIMALIGNED","DAL"],["DIMANGULAR","DAN"]],
+     ex:"فلنج مرحله‌ی قبل رو کامل اندازه‌گذاری کن: قطر بیرونی، قطر سوراخ‌ها و فاصله‌ی مرکزها."},
+    {id:"s4-3", fa:"استایل اندازه‌گذاری", en:"Dimension Style", min:35,
+     learn:"با DIMSTYLE اندازه‌ی فلش، متن، فاصله از نقشه و مقیاس کلی اندازه‌ها رو یکجا تنظیم می‌کنی تا همه‌ی نقشه یکدست بشه.",
+     cmds:[["DIMSTYLE","D"],["DIMSCALE",""]],
+     ex:"یک استایل اندازه با فلش و متن متناسب با نقشه‌ت بساز و روی همه‌ی اندازه‌ها اعمالش کن."},
+    {id:"s4-4", fa:"لیدر و یادداشت راهنما", en:"Multileader", min:25,
+     learn:"MLEADER برای اشاره به یک قطعه و نوشتن توضیحش؛ استایل لیدر و فلش رو هم تنظیم می‌کنی.",
+     cmds:[["MLEADER","MLD"],["MLEADERSTYLE",""]],
+     ex:"روی نقشه‌ی فلنج با لیدر بنویس «۸ سوراخ ⌀۱۲» و به یکی از سوراخ‌ها اشاره کن."},
+    {id:"s4-5", fa:"هاشور", en:"Hatch", min:35,
+     learn:"HATCH برای نشان دادن برش و جنس؛ الگو، مقیاس و زاویه‌ی هاشور و تفاوت هاشور انجمنی (Associative).",
+     cmds:[["HATCH","H"],["HATCHEDIT","HE"]],
+     ex:"برش یک دیوار و یک قطعه‌ی فلزی رو با دو الگوی هاشور متفاوت پر کن."},
+    {id:"s4-6", fa:"بلوک: ساختن و درج", en:"Blocks", min:40,
+     learn:"BLOCK قطعه‌ی تکرارشونده رو یک بار می‌سازی و هرجا لازم بود INSERT می‌کنی؛ ویرایش یک بلوک، همه‌ی نسخه‌ها رو عوض می‌کنه.",
+     cmds:[["BLOCK","B"],["INSERT","I"],["BEDIT","BE"]],
+     ex:"بلوک درِ پلان رو بساز و توی پلان اتاقت سه بار با چرخش‌های مختلف درجش کن."},
+    {id:"s4-7", fa:"ویژگی‌های بلوک (Attribute)", en:"Block Attributes", min:35,
+     learn:"ATTDEF به بلوک متن قابل ویرایش می‌ده؛ مثل شماره و نام اتاق یا مشخصات قطعه که هر بار پرسیده می‌شه.",
+     cmds:[["ATTDEF","ATT"],["BATTMAN",""],["EATTEDIT",""]],
+     ex:"بلوک برچسب اتاق بساز با دو ویژگی «نام» و «مساحت» و برای سه اتاق با مقادیر متفاوت درجش کن."},
+    {id:"s4-8", fa:"مرجع خارجی (Xref)", en:"External Reference", min:30,
+     learn:"XREF فایل نقشه‌ی دیگه رو به‌صورت زنده وصل می‌کنه؛ وقتی فایل اصلی عوض بشه، نقشه‌ی تو هم به‌روز می‌شه.",
+     cmds:[["XATTACH","XA"],["XREF","XR"]],
+     ex:"پلان رو در یک فایل جدا ذخیره کن و به‌عنوان Xref توی فایل دوم وصلش کن؛ بعد توی فایل اصلی یک تغییر بده و به‌روزرسانی رو ببین."},
+    {id:"s4-9", fa:"جدول و فیلد", en:"Table & Field", min:30,
+     learn:"TABLE برای جدول مشخصات و FIELD برای متن زنده مثل تاریخ، نام فایل و مساحت خودکار یک ناحیه.",
+     cmds:[["TABLE","TB"],["FIELD",""]],
+     ex:"جدول مشخصات سه قطعه بساز و مساحت یک اتاق رو با FIELD طوری بنویس که با تغییر پلان خودش به‌روز بشه."}
+   ]},
+ { id:"p5", title:"مرحله‌ی پنجم — نقشه‌کشی کاربردی و چاپ", kind:"project",
+   sub:"حالا همه‌چیز رو کنار هم بذار: پروژه‌ی واقعی بکش، توی Layout بچین، مقیاس بده و چاپ کن. این مرحله تو رو از «بلد بودن فرمان» به «نقشه‌کش» می‌رسونه.",
+   labels:["شروع نکردم","در حال انجام","انجام دادم"],
+   items:[
+    {id:"s5-1", fa:"پروژه: قطعه‌ی مکانیکی دوبعدی", en:"Mechanical Part Drawing", min:60,
+     learn:"یک قطعه‌ی واقعی (مثل فلنج یا براکت) رو با نما، اندازه‌گذاری کامل و لایه‌بندی درست می‌کشی؛ تمرین اصلی مهندسی مکانیک.",
+     cmds:[["DIM",""],["LAYER","LA"],["HATCH","H"]],
+     ex:"فلنج با ۸ سوراخ رو از صفر تا اندازه‌گذاری کامل بکش، طوری که یک تراشکار بتونه از روی نقشه‌ت بسازدش."},
+    {id:"s5-2", fa:"پروژه: پلان معماری ساده", en:"Floor Plan", min:75,
+     learn:"پلان یک واحد کوچک با دیوار، در، پنجره، اسم اتاق‌ها و اندازه‌ها؛ با بلوک و لایه‌ی جدا برای هر بخش.",
+     cmds:[["OFFSET","O"],["BLOCK","B"],["MTEXT","T"]],
+     ex:"پلان یک سوئیت ۴۰ متری بکش: نشیمن، آشپزخانه، حمام و ورودی، با در و پنجره و اندازه‌ی کلی."},
+    {id:"s5-3", fa:"برش و نما", en:"Sections & Elevations", min:60,
+     learn:"از روی پلان، برش و نمای ساختمان یا قطعه رو درمیاری و خط برش و هاشور برش رو درست می‌زنی.",
+     cmds:[["XLINE","XL"],["HATCH","H"],["MLEADER","MLD"]],
+     ex:"از پلان سوئیتت یک برش از وسط نشیمن بکش و ارتفاع سقف و درها رو روش مشخص کن."},
+    {id:"s5-4", fa:"لی‌اوت و ویوپورت", en:"Layout & Viewport", min:45,
+     learn:"تفاوت Model (کشیدن با اندازه‌ی واقعی) و Layout (چیدن روی کاغذ)؛ ساخت Viewport و قفل کردن مقیاسش.",
+     cmds:[["LAYOUT","LO"],["MVIEW","MV"],["PSPACE","PS"]],
+     ex:"برای پلانت یک Layout A3 بساز، Viewport بذار و مقیاسش رو قفل کن."},
+    {id:"s5-5", fa:"مقیاس نقشه و اندازه‌ها در چاپ", en:"Scale & Annotation", min:40,
+     learn:"مقیاس Viewport (مثل ۱:۵۰) و اینکه متن و اندازه چطور در چاپ خوانا می‌مونن؛ مقیاس حاشیه‌نویسی (Annotative).",
+     cmds:[["ZOOM","Z"],["DIMSCALE",""],["CANNOSCALE",""]],
+     ex:"همان پلان رو یک بار با مقیاس ۱:۵۰ و یک بار ۱:۱۰۰ توی دو Viewport بچین و خوانایی متن‌ها رو مقایسه کن."},
+    {id:"s5-6", fa:"چاپ و خروجی PDF", en:"Plot & PDF", min:40,
+     learn:"PLOT با انتخاب چاپگر یا PDF، اندازه‌ی کاغذ، سبک چاپ (CTB) و پیش‌نمایش قبل از چاپ.",
+     cmds:[["PLOT","Ctrl+P"],["PAGESETUP",""],["EXPORTPDF",""]],
+     ex:"از Layout پلانت یک PDF تمیز A3 بگیر و خودت مثل یک بازبین چکش کن: مقیاس، خوانایی، حاشیه‌ها."},
+    {id:"s5-7", fa:"قالب شخصی و تایتل‌بلوک", en:"Template & Title Block", min:50,
+     learn:"قالب خودت رو می‌سازی: لایه‌ها، استایل متن و اندازه و تایتل‌بلوک با ویژگی (نام پروژه، مقیاس، تاریخ) تا هر نقشه از آماده شروع بشه.",
+     cmds:[["SAVEAS",""],["BLOCK","B"],["ATTDEF","ATT"]],
+     ex:"قالب شخصی‌ت رو با تایتل‌بلوک و لایه‌های استانداردت بساز و با پسوند DWT ذخیره کن."},
+    {id:"s5-8", fa:"استاندارد نقشه و چک‌لیست تحویل", en:"Drawing Standards & QA", min:35,
+     learn:"نام‌گذاری فایل و لایه، پاک‌سازی فایل با PURGE و AUDIT و چک‌لیست قبل از تحویل: مقیاس، اندازه‌های گمشده، لایه‌های اضافه.",
+     cmds:[["PURGE","PU"],["AUDIT",""],["RECOVER",""]],
+     ex:"یکی از نقشه‌هات رو با چک‌لیست تحویل بازبینی کن، PURGE بزن و نسخه‌ی نهایی رو با نام استاندارد ذخیره کن."}
+   ]},
+ { id:"p6", title:"مرحله‌ی ششم — پیشرفته و سرعت حرفه‌ای", kind:"project",
+   sub:"سه‌بعدی، بلوک هوشمند، قیدهای پارامتریک و تسلط روی میانبرها؛ جایی که سرعتت چند برابر می‌شه.",
+   labels:["شروع نکردم","در حال انجام","انجام دادم"],
+   items:[
+    {id:"s6-1", fa:"سه‌بعدی پایه: اکسترود و چرخش", en:"3D Basics: Extrude & Revolve", min:60,
+     learn:"از نمای دوبعدی حجم می‌سازی: EXTRUDE برای کشیدن مقطع و REVOLVE برای قطعه‌های دورانی مثل شفت و فلنج.",
+     cmds:[["EXTRUDE","EXT"],["REVOLVE","REV"],["PRESSPULL",""]],
+     ex:"فلنج دوبعدی‌ت رو به حجم سه‌بعدی تبدیل کن و یک شفت پله‌ای با REVOLVE بساز."},
+    {id:"s6-2", fa:"ویرایش حجم‌ها", en:"Solid Editing", min:50,
+     learn:"UNION، SUBTRACT و INTERSECT برای ترکیب حجم‌ها و FILLET سه‌بعدی برای گرد کردن لبه‌ها.",
+     cmds:[["UNION","UNI"],["SUBTRACT","SU"],["INTERSECT","IN"]],
+     ex:"یک بلوک با سوراخ و شیار بساز: حجم اصلی منهای استوانه‌ی سوراخ، با لبه‌های گرد."},
+    {id:"s6-3", fa:"بلوک پویا (Dynamic Block)", en:"Dynamic Blocks", min:60,
+     learn:"بلوکی که کش میاد، می‌چرخه و حالت عوض می‌کنه؛ یک در با عرض قابل تنظیم به جای ده بلوک جدا.",
+     cmds:[["BEDIT","BE"],["BPARAMETER",""],["BACTION",""]],
+     ex:"بلوک در رو پویا کن: عرضش با یک دستگیره از ۷۰ تا ۱۱۰ سانتی‌متر کش بیاد."},
+    {id:"s6-4", fa:"قیدهای پارامتریک", en:"Parametric Constraints", min:50,
+     learn:"قید هندسی و ابعادی: شکل رو طوری قفل می‌کنی که با عوض کردن یک عدد، کل نقشه خودش رو اصلاح کنه.",
+     cmds:[["GEOMCONSTRAINT",""],["DIMCONSTRAINT",""],["PARAMETERS",""]],
+     ex:"یک مستطیل رو با قیدها کاملاً مقید کن و بعد فقط با عوض کردن طولش، شکل رو تغییر بده."},
+    {id:"s6-5", fa:"تسلط بر میانبرها و سفارشی‌سازی", en:"Shortcuts & Customization", min:45,
+     learn:"فایل acad.pgp برای میانبرهای شخصی و CUI برای ریبون و کلیدها؛ محیط رو برای دست خودت بچین.",
+     cmds:[["ALIASEDIT",""],["CUI",""],["PGP",""]],
+     ex:"برای پنج فرمانی که بیشتر استفاده می‌کنی میانبر تک‌حرفی شخصی بساز و یک هفته فقط با اون‌ها کار کن."},
+    {id:"s6-6", fa:"ماکرو و ضبط عملیات", en:"Macros & Action Recorder", min:40,
+     learn:"کارهای تکراری رو با Action Recorder ضبط و با یک کلیک تکرار می‌کنی؛ قدم اول اتوماسیون نقشه‌کشی.",
+     cmds:[["ACTRECORD",""],["ACTSTOP",""],["ACTMANAGER",""]],
+     ex:"ساختن لایه‌های استانداردت رو ضبط کن و روی یک فایل خالی با یک کلیک اجراش کن."},
+    {id:"s6-7", fa:"استخراج داده از نقشه", en:"Data Extraction", min:45,
+     learn:"DATAEXTRACTION مشخصات بلوک‌ها رو به جدول و اکسل تبدیل می‌کنه؛ لیست قطعات و شمارش خودکار از روی نقشه.",
+     cmds:[["DATAEXTRACTION","DX"],["EATTEXT",""]],
+     ex:"از پلانت تعداد درها و پنجره‌ها رو با استخراج داده بشمار و جدولش رو توی نقشه بذار."},
+    {id:"s6-8", fa:"پروژه‌ی نهایی: نقشه‌ی کامل آماده‌ی تحویل", en:"Final Project", min:120,
+     learn:"یک پروژه‌ی کامل از صفر: انتخاب موضوع (قطعه‌ی مکانیکی یا پلان)، ترسیم، اندازه، لی‌اوت، تایتل‌بلوک و PDF نهایی؛ سند تسلطت بر مسیر.",
+     cmds:[["PLOT","Ctrl+P"],["PURGE","PU"]],
+     ex:"پروژه‌ی نهایی رو تحویل بده: فایل DWG تمیز + PDF چاپی، با چک‌لیست تحویل مرحله‌ی پنجم بازبینی‌شده."}
+   ]}
+];
+const ALL_ITEMS = PHASES.flatMap(p=>p.items.map(it=>({...it, phase:p.id, kind:p.kind})));
+const ITEM_BY_ID = Object.fromEntries(ALL_ITEMS.map(it=>[it.id,it]));
+
+/* ================= ابزارها ================= */
+const $ = s=>document.querySelector(s);
+const faNum = n=>String(n).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const todayKey = (d=new Date())=>{ const p=n=>String(n).padStart(2,"0");
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); };
+const jalali = key=>{ try{ return new Intl.DateTimeFormat("fa-IR",{day:"numeric",month:"long"}).format(new Date(key+"T12:00:00")); }
+  catch(e){ return key; } };
+const jalaliFull = key=>{ try{ return new Intl.DateTimeFormat("fa-IR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date(key+"T12:00:00")); }
+  catch(e){ return key; } };
+const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const normDigits = s=>String(s??"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+
+/* ================= وضعیت و ذخیره‌سازی محلی =================
+   پیشرفت فقط در localStorage همین دستگاه ذخیره می‌شود؛ هیچ کلید یا سرویسی در کار نیست. */
+let user=null;
+let state = { name:"", pin:"", items:{}, days:{}, placement:null, updatedAt:0 };
+
+function slugify(name){ return name.trim().replace(/\s+/g,"-").replace(/\//g,"-").toLowerCase(); }
+function localKey(slug){ return "autocad:"+slug; }
+function saveLocal(){ try{ localStorage.setItem(localKey(slugify(state.name)), JSON.stringify(state)); }catch(e){} }
+function loadLocal(slug){ try{ const r=localStorage.getItem(localKey(slug)); return r?JSON.parse(r):null; }catch(e){ return null; } }
+function persist(){ state.updatedAt=Date.now(); saveLocal(); }
+function itemState(id){ return state.items[id]||{status:0,count:0,last:null}; }
+function setItem(id,patch){ state.items[id]={...itemState(id),...patch}; persist(); renderAll(); }
+
+/* ================= ورود ================= */
+function doLogin(){
+  const name=$("#loginName").value.trim(), pin=normDigits($("#loginPin").value.trim()), err=$("#loginErr");
+  if(name.length<2){ err.textContent="اسمت رو بنویس."; return; }
+  if(!/^\d{4}$/.test(pin)){ err.textContent="رمز باید چهار رقم باشه."; return; }
+  const slug=slugify(name);
+  const existing=loadLocal(slug);
+  if(existing && existing.pin && existing.pin!==pin){
+    err.textContent="این اسم قبلاً با رمز دیگه‌ای ثبت شده. رمز درست رو بزن."; return;
+  }
+  state={ name, pin, items:{}, days:{}, placement:null, updatedAt:0 };
+  if(existing) state={...state, ...existing, name, pin};
+  user=slug;
+  try{ localStorage.setItem("autocad:lastUser", JSON.stringify({name})); }catch(e){}
+  persist();
+  $("#login").hidden=true; $("#app").hidden=false; $("#tabBar").hidden=false;
+  buildLogOptions(); renderAll();
+  const splash=$("#splash"); splash.hidden=false;
+  requestAnimationFrame(()=>splash.classList.add("show"));
+  const closeSplash=()=>{ if(splash.hidden) return;
+    splash.classList.remove("show");
+    document.body.classList.add("entered");
+    setTimeout(()=>{ splash.hidden=true;
+      if(!state.placement) openPlacement(); },820); };
+  splash.onclick=closeSplash;
+  setTimeout(closeSplash,2200);
+  err.textContent="";
+}
+$("#loginBtn").addEventListener("click",doLogin);
+$("#loginPin").addEventListener("keydown",e=>{ if(e.key==="Enter") doLogin(); });
+$("#logoutBtn").addEventListener("click",()=>{
+  try{ localStorage.removeItem("autocad:lastUser"); }catch(e){}
+  location.reload();
+});
+(function prefill(){ try{ const r=JSON.parse(localStorage.getItem("autocad:lastUser")||"null");
+  if(r&&r.name) $("#loginName").value=r.name; }catch(e){} })();
+
+/* ================= تب‌ها ================= */
+function goTab(tab){
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+  document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("active",s.id==="page-"+tab));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>goTab(b.dataset.tab)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>goTab(b.dataset.go)));
+
+/* ================= آمار ================= */
+function phaseById(id){ return PHASES.find(p=>p.id===id); }
+function stats(){
+  const days=Object.keys(state.days).sort();
+  const minutes=days.reduce((s,d)=>s+(+state.days[d].minutes||0),0);
+  let streak=0; const cur=new Date(); cur.setHours(12,0,0,0);
+  if(!state.days[todayKey(cur)]) cur.setDate(cur.getDate()-1);
+  while(state.days[todayKey(cur)]){ streak++; cur.setDate(cur.getDate()-1); }
+  const lessons=ALL_ITEMS.filter(it=>it.kind==="lesson"&&itemState(it.id).status===2).length;
+  const projects=ALL_ITEMS.filter(it=>it.kind==="project"&&itemState(it.id).status>=1).length;
+  const score=ALL_ITEMS.reduce((s,it)=>s+itemState(it.id).status,0);
+  const pct=Math.round(score/(ALL_ITEMS.length*2)*100);
+  return {days:days.length,minutes,streak,lessons,projects,pct};
+}
+function phasePct(phase){
+  const score=phase.items.reduce((s,it)=>s+itemState(it.id).status,0);
+  return Math.round(score/(phase.items.length*2)*100);
+}
+const PHASE_ORDER=PHASES.map(p=>p.id);
+function nextItem(){
+  let ids=PHASE_ORDER.slice();
+  const start=state.placement&&state.placement.startPhase;
+  if(start&&ids.includes(start)){
+    const i=ids.indexOf(start);
+    ids=ids.slice(i).concat(ids.slice(0,i));
+  }
+  const order=ids.flatMap(id=>phaseById(id).items);
+  return order.find(it=>itemState(it.id).status===0)
+      || order.find(it=>itemState(it.id).status===1) || null;
+}
+function cmdsHtml(it){
+  if(!it.cmds||!it.cmds.length) return "";
+  return '<div class="cmds">'+it.cmds.map(c=>
+    '<span class="cmd"><b>'+esc(c[0])+"</b>"+(c[1]?' <span>'+esc(c[1])+"</span>":"")+"</span>").join("")+"</div>";
+}
+</script>
+<script>
+"use strict";
+/* ================= خانه ================= */
+function renderHome(){
+  const st=stats();
+  $("#helloName").textContent="سلام "+state.name;
+  $("#helloDate").textContent=jalaliFull(todayKey());
+  $("#stStreak").textContent=faNum(st.streak);
+  $("#stMinutes").textContent=faNum(st.minutes);
+  $("#stPct").textContent=faNum(st.pct)+"٪";
+  $("#homeBar").style.width=st.pct+"%";
+  const today=state.days[todayKey()];
+  $("#homeSummary").innerHTML=
+    "تا امروز <b>"+faNum(st.lessons)+"</b> درس رو کامل کردی و <b>"+faNum(st.projects)+
+    "</b> پروژه انجام دادی، توی <b>"+faNum(st.days)+"</b> روز تمرین."+
+    (today? "<br>تمرین امروزت ثبت شده: "+faNum(today.minutes)+" دقیقه. آفرین، زنجیره‌ت ادامه داره."
+          : "<br>امروز هنوز تمرینی ثبت نکردی؛ حتی بیست دقیقه کشیدن هم زنجیره رو نگه می‌داره.");
+  const nx=nextItem(), box=$("#nextBox");
+  if(!nx){
+    box.innerHTML='<div class="card" style="text-align:center;padding:28px 20px">'+
+      '<div style="font-size:20px;font-weight:800;color:var(--cyan)">رودمپ رو کامل کردی</div>'+
+      '<p style="color:var(--muted);margin:6px 0 0">حالا پروژه‌ی واقعی بکش و سرعتت رو با میانبرها بالا ببر. این مهارت دیگه مال خودته.</p></div>';
+    return;
+  }
+  const ph=PHASES.find(p=>p.items.some(i=>i.id===nx.id));
+  box.innerHTML=
+   '<div class="card next-card"><div class="next-blue">'+
+     '<svg viewBox="0 0 700 150" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">'+
+     '<circle cx="560" cy="75" r="46" stroke="#38BDF8" stroke-width="2"/>'+
+     '<circle cx="560" cy="75" r="26" stroke="#F5B544" stroke-width="1.6" stroke-dasharray="5 5"/>'+
+     '<path d="M560 8v134M493 75h134" stroke="rgba(120,180,240,.5)" stroke-width="1"/>'+
+     '<rect x="90" y="35" width="180" height="80" stroke="#38BDF8" stroke-width="2"/>'+
+     '<path d="M90 35l180 80M270 35L90 115" stroke="rgba(245,181,68,.65)" stroke-width="1.4"/>'+
+     '<path d="M90 132h180M90 126v12M270 126v12" stroke="#93A5BF" stroke-width="1.4"/>'+
+     '<circle cx="390" cy="75" r="4" fill="#E8EEF7"/></svg></div>'+
+   '<div class="next-body"><div class="kicker">امروز چی کار کنم؟ — قدم بعدی تو</div>'+
+     '<h3>'+esc(nx.fa)+'</h3><div class="en">'+esc(nx.en)+' · ~'+faNum(nx.min)+' دقیقه</div>'+
+     '<p>'+esc(nx.learn)+'</p>'+cmdsHtml(nx)+
+     '<div class="exercise"><b>تمرین عملی:</b> '+esc(nx.ex)+'</div>'+
+     '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
+       '<button class="btn amber" style="width:auto;padding:11px 22px" id="nextDone">انجامش دادم</button>'+
+       '<button class="btn ghost" data-go2="roadmap">دیدن در رودمپ</button>'+
+     '</div><div style="margin-top:12px"><span class="chip cy">'+esc(ph.title)+'</span></div>'+
+   '</div></div>';
+  box.querySelector("[data-go2]").addEventListener("click",()=>goTab("roadmap"));
+  $("#nextDone").addEventListener("click",()=>{
+    const cur=itemState(nx.id);
+    setItem(nx.id,{status:Math.min(2,cur.status+1),count:cur.count+1,last:todayKey()});
+    goTab("log");
+    $("#logWhat").value=nx.id; onWhatChange();
+    if(!$("#logMinutes").value) $("#logMinutes").value=nx.min;
+  });
+}
+
+/* ================= رودمپ ================= */
+function itemCard(phase,it,idx){
+  const s=itemState(it.id);
+  const seg=phase.labels.map((lb,i)=>
+    '<button data-id="'+it.id+'" data-st="'+i+'" class="'+(s.status===i?"on s"+i:"")+'">'+lb+'</button>').join("");
+  const meta=[];
+  meta.push("<span>~"+faNum(it.min)+" دقیقه تمرین</span>");
+  if(s.count>0) meta.push("<span>"+faNum(s.count)+" بار تمرین</span>");
+  if(s.last) meta.push("<span>آخرین بار: "+jalali(s.last)+"</span>");
+  return '<div class="item'+(s.status===2?" done":"")+'">'+
+    '<div class="top"><span class="num">'+faNum(idx+1)+'</span>'+
+    '<div><h3>'+esc(it.fa)+'</h3><div class="en">'+esc(it.en)+'</div></div></div>'+
+    '<p class="learn">'+esc(it.learn)+'</p>'+cmdsHtml(it)+
+    '<div class="exercise"><b>تمرین:</b> '+esc(it.ex)+'</div>'+
+    '<div class="seg">'+seg+'</div>'+
+    '<div class="meta">'+meta.join("")+
+      '<span class="count-ctl"><button data-dec="'+it.id+'" aria-label="کم کردن">−</button>'+
+      '<span>تعداد تمرین</span><button data-inc="'+it.id+'" aria-label="اضافه کردن">+</button></span>'+
+    '</div></div>';
+}
+function renderRoadmap(){
+  const nums=["۱","۲","۳","۴","۵","۶"];
+  $("#roadmapBox").innerHTML=PHASES.map((p,pi)=>{
+    const pct=phasePct(p);
+    const quick=pct<100
+      ? '<button class="quick-mark" data-quickmark="'+p.id+'">همه‌ی این مرحله رو بلدم</button>' : "";
+    return '<h2 class="sec"><span class="n">'+nums[pi]+'</span>'+esc(p.title)+'</h2>'+
+      '<p class="sec-sub">'+esc(p.sub)+'</p>'+
+      '<div class="phase-head"><span class="chip cy">'+faNum(p.items.filter(it=>itemState(it.id).status===2).length)+
+        ' از '+faNum(p.items.length)+' کامل</span><span class="pct">'+faNum(pct)+'٪</span></div>'+
+      '<div class="bar phase-bar"><i style="width:'+pct+'%"></i></div>'+quick+
+      p.items.map((it,i)=>itemCard(p,it,i)).join("");
+  }).join("");
+  document.querySelectorAll("[data-quickmark]").forEach(b=>b.addEventListener("click",()=>{
+    const p=phaseById(b.dataset.quickmark);
+    if(!confirm("همه‌ی درس‌های «"+p.title+"» به‌عنوان کامل علامت بخورن؟")) return;
+    p.items.forEach(it=>{ const cur=itemState(it.id);
+      state.items[it.id]={status:2,count:Math.max(1,cur.count),last:cur.last||todayKey()}; });
+    persist(); renderAll();
+  }));
+  document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{
+    const id=b.dataset.id, st=+b.dataset.st, cur=itemState(id);
+    setItem(id,{status:st,last:st>0?todayKey():cur.last,
+                count:st>0&&cur.count===0?1:cur.count});
+  }));
+  document.querySelectorAll("[data-inc]").forEach(b=>b.addEventListener("click",()=>{
+    const cur=itemState(b.dataset.inc);
+    setItem(b.dataset.inc,{count:cur.count+1,last:todayKey(),
+      status:cur.status===0?1:cur.status});
+  }));
+  document.querySelectorAll("[data-dec]").forEach(b=>b.addEventListener("click",()=>{
+    const cur=itemState(b.dataset.dec);
+    setItem(b.dataset.dec,{count:Math.max(0,cur.count-1)});
+  }));
+}
+
+/* ================= ثبت تمرین ================= */
+const MOODS=["خسته","معمولی","خوب","متمرکز","عالی"];
+let moodSel=3;
+function buildLogOptions(){
+  const sel=$("#logWhat");
+  sel.innerHTML=PHASES.map(p=>'<optgroup label="'+esc(p.title)+'">'+
+    p.items.map(it=>'<option value="'+it.id+'">'+esc(it.fa)+'</option>').join("")+"</optgroup>").join("")+
+    '<option value="free">تمرین آزاد / پروژه‌ی شخصی</option>';
+  $("#moodRow").innerHTML=MOODS.map((m,i)=>{
+    const smile=["M8 16c1.5-1.6 6.5-1.6 8 0","M8.5 15.5h7","M8 14.5c1.5 1.8 6.5 1.8 8 0",
+                 "M7.5 14c1.8 2.6 7.2 2.6 9 0","M7.5 13.5c1.8 3.2 7.2 3.2 9 0"][i];
+    return '<button type="button" data-mood="'+(i+1)+'" class="'+(moodSel===i+1?"on":"")+'">'+
+      '<svg class="face" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">'+
+      '<circle cx="12" cy="12" r="9"/><circle cx="8.6" cy="10" r=".6" fill="currentColor"/><circle cx="15.4" cy="10" r=".6" fill="currentColor"/>'+
+      '<path d="'+smile+'"/></svg>'+m+'</button>';
+  }).join("");
+  document.querySelectorAll("#moodRow button").forEach(b=>b.addEventListener("click",()=>{
+    moodSel=+b.dataset.mood;
+    document.querySelectorAll("#moodRow button").forEach(x=>x.classList.toggle("on",+x.dataset.mood===moodSel));
+  }));
+  const d=$("#logDate"); d.value=todayKey(); d.max=todayKey(); fillLogForm();
+}
+function onWhatChange(){ $("#logWhatFreeWrap").hidden=$("#logWhat").value!=="free"; }
+$("#logWhat").addEventListener("change",onWhatChange);
+function fillLogForm(){
+  const e=state.days[$("#logDate").value];
+  if(e){ $("#logMinutes").value=e.minutes||"";
+    $("#logWhat").value=ITEM_BY_ID[e.whatId]?e.whatId:"free";
+    $("#logWhatFree").value=ITEM_BY_ID[e.whatId]?"":(e.what||"");
+    moodSel=e.mood||3; $("#logNote").value=e.note||"";
+    document.querySelectorAll("#moodRow button").forEach(x=>x.classList.toggle("on",+x.dataset.mood===moodSel));
+  } else { $("#logMinutes").value=""; $("#logNote").value=""; $("#logWhatFree").value=""; }
+  onWhatChange();
+}
+$("#logDate").addEventListener("change",fillLogForm);
+$("#logSave").addEventListener("click",()=>{
+  const date=$("#logDate").value||todayKey();
+  const minutes=parseInt(normDigits($("#logMinutes").value),10);
+  const msg=$("#logMsg");
+  if(!minutes||minutes<1){ msg.style.color="var(--red)"; msg.textContent="چند دقیقه تمرین کردی؟ اونو بنویس."; return; }
+  const whatId=$("#logWhat").value;
+  const what=whatId==="free"?($("#logWhatFree").value.trim()||"تمرین آزاد"):ITEM_BY_ID[whatId].fa;
+  state.days[date]={minutes,what,whatId:whatId==="free"?null:whatId,mood:moodSel,
+                    note:$("#logNote").value.trim()};
+  if(whatId!=="free"){ const cur=itemState(whatId);
+    state.items[whatId]={status:Math.max(1,cur.status),count:cur.count+1,last:date}; }
+  persist(); renderAll();
+  msg.style.color="var(--green)";
+  msg.textContent="ثبت شد. "+faNum(minutes)+" دقیقه به مسیرت اضافه شد.";
+});
+function renderHistory(){
+  const dates=Object.keys(state.days).sort().reverse();
+  const box=$("#historyBox");
+  if(!dates.length){ box.innerHTML='<div class="empty">هنوز تمرینی ثبت نشده. اولینش رو امروز بنویس.</div>'; return; }
+  box.innerHTML=dates.slice(0,60).map(d=>{ const e=state.days[d];
+    const parts=jalali(d).split(" ");
+    return '<div class="hist-item"><div class="d"><b>'+esc(parts[0]||"")+'</b><span>'+esc(parts.slice(1).join(" "))+'</span></div>'+
+      '<div><div class="what">'+esc(e.what||"تمرین")+'</div>'+
+      '<div class="sub">'+faNum(e.minutes)+" دقیقه · تمرکز: "+(MOODS[(e.mood||3)-1]||"")+
+      (e.note?" · "+esc(e.note):"")+'</div></div></div>';
+  }).join("");
+}
+
+/* ================= پیشرفت و نشان‌ها ================= */
+function maxStreak(){
+  const set=new Set(Object.keys(state.days)); let best=0;
+  set.forEach(d=>{ const prev=new Date(d+"T12:00:00"); prev.setDate(prev.getDate()-1);
+    if(set.has(todayKey(prev))) return;
+    let len=0; const cur=new Date(d+"T12:00:00");
+    while(set.has(todayKey(cur))){ len++; cur.setDate(cur.getDate()+1); }
+    best=Math.max(best,len); });
+  return best;
+}
+const phaseDone=id=>phaseById(id).items.every(it=>itemState(it.id).status===2);
+const BADGES=[
+ {t:"اولین خط",d:"اولین تمرین ثبت شد",ok:s=>s.days>=1},
+ {t:"سه روز پیاپی",d:"زنجیره‌ی ۳ روزه",ok:()=>maxStreak()>=3},
+ {t:"یک هفته‌ی کامل",d:"زنجیره‌ی ۷ روزه",ok:()=>maxStreak()>=7},
+ {t:"محیط رو شناختی",d:"مرحله‌ی اول تموم شد",ok:()=>phaseDone("p1")},
+ {t:"ترسیم پایه کامل",d:"مرحله‌ی دوم تموم شد",ok:()=>phaseDone("p2")},
+ {t:"دست ویرایشگر",d:"مرحله‌ی سوم تموم شد",ok:()=>phaseDone("p3")},
+ {t:"نقشه‌ی خوانا",d:"مرحله‌ی چهارم تموم شد",ok:()=>phaseDone("p4")},
+ {t:"اولین پروژه",d:"یک پروژه انجام دادی",ok:s=>s.projects>=1},
+ {t:"نقشه‌کش کاربردی",d:"مرحله‌ی پنجم تموم شد",ok:()=>phaseDone("p5")},
+ {t:"۱۰۰۰ دقیقه",d:"مجموع تمرین به ۱۰۰۰ دقیقه رسید",ok:s=>s.minutes>=1000},
+ {t:"نیمه‌ی راه",d:"پیشرفت رودمپ از ۵۰٪ گذشت",ok:s=>s.pct>=50},
+ {t:"حرفه‌ای",d:"مرحله‌ی ششم تموم شد",ok:()=>phaseDone("p6")},
+ {t:"رودمپ کامل",d:"همه‌ی مرحله‌ها تموم شد",ok:s=>s.pct>=100}
+];
+const badgeSvg='<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="26" r="16" fill="rgba(245,181,68,.18)" stroke="#F5B544" stroke-width="2.5"/>'+
+ '<circle cx="32" cy="26" r="7" stroke="#38BDF8" stroke-width="2"/>'+
+ '<path d="M32 10v9M32 33v9M16 26h9M39 26h9" stroke="#38BDF8" stroke-width="2"/>'+
+ '<path d="M24 40l-4 14 12-6 12 6-4-14" fill="#B45309"/></svg>';
+function renderProgress(){
+  const st=stats();
+  $("#pStreak").textContent=faNum(st.streak);
+  $("#pDays").textContent=faNum(st.days);
+  $("#pMinutes").textContent=faNum(st.minutes);
+  $("#pLessons").textContent=faNum(st.lessons);
+  $("#pProjects").textContent=faNum(st.projects);
+  $("#pPct").textContent=faNum(st.pct)+"٪";
+  const today=new Date(); today.setHours(12,0,0,0);
+  const start=new Date(today); start.setDate(start.getDate()-83);
+  start.setDate(start.getDate()-((start.getDay()+1)%7)); /* شروع از شنبه */
+  let cells="";
+  for(let i=0;i<84;i++){ const d=new Date(start); d.setDate(d.getDate()+i);
+    if(d>today){ cells+='<i style="visibility:hidden"></i>'; continue; }
+    const e=state.days[todayKey(d)]; const m=e?+e.minutes||0:0;
+    const lvl=m===0?"":m<15?"l1":m<30?"l2":m<60?"l3":"l4";
+    cells+='<i class="'+lvl+'" title="'+jalali(todayKey(d))+(m?" — "+faNum(m)+" دقیقه":"")+'"></i>';
+  }
+  $("#heatBox").innerHTML=cells;
+  $("#badgeBox").innerHTML=BADGES.map(b=>
+    '<div class="badge'+(b.ok(st)?" got":"")+'">'+badgeSvg+"<b>"+b.t+"</b><span>"+b.d+"</span></div>").join("");
+}
+function renderAll(){ renderHome(); renderRoadmap(); renderHistory(); renderProgress(); }
+
+/* ================= پشتیبان ================= */
+$("#exportBtn").addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="autocad-progress-"+todayKey()+".json";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  $("#backupMsg").textContent="فایل پشتیبان دانلود شد.";
+});
+$("#importBtn").addEventListener("click",()=>$("#importFile").click());
+$("#importFile").addEventListener("change",e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const msg=$("#backupMsg");
+  f.text().then(t=>{
+    const data=JSON.parse(t);
+    if(!data||typeof data!=="object"||!data.items||!data.days) throw new Error("bad");
+    state={...state, items:data.items||{}, days:data.days||{},
+           placement:data.placement||state.placement};
+    persist(); buildLogOptions(); renderAll();
+    msg.style.color="var(--green)"; msg.textContent="پشتیبان وارد شد و پیشرفتت به‌روز شد.";
+  }).catch(()=>{ msg.style.color="var(--red)"; msg.textContent="این فایل پشتیبان معتبر نیست."; });
+  e.target.value="";
+});
+
+/* ================= تست تعیین سطح ================= */
+const PLACE_QS=[
+ {key:"exp", q:"تجربه‌ت با اتوکد چقدره؟", type:"single", opts:[
+   ["تازه شروع می‌کنم",0],["چند هفته‌ست تمرین می‌کنم",1],
+   ["چند ماهه نقشه می‌کشم",2],["حرفه‌ای نقشه می‌کشم",3]]},
+ {key:"skills", q:"کدوم‌ها رو راحت انجام می‌دی؟", hint:"هرکدوم رو که بلدی انتخاب کن؛ هیچ‌کدوم هم اشکالی نداره.", type:"multi", opts:[
+   ["کشیدن خط و دایره با اندازه‌ی دقیق",1],["مختصات نسبی و قطبی",2],
+   ["Trim و Fillet و Offset",2],["لایه‌بندی نقشه",2],
+   ["اندازه‌گذاری و هاشور",3],["بلوک ساختن",3],
+   ["Layout و چاپ PDF با مقیاس",4],["مدل‌سازی سه‌بعدی",4]]},
+ {key:"shortcuts", q:"با میانبرها چقدر کار می‌کنی؟", type:"single", opts:[
+   ["فقط با موس و ریبون",0],["چند میانبر اصلی رو بلدم",1],
+   ["بیشتر فرمان‌ها رو تایپ می‌کنم",2]]},
+ {key:"goal", q:"هدفت چیه؟", hint:"می‌تونی چند تا رو انتخاب کنی.", type:"multi", opts:[
+   ["نقشه‌ی قطعات مکانیکی",0],["پلان و معماری",0],
+   ["دانشگاه و درس نقشه‌کشی",0],["کار و پروژه‌ی واقعی",0]]}
+];
+let placeAns={};
+function openPlacement(){
+  placeAns={};
+  const retake=!!state.placement;
+  $("#placeWrap").innerHTML=
+    "<h2>تست تعیین سطح</h2>"+
+    '<p class="place-sub">چند سؤال کوتاه تا مسیر رو از جای درست شروع کنی. صادقانه جواب بده؛ جواب غلطی وجود نداره.</p>'+
+    PLACE_QS.map((q,qi)=>
+      '<div class="q-card"><h3>'+esc(q.q)+"</h3>"+
+      (q.hint?'<p class="hint">'+esc(q.hint)+"</p>":"")+
+      '<div class="opts">'+q.opts.map((o,oi)=>
+        '<button type="button" data-q="'+qi+'" data-o="'+oi+'">'+esc(o[0])+"</button>").join("")+
+      "</div></div>").join("")+
+    '<button class="btn amber" id="placeSubmit">دیدن نتیجه</button>'+
+    '<div class="login-err" id="placeErr"></div>'+
+    '<button class="place-skip" id="placeSkip">'+(retake?"بستن":"فعلاً ردش کن")+"</button>";
+  $("#placement").hidden=false;
+  $("#placement").scrollTop=0;
+  document.querySelectorAll("#placeWrap .opts button").forEach(b=>b.addEventListener("click",()=>{
+    const q=PLACE_QS[+b.dataset.q], oi=+b.dataset.o;
+    if(q.type==="single"){
+      placeAns[q.key]=[oi];
+      b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+    } else {
+      const arr=placeAns[q.key]||(placeAns[q.key]=[]);
+      const i=arr.indexOf(oi);
+      if(i>=0) arr.splice(i,1); else arr.push(oi);
+      b.classList.toggle("on",i<0);
+    }
+  }));
+  $("#placeSkip").addEventListener("click",()=>{
+    if(!state.placement){
+      state.placement={skipped:true,date:todayKey()};
+      persist();
+    }
+    $("#placement").hidden=true;
+  });
+  $("#placeSubmit").addEventListener("click",submitPlacement);
+}
+function submitPlacement(){
+  const missing=PLACE_QS.filter(q=>q.type==="single"&&!(placeAns[q.key]||[]).length);
+  if(missing.length){
+    $("#placeErr").textContent="به همه‌ی سؤال‌ها جواب بده تا نتیجه دقیق بشه.";
+    return;
+  }
+  let score=0;
+  const answers={};
+  PLACE_QS.forEach(q=>{
+    const sel=placeAns[q.key]||[];
+    answers[q.key]=sel.map(oi=>q.opts[oi][0]);
+    sel.forEach(oi=>{ score+=q.opts[oi][1]; });
+  });
+  let level,startPhase,explain;
+  if(score>=16){
+    level="پیشرفته"; startPhase="p6";
+    explain="پایه و نقشه‌کشی کاربردی رو بلدی. برو سراغ سه‌بعدی، بلوک پویا و سرعت حرفه‌ای؛ پروژه‌ی نهایی رو هم جدی بگیر.";
+  } else if(score>=11){
+    level="نقشه‌کش در مسیر حرفه‌ای شدن"; startPhase="p5";
+    explain="ابزارها رو بلدی؛ حالا وقتشه نقشه‌ی واقعی بکشی و چاپ کنی. از پروژه‌های کاربردی شروع کن و هرجا کم آوردی برگرد به درسش.";
+  } else if(score>=6){
+    level="در مسیر"; startPhase="p3";
+    explain="کشیدن پایه رو بلدی. از ویرایش و دقت شروع کن تا سرعتت بالا بره، بعد اندازه‌گذاری و بلوک.";
+  } else if(score>=3){
+    level="تازه‌کارِ آشنا با محیط"; startPhase="p2";
+    explain="محیط رو می‌شناسی؛ حالا ترسیم پایه رو اصولی و با میانبر یاد بگیر، درس‌به‌درس با تمرین.";
+  } else {
+    level="تازه‌کار"; startPhase="p1";
+    explain="بهترین شروع، شروع از پایه‌ست: اول محیط و مختصات، بعد کشیدن. چند هفته‌ی دیگه خودت تعجب می‌کنی چقدر جلو رفتی.";
+  }
+  state.placement={answers,score,level,startPhase,date:todayKey()};
+  persist();
+  const startTitle=phaseById(startPhase).title;
+  const earlier=PHASE_ORDER.slice(0,PHASE_ORDER.indexOf(startPhase));
+  $("#placeWrap").innerHTML=
+    '<div class="place-result">'+
+    '<span class="chip cy">نتیجه‌ی تست تعیین سطح</span>'+
+    '<div class="lvl">سطح تو: '+esc(level)+"</div>"+
+    "<p>"+esc(explain)+"</p>"+
+    '<p>نقطه‌ی شروع پیشنهادی: <b style="color:var(--cyan)">'+esc(startTitle)+"</b></p>"+
+    '<div class="place-actions">'+
+      '<button class="btn amber" id="placeStart">از اینجا شروع کن</button>'+
+      (earlier.length
+        ? '<button class="btn ghost" id="placeMark" style="width:100%">مرحله‌های قبلی رو بلدم</button>'+
+          '<button class="place-skip" id="placeKeep">نه، مرحله‌های قبلی باز بمونن</button>'
+        : "")+
+    "</div></div>";
+  $("#placement").scrollTop=0;
+  const close=()=>{ $("#placement").hidden=true; renderAll(); };
+  $("#placeStart").addEventListener("click",()=>{ close(); goTab("roadmap"); });
+  if(earlier.length){
+    $("#placeMark").addEventListener("click",()=>{
+      earlier.forEach(pid=>phaseById(pid).items.forEach(it=>{
+        const cur=itemState(it.id);
+        state.items[it.id]={status:2,count:Math.max(1,cur.count),last:cur.last||todayKey()};
+      }));
+      persist(); close(); goTab("roadmap");
+    });
+    $("#placeKeep").addEventListener("click",close);
+  }
+}
+$("#placeBtnHome").addEventListener("click",openPlacement);
+$("#placeBtnProgress").addEventListener("click",openPlacement);
+</script>
+</body>
+</html>
