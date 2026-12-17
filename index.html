@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>اتوکد از صفر | AutoCAD — نقشه‌کشی قدم‌به‌قدم</title>
-<meta name="description" content="با این سایت می‌تونی اتوکد یاد بگیری؛ رودمپ شش‌مرحله‌ای از رابط کاربری و ترسیم پایه تا نقشه‌کشی کاربردی و سه‌بعدی، با ثبت پیشرفت هر روز.">
+<title>اتوکد از صفر | AutoCAD — مکانیک و معماری</title>
+<meta name="description" content="یادگیری اتوکد با دو مسیر مکانیک و معماری بر اساس دوره‌های یوتیوب، آموزش نصب ۲۰۱۶ تا ۲۰۲۶ و آموزش متنی زیر هر ویدیو.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
 <style>
 :root{
   --bg:#0A111E; --bg2:#0E1830; --panel:#111E36; --panel2:#152642;
@@ -258,919 +259,347 @@ body.entered #app>*:nth-child(5){animation-delay:.32s}
 #splash .mark{width:74px; height:74px; animation:rise 1s ease both}
 #splash .made{font-size:32px; font-weight:800; animation:rise 1s .15s ease both}
 #splash .sub{font-size:13px; color:var(--muted); animation:rise 1s .35s ease both; letter-spacing:3px}
+
+.track-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.track-card{text-align:right;background:linear-gradient(180deg,rgba(26,45,78,.8),rgba(17,30,54,.9));
+ border:1.5px solid var(--line);border-radius:var(--radius);padding:18px;color:var(--ink);box-shadow:var(--shadow)}
+.track-card.on{border-color:var(--cyan)}
+.track-card b{font-size:19px;display:block}
+.track-card span{color:var(--muted);font-size:13px;display:block;margin-top:4px;line-height:1.8}
+.year-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.year-row button{border:1.5px solid var(--line);background:rgba(6,12,24,.45);color:#C4D2E6;
+ border-radius:99px;padding:7px 15px;font-size:14px;font-weight:700}
+.year-row button.on{border-color:var(--amber);background:var(--amber-soft);color:var(--amber)}
+.year-row button.done{border-color:rgba(74,222,128,.6);color:var(--green)}
+.vid-box{margin:12px 0}
+.vid-frame{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.vid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+details.txt{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:rgba(6,12,24,.35)}
+details.txt summary{cursor:pointer;font-weight:800;color:var(--cyan);font-size:15px}
+details.txt ol{margin:10px 0;padding-inline-start:22px}
+details.txt li{margin:6px 0;font-size:14.5px;color:#C4D2E6}
+.done-btn{margin-top:12px}
+
 </style>
 </head>
 <body>
-
-<div id="login">
-  <div class="login-card">
-    <svg width="62" height="62" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <rect x="6" y="6" width="52" height="52" rx="4" stroke="#38BDF8" stroke-width="2.5"/>
-      <circle cx="32" cy="32" r="13" stroke="#F5B544" stroke-width="2.5"/>
-      <path d="M32 6v16M32 42v16M6 32h16M42 32h16" stroke="#38BDF8" stroke-width="2"/>
-      <circle cx="32" cy="32" r="2.6" fill="#E8EEF7"/>
-    </svg>
-    <h1>اتوکد از صفر</h1>
-    <p>نقشه‌کشی رو قدم‌به‌قدم یاد بگیر؛ از اولین خط تا نقشه‌ی کامل و آماده‌ی چاپ.</p>
-    <div class="field"><label for="loginName">اسمت</label>
-      <input id="loginName" type="text" placeholder="مثلاً: علی" autocomplete="name"></div>
-    <div class="field"><label for="loginPin">رمز چهاررقمی</label>
-      <input id="loginPin" class="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••"></div>
-    <button class="btn" id="loginBtn">شروع کن</button>
-    <div class="login-err" id="loginErr"></div>
-    <div class="login-note">بار اول با هر اسم، همون رمز برات ثبت می‌شه؛ دفعات بعد با همون رمز وارد شو تا پیشرفتت رو ببینی. پیشرفت روی همین دستگاه ذخیره می‌شه.</div>
-  </div>
-</div>
+<div id="login"><div class="login-card">
+<svg width="62" height="62" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="4" stroke="#38BDF8" stroke-width="2.5"/><circle cx="32" cy="32" r="13" stroke="#F5B544" stroke-width="2.5"/><path d="M32 6v16M32 42v16M6 32h16M42 32h16" stroke="#38BDF8" stroke-width="2"/><circle cx="32" cy="32" r="2.6" fill="#E8EEF7"/></svg>
+<h1>اتوکد از صفر</h1><p>اول نصب، بعد مسیرت رو انتخاب کن: مکانیک یا معماری. هر درس ویدیو داره و زیرش آموزش متنی.</p>
+<div class="field"><label for="loginName">اسمت</label><input id="loginName" type="text" placeholder="مثلاً: علی" autocomplete="name"></div>
+<div class="field"><label for="loginPin">رمز چهاررقمی</label><input id="loginPin" class="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••"></div>
+<button class="btn" id="loginBtn">شروع کن</button><div class="login-err" id="loginErr"></div>
+<div class="login-note">بار اول با هر اسم، همون رمز برات ثبت می‌شه. پیشرفت روی همین دستگاه ذخیره می‌شه.</div>
+</div></div>
 
 <div id="splash" hidden>
-  <svg class="mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-    <rect x="6" y="6" width="52" height="52" rx="4" stroke="#38BDF8" stroke-width="2.5"/>
-    <circle cx="32" cy="32" r="13" stroke="#F5B544" stroke-width="2.5"/>
-    <path d="M32 6v16M32 42v16M6 32h16M42 32h16" stroke="#38BDF8" stroke-width="2"/>
-    <circle cx="32" cy="32" r="2.6" fill="#E8EEF7"/>
-  </svg>
-  <div class="made">اتوکد از صفر</div>
-  <div class="sub">AUTOCAD · STEP BY STEP</div>
-</div>
-
-<div id="placement" hidden><div class="place-wrap" id="placeWrap"></div></div>
+<svg class="mark" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="4" stroke="#38BDF8" stroke-width="2.5"/><circle cx="32" cy="32" r="13" stroke="#F5B544" stroke-width="2.5"/><path d="M32 6v16M32 42v16M6 32h16M42 32h16" stroke="#38BDF8" stroke-width="2"/><circle cx="32" cy="32" r="2.6" fill="#E8EEF7"/></svg>
+<div class="made">اتوکد از صفر</div><div class="sub">AUTOCAD · STEP BY STEP</div></div>
 
 <div class="wrap" id="app" hidden>
-  <header>
-    <div class="logo">
-      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <rect x="6" y="6" width="52" height="52" rx="4" stroke="#38BDF8" stroke-width="2.5"/>
-        <circle cx="32" cy="32" r="13" stroke="#F5B544" stroke-width="2.5"/>
-        <path d="M32 6v16M32 42v16M6 32h16M42 32h16" stroke="#38BDF8" stroke-width="2"/>
-        <circle cx="32" cy="32" r="2.6" fill="#E8EEF7"/>
-      </svg>
-      <span><span class="name">اتوکد از صفر</span><br><span class="latin">AUTOCAD</span></span>
-    </div>
-    <p class="tagline">نقشه‌کشی قدم‌به‌قدم، از اولین خط تا چاپ نقشه</p>
-    <div class="sync"><span class="dot"></span><span>پیشرفت روی همین دستگاه ذخیره می‌شه</span></div>
-  </header>
+<header><div class="logo">
+<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="4" stroke="#38BDF8" stroke-width="2.5"/><circle cx="32" cy="32" r="13" stroke="#F5B544" stroke-width="2.5"/><path d="M32 6v16M32 42v16M6 32h16M42 32h16" stroke="#38BDF8" stroke-width="2"/><circle cx="32" cy="32" r="2.6" fill="#E8EEF7"/></svg>
+<span><span class="name">اتوکد از صفر</span><br><span class="latin">AUTOCAD</span></span></div>
+<p class="tagline">نصب، انتخاب مسیر، و یادگیری قدم‌به‌قدم با ویدیو و متن</p>
+<div class="sync"><span class="dot"></span><span>پیشرفت روی همین دستگاه ذخیره می‌شه</span></div></header>
 
-  <!-- خانه -->
-  <section class="page active" id="page-home">
-    <div class="hello" id="helloName">سلام</div>
-    <p class="hello-sub" id="helloDate"></p>
-    <div id="nextBox"></div>
-    <div class="stat-row">
-      <div class="stat"><b id="stStreak">۰</b><span>روز زنجیره</span></div>
-      <div class="stat"><b id="stMinutes">۰</b><span>دقیقه تمرین</span></div>
-      <div class="stat"><b id="stPct">۰٪</b><span>پیشرفت رودمپ</span></div>
-    </div>
-    <div class="card">
-      <b style="color:var(--cyan)">برنامه‌ی هفته — کم ولی هر روز</b>
-      <div class="week">
-        <div class="row"><span class="day">شنبه</span><span>درس جدید از رودمپ + تمرینش</span></div>
-        <div class="row"><span class="day">یکشنبه</span><span>تکرار فرمان‌ها با میانبر، بدون موس</span></div>
-        <div class="row"><span class="day">دوشنبه</span><span>درس جدید از رودمپ + تمرینش</span></div>
-        <div class="row"><span class="day">سه‌شنبه</span><span>تمرین نقشه‌ی کوچک (قطعه یا پلان ساده)</span></div>
-        <div class="row"><span class="day">چهارشنبه</span><span>درس جدید از رودمپ + تمرینش</span></div>
-        <div class="row"><span class="day">پنجشنبه</span><span>پروژه‌ی هفته: یک نقشه‌ی کامل با اندازه و چاپ</span></div>
-        <div class="row"><span class="day">جمعه</span><span class="rest">استراحت یا مرور سبک میانبرها</span></div>
-      </div>
-      <p style="margin:10px 0 0;font-size:13.5px;color:var(--muted)">قانون طلایی: هر درس رو همون روز با دست خودت توی اتوکد بکش. دیدن بدون کشیدن، یادگیری نیست.</p>
-    </div>
-    <div class="card">
-      <b style="color:var(--cyan)">مسیرت تا اینجا</b>
-      <div class="bar" style="margin:12px 0 8px"><i id="homeBar" style="width:0%"></i></div>
-      <div id="homeSummary" style="font-size:14px;color:#C4D2E6"></div>
-      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
-        <button class="btn ghost" data-go="roadmap">دیدن رودمپ</button>
-        <button class="btn ghost" data-go="log">ثبت تمرین امروز</button>
-        <button class="btn ghost" id="placeBtnHome">تست تعیین سطح</button>
-      </div>
-    </div>
-    <div class="card">
-      <b style="color:var(--cyan)">منابع رایگان کنار مسیر</b>
-      <div class="res-row">
-        <a href="https://help.autodesk.com/view/ACD/2027/ENU?guid=ACD_FOUNDATIONS_STEP_BY_STEP_LANDING" target="_blank" rel="noopener">
-          <span>AutoCAD Foundations — آموزش رسمی اتودسک<small>مسیر قدم‌به‌قدم رسمی، از رابط کاربری تا چاپ نقشه</small></span><span class="arr">←</span></a>
-        <a href="https://www.autodesk.com/solutions/aec/autocad-tutorials" target="_blank" rel="noopener">
-          <span>آموزش‌های اتوکد در سایت اتودسک<small>مرکز آموزش رسمی برای مبتدی تا حرفه‌ای</small></span><span class="arr">←</span></a>
-        <a href="https://www.youtube.com/watch?v=cmR9cfWJRUU" target="_blank" rel="noopener">
-          <span>دوره‌ی مبتدی SourceCAD در یوتیوب<small>آموزش تصویری مرتب، از اولین خط تا پروژه و چاپ</small></span><span class="arr">←</span></a>
-        <a href="https://www.youtube.com/watch?v=OL_csE-5Wd8" target="_blank" rel="noopener">
-          <span>آموزش کامل مبتدی CAD in Black<small>یک ویدیوی جامع برای مرور همه‌ی ابزارهای اصلی</small></span><span class="arr">←</span></a>
-      </div>
-    </div>
-    <div class="note"><b>یه نکته‌ی مهم:</b> اتوکد با میانبرها سریع می‌شه، نه با موس. از همین هفته هر فرمانی رو با تایپ اسم یا میانبرش اجرا کن؛
-      هفته‌ی اول کنده، ولی بعدش دستت خودش می‌ره. و همیشه با اندازه‌ی واقعی بکش؛ مقیاس مال موقع چاپه، نه موقع کشیدن.</div>
-  </section>
+<section class="page active" id="page-home">
+<div class="hello" id="helloName">سلام</div><p class="hello-sub" id="helloDate"></p>
+<div id="installBox"></div>
+<div class="card"><b style="color:var(--cyan);font-size:18px">مسیرت رو انتخاب کن</b>
+<p style="color:var(--muted);font-size:14px;margin:6px 0 0">هر مسیر بر اساس یک دوره‌ی کامل یوتیوب چیده شده و درس‌ها به ترتیب همون پلی‌لیستن. زیر هر ویدیو آموزش متنی هم هست؛ حوصله‌ی ویدیو نداشتی، همونو بخون.</p>
+<div class="track-grid" id="trackGrid"></div>
+<div id="courseInfo" style="font-size:14px;color:#C4D2E6"></div></div>
+<div id="nextBox"></div>
+<div class="stat-row">
+<div class="stat"><b id="stStreak">۰</b><span>روز زنجیره</span></div>
+<div class="stat"><b id="stMinutes">۰</b><span>دقیقه تمرین</span></div>
+<div class="stat"><b id="stPct">۰٪</b><span>پیشرفت مسیر</span></div></div>
+<div class="card"><b style="color:var(--cyan)">برنامه‌ی هفته — کم ولی هر روز</b>
+<div class="week">
+<div class="row"><span class="day">شنبه</span><span>یک درس ویدیویی + تمرینش</span></div>
+<div class="row"><span class="day">یکشنبه</span><span>مرور آموزش متنی درس قبلی و تکرار فرمان‌ها</span></div>
+<div class="row"><span class="day">دوشنبه</span><span>یک درس ویدیویی + تمرینش</span></div>
+<div class="row"><span class="day">سه‌شنبه</span><span>نقشه‌ی کوچک آزاد (قطعه یا پلان)</span></div>
+<div class="row"><span class="day">چهارشنبه</span><span>یک درس ویدیویی + تمرینش</span></div>
+<div class="row"><span class="day">پنجشنبه</span><span>پروژه‌ی هفته: نقشه‌ی کامل با اندازه و خروجی</span></div>
+<div class="row"><span class="day">جمعه</span><span class="rest">استراحت یا مرور سبک میانبرها</span></div></div>
+<p style="margin:10px 0 0;font-size:13.5px;color:var(--muted)">قانون طلایی: هر درس رو همون روز با دست خودت بکش. دیدن یا خوندن بدون کشیدن، یادگیری نیست.</p></div>
+<div class="note"><b>یوتیوب باز نمی‌شه؟</b> از ایران معمولاً یوتیوب بدون VPN باز نمی‌شه؛ برای همین زیر هر درس آموزش متنی کامل هست و دکمه‌ی «تماشا در یوتیوب» هم جدا گذاشته شده.</div>
+</section>
 
-  <!-- رودمپ -->
-  <section class="page" id="page-roadmap">
-    <div id="roadmapBox"></div>
-  </section>
+<section class="page" id="page-roadmap"><div id="roadmapBox"></div></section>
 
-  <!-- ثبت تمرین -->
-  <section class="page" id="page-log">
-    <h2 class="sec"><span class="n">✎</span> تمرین امروز</h2>
-    <p class="sec-sub">هر روز حتی بیست دقیقه کشیدن هم حسابه. ثبتش کن تا زنجیره‌ت ساخته بشه.</p>
-    <div class="card">
-      <div class="field"><label for="logDate">تاریخ</label><input id="logDate" type="date"></div>
-      <div class="field"><label for="logWhat">چی تمرین کردی؟</label>
-        <select id="logWhat"></select></div>
-      <div class="field" id="logWhatFreeWrap" hidden><label for="logWhatFree">توضیح تمرین</label>
-        <input id="logWhatFree" type="text" placeholder="مثلاً: کشیدن پلان اتاقم"></div>
-      <div class="field"><label for="logMinutes">چند دقیقه؟</label>
-        <input id="logMinutes" type="text" inputmode="numeric" placeholder="۳۰"></div>
-      <div class="field"><label>تمرکز و حال‌وهوات چطور بود؟</label>
-        <div class="mood-row" id="moodRow"></div></div>
-      <div class="field"><label for="logNote">یادداشت (اختیاری)</label>
-        <textarea id="logNote" rows="2" placeholder="امروز چی یاد گرفتی؟ کجا گیر کردی؟"></textarea></div>
-      <button class="btn amber" id="logSave">ثبت تمرین</button>
-      <div class="login-err" id="logMsg" style="color:var(--green)"></div>
-    </div>
-    <h2 class="sec"><span class="n">≡</span> سابقه‌ی تمرین‌ها</h2>
-    <div class="card" id="historyBox"></div>
-  </section>
+<section class="page" id="page-log">
+<h2 class="sec"><span class="n">✎</span> تمرین امروز</h2>
+<p class="sec-sub">هر روز حتی بیست دقیقه کشیدن هم حسابه.</p>
+<div class="card">
+<div class="field"><label for="logDate">تاریخ</label><input id="logDate" type="date"></div>
+<div class="field"><label for="logWhat">چی تمرین کردی؟</label><select id="logWhat"></select></div>
+<div class="field" id="logWhatFreeWrap" hidden><label for="logWhatFree">توضیح تمرین</label><input id="logWhatFree" type="text" placeholder="مثلاً: کشیدن پلان اتاقم"></div>
+<div class="field"><label for="logMinutes">چند دقیقه؟</label><input id="logMinutes" type="text" inputmode="numeric" placeholder="۳۰"></div>
+<div class="field"><label>تمرکزت چطور بود؟ (۱ تا ۵)</label><div class="mood-row" id="moodRow"></div></div>
+<div class="field"><label for="logNote">یادداشت (اختیاری)</label><textarea id="logNote" rows="2"></textarea></div>
+<button class="btn amber" id="logSave">ثبت تمرین</button>
+<div class="login-err" id="logMsg" style="color:var(--green)"></div></div>
+<h2 class="sec"><span class="n">≡</span> سابقه‌ی تمرین‌ها</h2>
+<div class="card" id="historyBox"></div></section>
 
-  <!-- پیشرفت من -->
-  <section class="page" id="page-progress">
-    <h2 class="sec"><span class="n">٪</span> پیشرفت من</h2>
-    <p class="sec-sub">هر خطی که کشیدی اینجاست.</p>
-    <div class="stat-row">
-      <div class="stat"><b id="pStreak">۰</b><span>زنجیره‌ی فعلی (روز)</span></div>
-      <div class="stat"><b id="pDays">۰</b><span>روز تمرین</span></div>
-      <div class="stat"><b id="pMinutes">۰</b><span>مجموع دقیقه</span></div>
-    </div>
-    <div class="stat-row">
-      <div class="stat"><b id="pLessons">۰</b><span>درس کامل‌شده</span></div>
-      <div class="stat"><b id="pProjects">۰</b><span>پروژه انجام‌شده</span></div>
-      <div class="stat"><b id="pPct">۰٪</b><span>پیشرفت رودمپ</span></div>
-    </div>
-    <div class="card">
-      <b style="color:var(--cyan)">تقویم تمرین — ۱۲ هفته‌ی اخیر</b>
-      <div class="heat" id="heatBox"></div>
-      <div class="heat-legend">کم <i style="background:rgba(90,130,190,.15)"></i><i style="background:#155E86"></i><i style="background:#0284C7"></i><i style="background:#38BDF8"></i><i style="background:#A5E3FF"></i> زیاد</div>
-    </div>
-    <div class="card">
-      <b style="color:var(--cyan)">نشان‌ها</b>
-      <div class="badges" id="badgeBox"></div>
-    </div>
-    <div class="card">
-      <b style="color:var(--cyan)">پشتیبان پیشرفت</b>
-      <p style="margin:6px 0 12px;font-size:13.5px;color:var(--muted)">پیشرفت فقط روی همین دستگاه ذخیره می‌شه. برای انتقال به دستگاه دیگه، فایل پشتیبان بگیر و اونجا واردش کن.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn ghost" id="exportBtn">گرفتن پشتیبان</button>
-        <button class="btn ghost" id="importBtn">وارد کردن پشتیبان</button>
-        <input type="file" id="importFile" accept="application/json" hidden>
-      </div>
-      <div class="login-err" id="backupMsg" style="color:var(--green)"></div>
-    </div>
-    <div class="logout"><button class="btn ghost" id="placeBtnProgress">تست تعیین سطح</button>
-    <button class="btn ghost" id="logoutBtn">خروج از حساب</button></div>
-  </section>
+<section class="page" id="page-progress">
+<h2 class="sec"><span class="n">٪</span> پیشرفت من</h2><p class="sec-sub">هر خطی که کشیدی اینجاست.</p>
+<div class="stat-row">
+<div class="stat"><b id="pStreak">۰</b><span>زنجیره‌ی فعلی (روز)</span></div>
+<div class="stat"><b id="pDays">۰</b><span>روز تمرین</span></div>
+<div class="stat"><b id="pMinutes">۰</b><span>مجموع دقیقه</span></div></div>
+<div class="stat-row">
+<div class="stat"><b id="pLessons">۰</b><span>درس کامل‌شده</span></div>
+<div class="stat"><b id="pInstall">۰</b><span>نصب انجام‌شده</span></div>
+<div class="stat"><b id="pPct">۰٪</b><span>پیشرفت مسیر</span></div></div>
+<div class="card"><b style="color:var(--cyan)">تقویم تمرین — ۱۲ هفته‌ی اخیر</b>
+<div class="heat" id="heatBox"></div>
+<div class="heat-legend">کم <i style="background:rgba(90,130,190,.15)"></i><i style="background:#155E86"></i><i style="background:#0284C7"></i><i style="background:#38BDF8"></i><i style="background:#A5E3FF"></i> زیاد</div></div>
+<div class="card"><b style="color:var(--cyan)">نشان‌ها</b><div class="badges" id="badgeBox"></div></div>
+<div class="card"><b style="color:var(--cyan)">پشتیبان پیشرفت</b>
+<p style="margin:6px 0 12px;font-size:13.5px;color:var(--muted)">برای انتقال به دستگاه دیگه فایل پشتیبان بگیر.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn ghost" id="exportBtn">گرفتن پشتیبان</button>
+<button class="btn ghost" id="importBtn">وارد کردن پشتیبان</button>
+<input type="file" id="importFile" accept="application/json" hidden></div>
+<div class="login-err" id="backupMsg" style="color:var(--green)"></div></div>
+<div class="logout"><button class="btn ghost" id="logoutBtn">خروج از حساب</button></div>
+</section>
 
-  <footer>
-    منابع آموزشی از اتودسک و کانال‌های SourceCAD و CAD in Black در یوتیوب‌اند.
-    <div class="ghost">made by Ghost</div>
-  </footer>
+<footer>دوره‌ی مکانیک از کانال CAD CAM Tutorials و دوره‌ی معماری از کانال Ma Memaria (مامعماریا) در یوتیوب‌اند؛ آموزش‌های متنی این سایت جداگانه نوشته شده‌اند.
+<div class="ghost">made by Ghost</div></footer>
 </div>
 
-<nav class="tabs" id="tabBar" hidden>
-  <div class="inner">
-    <button data-tab="home" class="active">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>خانه</button>
-    <button data-tab="roadmap">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20c6 0 4-6 9-8 3.5-1.4 4-4 4-7"/><circle cx="5" cy="20" r="1.6" fill="currentColor"/><path d="M18 2.5v6M18 3l4 1.6-4 1.6"/></svg>رودمپ</button>
-    <button data-tab="log">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 2 0 1 3 3L8 18l-4 1 1-4Z"/></svg>ثبت تمرین</button>
-    <button data-tab="progress">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>پیشرفت من</button>
-  </div>
-</nav>
+<nav class="tabs" id="tabBar" hidden><div class="inner">
+<button data-tab="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>خانه</button>
+<button data-tab="roadmap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20c6 0 4-6 9-8 3.5-1.4 4-4 4-7"/><circle cx="5" cy="20" r="1.6" fill="currentColor"/><path d="M18 2.5v6M18 3l4 1.6-4 1.6"/></svg>درس‌ها</button>
+<button data-tab="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 2 0 1 3 3L8 18l-4 1 1-4Z"/></svg>ثبت تمرین</button>
+<button data-tab="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>پیشرفت من</button>
+</div></nav>
 
 <script>
 "use strict";
-/* ================= داده‌ی رودمپ (قابل ویرایش) =================
-   هر درس: id یکتا، fa عنوان، en عنوان انگلیسی، min زمان تقریبی تمرین (دقیقه)،
-   learn چه یاد می‌گیری، cmds فرمان‌ها به شکل [نام, میانبر]، ex تمرین عملی.
-   برای اضافه/حذف درس کافی است همین ساختار را ویرایش کنی. */
-const PHASES = [
- { id:"p1", title:"مرحله‌ی اول — آشنایی و رابط کاربری", kind:"lesson",
-   sub:"قبل از کشیدن، محیط رو بشناس: کجا چی هست، واحد چیه و مختصات چطور کار می‌کنه. این مرحله پایه‌ی دقت همه‌ی نقشه‌های بعدیته.",
-   labels:["شروع نکردم","در حال یادگیری","یاد گرفتم"],
-   items:[
-    {id:"s1-1", fa:"محیط اتوکد و ریبون", en:"Workspace & Ribbon", min:25,
-     learn:"ریبون و تب‌های Home/Insert/Annotate، نوار وضعیت پایین صفحه، تب‌های Model و Layout و فضای کاری Drafting & Annotation رو می‌شناسی.",
-     cmds:[["WORKSPACE","WS"],["OPTIONS","OP"]],
-     ex:"فضای کاری رو روی Drafting & Annotation بذار و جای هر تب ریبون رو یک بار باز کن و ببین چی توشه."},
-    {id:"s1-2", fa:"فایل، قالب و ذخیره‌سازی", en:"Files & Templates", min:20,
-     learn:"ساختن فایل جدید از قالب acadiso.dwt (متریک)، ذخیره با Ctrl+S، تفاوت DWG و DXF و تنظیم ذخیره‌ی خودکار.",
-     cmds:[["NEW","Ctrl+N"],["QSAVE","Ctrl+S"],["SAVEAS","Ctrl+Shift+S"]],
-     ex:"یک فایل جدید از قالب متریک بساز، توی پوشه‌ی تمرین‌هات با اسم مشخص ذخیره‌اش کن و autosave رو روی ۵ دقیقه بذار."},
-    {id:"s1-3", fa:"واحدها و دقت نمایش", en:"Units", min:20,
-     learn:"با UNITS واحد طول و زاویه و تعداد رقم اعشار رو تنظیم می‌کنی و می‌فهمی اتوکد همیشه با «واحد نقشه» می‌کشه؛ تو تصمیم می‌گیری هر واحد یعنی میلی‌متر یا متر.",
-     cmds:[["UNITS","UN"],["-DWGUNITS",""]],
-     ex:"واحد رو میلی‌متر و دقت رو دو رقم اعشار کن؛ بعد یک خط ۱۰۰ واحدی بکش و با دستور DIST طولش رو چک کن."},
-    {id:"s1-4", fa:"مختصات: مطلق، نسبی و قطبی", en:"Coordinates", min:35,
-     learn:"نقطه رو با مختصات مطلق (x,y)، نسبی (@dx,dy) و قطبی (@فاصله<زاویه) دقیق وارد می‌کنی؛ قلب نقشه‌کشی دقیق همینه.",
-     cmds:[["LINE","L"],["DIST","DI"],["ID","ID"]],
-     ex:"یک مربع ۵۰×۵۰ فقط با تایپ مختصات نسبی بکش، بعد یک خط ۸۰ واحدی با زاویه‌ی ۳۰ درجه با مختصات قطبی."},
-    {id:"s1-5", fa:"ناوبری: زوم و جابه‌جایی", en:"Zoom & Pan", min:15,
-     learn:"با چرخ موس زوم، با نگه داشتن چرخ جابه‌جایی (Pan) و با دوبار کلیک روی چرخ، کل نقشه رو می‌بینی (Zoom Extents).",
-     cmds:[["ZOOM","Z"],["PAN","P"],["REGEN","RE"]],
-     ex:"یک شکل بزرگ و یک شکل خیلی کوچک بکش و بینشون فقط با موس و Zoom Extents رفت‌وبرگشت کن."},
-    {id:"s1-6", fa:"اسنپ، گرید، ارتو و پولار", en:"Snap, Grid, Ortho, Polar", min:30,
-     learn:"Grid و Snap (F9)، حالت Ortho (F8) برای خط‌های افقی/عمودی و Polar Tracking (F10) برای زاویه‌های مشخص؛ سه ابزار سرعت و دقت.",
-     cmds:[["DSETTINGS","DS"],["ORTHO","F8"],["POLAR","F10"]],
-     ex:"با Ortho یک قاب مستطیلی بکش، بعد Polar رو روی ۴۵ درجه بذار و یک هشت‌ضلعی دستی با خط‌های ۴۵ درجه بساز."},
-    {id:"s1-7", fa:"انتخاب اشیا", en:"Selecting Objects", min:25,
-     learn:"کلیک تکی، پنجره‌ی آبی (فقط کامل داخل) و پنجره‌ی سبز (هرچی رو قطع کنه)، انتخاب با Shift برای کم کردن و Esc برای لغو.",
-     cmds:[["SELECT",""],["QSELECT",""],["ERASE","E"]],
-     ex:"ده شکل پراکنده بکش و با پنجره‌ی آبی و سبز جداگانه انتخابشون کن و تفاوتش رو با چشم ببین؛ بعد همه رو پاک کن."},
-    {id:"s1-8", fa:"خط فرمان و ورودی پویا", en:"Command Line & Dynamic Input", min:25,
-     learn:"هر فرمانی رو با تایپ اسمش اجرا می‌کنی، گزینه‌هاش رو از خط فرمان می‌خونی و با Dynamic Input (F12) اندازه رو کنار نشانگر وارد می‌کنی.",
-     cmds:[["COMMANDLINE","Ctrl+9"],["DYNMODE","F12"]],
-     ex:"سه فرمان LINE و CIRCLE و RECTANG رو فقط با تایپ اسم اجرا کن و موقع کشیدن، اندازه‌ها رو با Dynamic Input بده."}
-   ]},
- { id:"p2", title:"مرحله‌ی دوم — ترسیم پایه", kind:"lesson",
-   sub:"ابزارهای کشیدن: خط، دایره، کمان و چندضلعی. هر درس رو با تمرینش بکش؛ دستت باید به میانبرها عادت کنه.",
-   labels:["شروع نکردم","در حال تمرین","یاد گرفتم"],
-   items:[
-    {id:"s2-1", fa:"خط و خط‌های پیوسته", en:"Line", min:25,
-     learn:"با LINE خط‌های مستقیم می‌کشی، با Close شکل رو می‌بندی و با Undo آخرین تکه رو برمی‌گردونی.",
-     cmds:[["LINE","L"],["UNDO","U"]],
-     ex:"نقشه‌ی ساده‌ی یک اتاق ۴×۳ متر (۴۰۰۰×۳۰۰۰ میلی‌متر) رو فقط با LINE و مختصات نسبی بکش و ببندش."},
-    {id:"s2-2", fa:"دایره", en:"Circle", min:25,
-     learn:"دایره با مرکز و شعاع، مرکز و قطر، دو نقطه و سه نقطه و مماس بر سه شیء؛ هر روش جایی به کار میاد.",
-     cmds:[["CIRCLE","C"]],
-     ex:"پنج دایره با هر پنج روش بکش و زیر هرکدوم با متن بنویس با کدوم روش کشیده شده."},
-    {id:"s2-3", fa:"کمان", en:"Arc", min:30,
-     learn:"کمان با سه نقطه، مرکز-شروع-پایان و شروع-پایان-زاویه؛ جهت کشیدن کمان (پادساعتگرد) رو هم یاد می‌گیری.",
-     cmds:[["ARC","A"]],
-     ex:"یک درِ بازشو با کمان ۹۰ درجه بکش: خط در و مسیر باز شدنش با کمان."},
-    {id:"s2-4", fa:"مستطیل", en:"Rectangle", min:20,
-     learn:"مستطیل با دو گوشه، با ابعاد دقیق (Dimensions) و با گوشه‌های گرد (Fillet) یا پخ‌خورده (Chamfer) از همان اول.",
-     cmds:[["RECTANG","REC"]],
-     ex:"سه مستطیل بکش: ساده، با ابعاد ۱۲۰×۸۰، و یکی با گوشه‌های گرد شعاع ۱۰."},
-    {id:"s2-5", fa:"چندخطی (پلی‌لاین)", en:"Polyline", min:35,
-     learn:"Polyline یک شیء یکپارچه است: خط و کمان پشت سر هم، با ضخامت قابل تنظیم و قابل ویرایش با PEDIT؛ برای مسیر و قاب عالیه.",
-     cmds:[["PLINE","PL"],["PEDIT","PE"],["EXPLODE","X"]],
-     ex:"مسیر یک لوله‌ی خم‌دار رو با PLINE بکش که وسطش دو تا کمان داشته باشه، بعد ضخامتش رو عوض کن."},
-    {id:"s2-6", fa:"چندضلعی منتظم", en:"Polygon", min:20,
-     learn:"چندضلعی با تعداد ضلع دلخواه، محاطی (Inscribed) و محیطی (Circumscribed)؛ برای مهره و پیچ شش‌گوش واجبه.",
-     cmds:[["POLYGON","POL"]],
-     ex:"یک شش‌ضلعی محاطی در دایره‌ی شعاع ۲۵ بکش و دایره‌ی راهنما رو بعدش پاک کن؛ این می‌شه نمای مهره."},
-    {id:"s2-7", fa:"بیضی و اسپلاین", en:"Ellipse & Spline", min:25,
-     learn:"بیضی با دو محور و اسپلاین برای منحنی‌های آزاد؛ جایی که کمان جواب نمی‌ده.",
-     cmds:[["ELLIPSE","EL"],["SPLINE","SPL"]],
-     ex:"یک بیضی ۱۰۰×۶۰ بکش و کنارش یک منحنی آزاد با SPLINE، مثل مسیر یک جاده‌ی کوهستانی."},
-    {id:"s2-8", fa:"نقطه، تقسیم و اندازه‌گذاری روی مسیر", en:"Point, Divide, Measure", min:25,
-     learn:"با DIVIDE یک مسیر رو به قسمت‌های مساوی تقسیم و با MEASURE هر فاصله‌ی مشخص یک نقطه می‌ذاری؛ برای ستون و پیچ روی مسیر.",
-     cmds:[["POINT","PO"],["DIVIDE","DIV"],["MEASURE","ME"],["PTYPE",""]],
-     ex:"یک خط ۶۰۰ واحدی بکش و با DIVIDE به ۶ قسمت مساوی تقسیمش کن؛ استایل نقطه رو طوری کن که دیده بشن."},
-    {id:"s2-9", fa:"خط ساختمانی و نیم‌خط", en:"Construction Line & Ray", min:20,
-     learn:"XLINE خط بی‌نهایت برای راهنمای ترسیم و RAY نیم‌خط؛ اسکلت نامرئی نقشه‌های دقیق.",
-     cmds:[["XLINE","XL"],["RAY",""]],
-     ex:"با دو XLINE افقی و عمودی مرکز صفحه رو مشخص کن و یک دایره دقیقاً روی تقاطعشون بکش."}
-   ]},
- { id:"p3", title:"مرحله‌ی سوم — ویرایش و دقت", kind:"lesson",
-   sub:"نصف سرعت نقشه‌کشی اینجاست: جابه‌جا کن، کپی کن، ببر، گرد کن و با لایه‌ها نظم بده. از اینجا به بعد نقشه‌ت حرفه‌ای می‌شه.",
-   labels:["شروع نکردم","در حال تمرین","یاد گرفتم"],
-   items:[
-    {id:"s3-1", fa:"جابه‌جایی و کپی", en:"Move & Copy", min:25,
-     learn:"MOVE و COPY با نقطه‌ی مبنا و مقصد دقیق؛ کپی چندتایی و کپی با فاصله‌ی مشخص.",
-     cmds:[["MOVE","M"],["COPY","CO"]],
-     ex:"یک دایره بکش و با COPY پنج نسخه‌اش رو با فاصله‌های دقیق ۶۰ واحدی کنار هم بچین."},
-    {id:"s3-2", fa:"چرخش و تغییر مقیاس", en:"Rotate & Scale", min:25,
-     learn:"ROTATE با زاویه و با مرجع (Reference) و SCALE با ضریب و مرجع؛ بدون به‌هم ریختن تناسب‌ها.",
-     cmds:[["ROTATE","RO"],["SCALE","SC"]],
-     ex:"یک مستطیل رو ۳۰ درجه بچرخون، بعد با SCALE مرجع طولش رو دقیقاً ۱۵۰ کن."},
-    {id:"s3-3", fa:"آینه", en:"Mirror", min:20,
-     learn:"MIRROR حول یک خط؛ نصف نقشه‌ی متقارن رو بکش و آینه کن. رفتار متن‌ها با MIRRTEXT رو هم می‌شناسی.",
-     cmds:[["MIRROR","MI"],["MIRRTEXT",""]],
-     ex:"نصف یک پلان متقارن ساده رو بکش و با MIRROR کاملش کن."},
-    {id:"s3-4", fa:"برش و امتداد", en:"Trim & Extend", min:35,
-     learn:"TRIM قسمت‌های اضافه رو می‌بره و EXTEND خط رو تا مرز می‌رسونه؛ با Shift بینشون جابه‌جا می‌شی.",
-     cmds:[["TRIM","TR"],["EXTEND","EX"]],
-     ex:"دو دایره‌ی متقاطع بکش و با TRIM یک شکل هلالی ازشون بساز."},
-    {id:"s3-5", fa:"گرد کردن و پخ زدن گوشه", en:"Fillet & Chamfer", min:30,
-     learn:"FILLET گوشه رو با شعاع گرد می‌کنه و CHAMFER پخ می‌زنه؛ با شعاع صفر هم دو خط رو به هم می‌رسونی.",
-     cmds:[["FILLET","F"],["CHAMFER","CHA"]],
-     ex:"یک مستطیل بکش، دو گوشه‌اش رو با شعاع ۱۵ گرد و دو گوشه‌ی دیگه رو با پخ ۱۰×۱۰ ببر."},
-    {id:"s3-6", fa:"آفست (موازی‌سازی)", en:"Offset", min:25,
-     learn:"OFFSET خط و منحنی رو با فاصله‌ی دقیق موازی می‌کنه؛ دیوار، قاب و مسیر لوله با همینه.",
-     cmds:[["OFFSET","O"]],
-     ex:"پلان یک اتاق رو با یک مستطیل بکش و با OFFSET به فاصله‌ی ۲۰۰ (ضخامت دیوار) قاب داخلیش رو بساز."},
-    {id:"s3-7", fa:"آرایه: مستطیلی، قطبی و مسیری", en:"Array", min:35,
-     learn:"ARRAY مستطیلی برای شبکه، قطبی برای چیدمان دور مرکز (پیچ‌های فلنج) و مسیری برای تکرار روی یک مسیر.",
-     cmds:[["ARRAY","AR"],["ARRAYPOLAR",""],["ARRAYPATH",""]],
-     ex:"یک فلنج بکش: دایره‌ی بزرگ، و ۸ سوراخ کوچک با آرایه‌ی قطبی دورش."},
-    {id:"s3-8", fa:"کشش، هم‌ترازی و شکستن", en:"Stretch, Align, Break", min:30,
-     learn:"STRETCH بخشی از شکل رو می‌کشه، ALIGN شیء رو روی دو نقطه‌ی مقصد می‌نشونه و BREAK خط رو از یک نقطه می‌شکنه.",
-     cmds:[["STRETCH","S"],["ALIGN","AL"],["BREAK","BR"]],
-     ex:"طول یک مستطیل رو با STRETCH بیست واحد بیشتر کن، بدون اینکه عرضش عوض بشه."},
-    {id:"s3-9", fa:"اسنپ اشیا (Object Snap)", en:"Object Snap", min:35,
-     learn:"Endpoint، Midpoint، Center، Intersection، Tangent و Perpendicular؛ با F3 روشن/خاموش و با نگه داشتن Shift+راست‌کلیک انتخاب لحظه‌ای.",
-     cmds:[["OSNAP","OS"],["DSETTINGS","DS"]],
-     ex:"دو دایره بکش و خط مماس مشترک و خط وصل‌کننده‌ی مرکزها رو فقط با اسنپ دقیق بکش."},
-    {id:"s3-10", fa:"لایه‌ها و خواص اشیا", en:"Layers & Properties", min:40,
-     learn:"LAYER برای نظم نقشه: رنگ، نوع خط و ضخامت هر لایه؛ خاموش/قفل کردن لایه و کپی خواص با MATCHPROP.",
-     cmds:[["LAYER","LA"],["MATCHPROP","MA"],["PROPERTIES","PR"]],
-     ex:"برای پلان اتاقت سه لایه بساز (دیوار، در و پنجره، اندازه) با رنگ‌های جدا و هر بخش رو توی لایه‌ی خودش بکش."}
-   ]},
- { id:"p4", title:"مرحله‌ی چهارم — اندازه‌گذاری، متن و بلوک", kind:"lesson",
-   sub:"نقشه بدون اندازه و توضیح، فقط یک نقاشیه. اینجا نقشه‌ت خوانا و قابل ساخت می‌شه.",
-   labels:["شروع نکردم","در حال تمرین","یاد گرفتم"],
-   items:[
-    {id:"s4-1", fa:"متن تک‌خطی و چندخطی", en:"Text & MText", min:30,
-     learn:"TEXT برای برچسب کوتاه و MTEXT برای پاراگراف؛ استایل متن، ارتفاع و ترازبندی رو تنظیم می‌کنی.",
-     cmds:[["TEXT","DT"],["MTEXT","T"],["STYLE","ST"]],
-     ex:"زیر سه شکل مختلف اسمشون رو با TEXT بنویس و یک توضیح دوخطی با MTEXT کنار نقشه بذار."},
-    {id:"s4-2", fa:"اندازه‌گذاری خطی و زاویه‌ای", en:"Dimensions", min:40,
-     learn:"DIMLINEAR، DIMALIGNED، DIMANGULAR، DIMRADIUS و DIMDIAMETER؛ اندازه‌ی درست برای هر نوع هندسه.",
-     cmds:[["DIM",""],["DIMLINEAR","DLI"],["DIMALIGNED","DAL"],["DIMANGULAR","DAN"]],
-     ex:"فلنج مرحله‌ی قبل رو کامل اندازه‌گذاری کن: قطر بیرونی، قطر سوراخ‌ها و فاصله‌ی مرکزها."},
-    {id:"s4-3", fa:"استایل اندازه‌گذاری", en:"Dimension Style", min:35,
-     learn:"با DIMSTYLE اندازه‌ی فلش، متن، فاصله از نقشه و مقیاس کلی اندازه‌ها رو یکجا تنظیم می‌کنی تا همه‌ی نقشه یکدست بشه.",
-     cmds:[["DIMSTYLE","D"],["DIMSCALE",""]],
-     ex:"یک استایل اندازه با فلش و متن متناسب با نقشه‌ت بساز و روی همه‌ی اندازه‌ها اعمالش کن."},
-    {id:"s4-4", fa:"لیدر و یادداشت راهنما", en:"Multileader", min:25,
-     learn:"MLEADER برای اشاره به یک قطعه و نوشتن توضیحش؛ استایل لیدر و فلش رو هم تنظیم می‌کنی.",
-     cmds:[["MLEADER","MLD"],["MLEADERSTYLE",""]],
-     ex:"روی نقشه‌ی فلنج با لیدر بنویس «۸ سوراخ ⌀۱۲» و به یکی از سوراخ‌ها اشاره کن."},
-    {id:"s4-5", fa:"هاشور", en:"Hatch", min:35,
-     learn:"HATCH برای نشان دادن برش و جنس؛ الگو، مقیاس و زاویه‌ی هاشور و تفاوت هاشور انجمنی (Associative).",
-     cmds:[["HATCH","H"],["HATCHEDIT","HE"]],
-     ex:"برش یک دیوار و یک قطعه‌ی فلزی رو با دو الگوی هاشور متفاوت پر کن."},
-    {id:"s4-6", fa:"بلوک: ساختن و درج", en:"Blocks", min:40,
-     learn:"BLOCK قطعه‌ی تکرارشونده رو یک بار می‌سازی و هرجا لازم بود INSERT می‌کنی؛ ویرایش یک بلوک، همه‌ی نسخه‌ها رو عوض می‌کنه.",
-     cmds:[["BLOCK","B"],["INSERT","I"],["BEDIT","BE"]],
-     ex:"بلوک درِ پلان رو بساز و توی پلان اتاقت سه بار با چرخش‌های مختلف درجش کن."},
-    {id:"s4-7", fa:"ویژگی‌های بلوک (Attribute)", en:"Block Attributes", min:35,
-     learn:"ATTDEF به بلوک متن قابل ویرایش می‌ده؛ مثل شماره و نام اتاق یا مشخصات قطعه که هر بار پرسیده می‌شه.",
-     cmds:[["ATTDEF","ATT"],["BATTMAN",""],["EATTEDIT",""]],
-     ex:"بلوک برچسب اتاق بساز با دو ویژگی «نام» و «مساحت» و برای سه اتاق با مقادیر متفاوت درجش کن."},
-    {id:"s4-8", fa:"مرجع خارجی (Xref)", en:"External Reference", min:30,
-     learn:"XREF فایل نقشه‌ی دیگه رو به‌صورت زنده وصل می‌کنه؛ وقتی فایل اصلی عوض بشه، نقشه‌ی تو هم به‌روز می‌شه.",
-     cmds:[["XATTACH","XA"],["XREF","XR"]],
-     ex:"پلان رو در یک فایل جدا ذخیره کن و به‌عنوان Xref توی فایل دوم وصلش کن؛ بعد توی فایل اصلی یک تغییر بده و به‌روزرسانی رو ببین."},
-    {id:"s4-9", fa:"جدول و فیلد", en:"Table & Field", min:30,
-     learn:"TABLE برای جدول مشخصات و FIELD برای متن زنده مثل تاریخ، نام فایل و مساحت خودکار یک ناحیه.",
-     cmds:[["TABLE","TB"],["FIELD",""]],
-     ex:"جدول مشخصات سه قطعه بساز و مساحت یک اتاق رو با FIELD طوری بنویس که با تغییر پلان خودش به‌روز بشه."}
-   ]},
- { id:"p5", title:"مرحله‌ی پنجم — نقشه‌کشی کاربردی و چاپ", kind:"project",
-   sub:"حالا همه‌چیز رو کنار هم بذار: پروژه‌ی واقعی بکش، توی Layout بچین، مقیاس بده و چاپ کن. این مرحله تو رو از «بلد بودن فرمان» به «نقشه‌کش» می‌رسونه.",
-   labels:["شروع نکردم","در حال انجام","انجام دادم"],
-   items:[
-    {id:"s5-1", fa:"پروژه: قطعه‌ی مکانیکی دوبعدی", en:"Mechanical Part Drawing", min:60,
-     learn:"یک قطعه‌ی واقعی (مثل فلنج یا براکت) رو با نما، اندازه‌گذاری کامل و لایه‌بندی درست می‌کشی؛ تمرین اصلی مهندسی مکانیک.",
-     cmds:[["DIM",""],["LAYER","LA"],["HATCH","H"]],
-     ex:"فلنج با ۸ سوراخ رو از صفر تا اندازه‌گذاری کامل بکش، طوری که یک تراشکار بتونه از روی نقشه‌ت بسازدش."},
-    {id:"s5-2", fa:"پروژه: پلان معماری ساده", en:"Floor Plan", min:75,
-     learn:"پلان یک واحد کوچک با دیوار، در، پنجره، اسم اتاق‌ها و اندازه‌ها؛ با بلوک و لایه‌ی جدا برای هر بخش.",
-     cmds:[["OFFSET","O"],["BLOCK","B"],["MTEXT","T"]],
-     ex:"پلان یک سوئیت ۴۰ متری بکش: نشیمن، آشپزخانه، حمام و ورودی، با در و پنجره و اندازه‌ی کلی."},
-    {id:"s5-3", fa:"برش و نما", en:"Sections & Elevations", min:60,
-     learn:"از روی پلان، برش و نمای ساختمان یا قطعه رو درمیاری و خط برش و هاشور برش رو درست می‌زنی.",
-     cmds:[["XLINE","XL"],["HATCH","H"],["MLEADER","MLD"]],
-     ex:"از پلان سوئیتت یک برش از وسط نشیمن بکش و ارتفاع سقف و درها رو روش مشخص کن."},
-    {id:"s5-4", fa:"لی‌اوت و ویوپورت", en:"Layout & Viewport", min:45,
-     learn:"تفاوت Model (کشیدن با اندازه‌ی واقعی) و Layout (چیدن روی کاغذ)؛ ساخت Viewport و قفل کردن مقیاسش.",
-     cmds:[["LAYOUT","LO"],["MVIEW","MV"],["PSPACE","PS"]],
-     ex:"برای پلانت یک Layout A3 بساز، Viewport بذار و مقیاسش رو قفل کن."},
-    {id:"s5-5", fa:"مقیاس نقشه و اندازه‌ها در چاپ", en:"Scale & Annotation", min:40,
-     learn:"مقیاس Viewport (مثل ۱:۵۰) و اینکه متن و اندازه چطور در چاپ خوانا می‌مونن؛ مقیاس حاشیه‌نویسی (Annotative).",
-     cmds:[["ZOOM","Z"],["DIMSCALE",""],["CANNOSCALE",""]],
-     ex:"همان پلان رو یک بار با مقیاس ۱:۵۰ و یک بار ۱:۱۰۰ توی دو Viewport بچین و خوانایی متن‌ها رو مقایسه کن."},
-    {id:"s5-6", fa:"چاپ و خروجی PDF", en:"Plot & PDF", min:40,
-     learn:"PLOT با انتخاب چاپگر یا PDF، اندازه‌ی کاغذ، سبک چاپ (CTB) و پیش‌نمایش قبل از چاپ.",
-     cmds:[["PLOT","Ctrl+P"],["PAGESETUP",""],["EXPORTPDF",""]],
-     ex:"از Layout پلانت یک PDF تمیز A3 بگیر و خودت مثل یک بازبین چکش کن: مقیاس، خوانایی، حاشیه‌ها."},
-    {id:"s5-7", fa:"قالب شخصی و تایتل‌بلوک", en:"Template & Title Block", min:50,
-     learn:"قالب خودت رو می‌سازی: لایه‌ها، استایل متن و اندازه و تایتل‌بلوک با ویژگی (نام پروژه، مقیاس، تاریخ) تا هر نقشه از آماده شروع بشه.",
-     cmds:[["SAVEAS",""],["BLOCK","B"],["ATTDEF","ATT"]],
-     ex:"قالب شخصی‌ت رو با تایتل‌بلوک و لایه‌های استانداردت بساز و با پسوند DWT ذخیره کن."},
-    {id:"s5-8", fa:"استاندارد نقشه و چک‌لیست تحویل", en:"Drawing Standards & QA", min:35,
-     learn:"نام‌گذاری فایل و لایه، پاک‌سازی فایل با PURGE و AUDIT و چک‌لیست قبل از تحویل: مقیاس، اندازه‌های گمشده، لایه‌های اضافه.",
-     cmds:[["PURGE","PU"],["AUDIT",""],["RECOVER",""]],
-     ex:"یکی از نقشه‌هات رو با چک‌لیست تحویل بازبینی کن، PURGE بزن و نسخه‌ی نهایی رو با نام استاندارد ذخیره کن."}
-   ]},
- { id:"p6", title:"مرحله‌ی ششم — پیشرفته و سرعت حرفه‌ای", kind:"project",
-   sub:"سه‌بعدی، بلوک هوشمند، قیدهای پارامتریک و تسلط روی میانبرها؛ جایی که سرعتت چند برابر می‌شه.",
-   labels:["شروع نکردم","در حال انجام","انجام دادم"],
-   items:[
-    {id:"s6-1", fa:"سه‌بعدی پایه: اکسترود و چرخش", en:"3D Basics: Extrude & Revolve", min:60,
-     learn:"از نمای دوبعدی حجم می‌سازی: EXTRUDE برای کشیدن مقطع و REVOLVE برای قطعه‌های دورانی مثل شفت و فلنج.",
-     cmds:[["EXTRUDE","EXT"],["REVOLVE","REV"],["PRESSPULL",""]],
-     ex:"فلنج دوبعدی‌ت رو به حجم سه‌بعدی تبدیل کن و یک شفت پله‌ای با REVOLVE بساز."},
-    {id:"s6-2", fa:"ویرایش حجم‌ها", en:"Solid Editing", min:50,
-     learn:"UNION، SUBTRACT و INTERSECT برای ترکیب حجم‌ها و FILLET سه‌بعدی برای گرد کردن لبه‌ها.",
-     cmds:[["UNION","UNI"],["SUBTRACT","SU"],["INTERSECT","IN"]],
-     ex:"یک بلوک با سوراخ و شیار بساز: حجم اصلی منهای استوانه‌ی سوراخ، با لبه‌های گرد."},
-    {id:"s6-3", fa:"بلوک پویا (Dynamic Block)", en:"Dynamic Blocks", min:60,
-     learn:"بلوکی که کش میاد، می‌چرخه و حالت عوض می‌کنه؛ یک در با عرض قابل تنظیم به جای ده بلوک جدا.",
-     cmds:[["BEDIT","BE"],["BPARAMETER",""],["BACTION",""]],
-     ex:"بلوک در رو پویا کن: عرضش با یک دستگیره از ۷۰ تا ۱۱۰ سانتی‌متر کش بیاد."},
-    {id:"s6-4", fa:"قیدهای پارامتریک", en:"Parametric Constraints", min:50,
-     learn:"قید هندسی و ابعادی: شکل رو طوری قفل می‌کنی که با عوض کردن یک عدد، کل نقشه خودش رو اصلاح کنه.",
-     cmds:[["GEOMCONSTRAINT",""],["DIMCONSTRAINT",""],["PARAMETERS",""]],
-     ex:"یک مستطیل رو با قیدها کاملاً مقید کن و بعد فقط با عوض کردن طولش، شکل رو تغییر بده."},
-    {id:"s6-5", fa:"تسلط بر میانبرها و سفارشی‌سازی", en:"Shortcuts & Customization", min:45,
-     learn:"فایل acad.pgp برای میانبرهای شخصی و CUI برای ریبون و کلیدها؛ محیط رو برای دست خودت بچین.",
-     cmds:[["ALIASEDIT",""],["CUI",""],["PGP",""]],
-     ex:"برای پنج فرمانی که بیشتر استفاده می‌کنی میانبر تک‌حرفی شخصی بساز و یک هفته فقط با اون‌ها کار کن."},
-    {id:"s6-6", fa:"ماکرو و ضبط عملیات", en:"Macros & Action Recorder", min:40,
-     learn:"کارهای تکراری رو با Action Recorder ضبط و با یک کلیک تکرار می‌کنی؛ قدم اول اتوماسیون نقشه‌کشی.",
-     cmds:[["ACTRECORD",""],["ACTSTOP",""],["ACTMANAGER",""]],
-     ex:"ساختن لایه‌های استانداردت رو ضبط کن و روی یک فایل خالی با یک کلیک اجراش کن."},
-    {id:"s6-7", fa:"استخراج داده از نقشه", en:"Data Extraction", min:45,
-     learn:"DATAEXTRACTION مشخصات بلوک‌ها رو به جدول و اکسل تبدیل می‌کنه؛ لیست قطعات و شمارش خودکار از روی نقشه.",
-     cmds:[["DATAEXTRACTION","DX"],["EATTEXT",""]],
-     ex:"از پلانت تعداد درها و پنجره‌ها رو با استخراج داده بشمار و جدولش رو توی نقشه بذار."},
-    {id:"s6-8", fa:"پروژه‌ی نهایی: نقشه‌ی کامل آماده‌ی تحویل", en:"Final Project", min:120,
-     learn:"یک پروژه‌ی کامل از صفر: انتخاب موضوع (قطعه‌ی مکانیکی یا پلان)، ترسیم، اندازه، لی‌اوت، تایتل‌بلوک و PDF نهایی؛ سند تسلطت بر مسیر.",
-     cmds:[["PLOT","Ctrl+P"],["PURGE","PU"]],
-     ex:"پروژه‌ی نهایی رو تحویل بده: فایل DWG تمیز + PDF چاپی، با چک‌لیست تحویل مرحله‌ی پنجم بازبینی‌شده."}
-   ]}
-];
-const ALL_ITEMS = PHASES.flatMap(p=>p.items.map(it=>({...it, phase:p.id, kind:p.kind})));
-const ITEM_BY_ID = Object.fromEntries(ALL_ITEMS.map(it=>[it.id,it]));
-
-/* ================= ابزارها ================= */
-const $ = s=>document.querySelector(s);
-const faNum = n=>String(n).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
-const todayKey = (d=new Date())=>{ const p=n=>String(n).padStart(2,"0");
-  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); };
-const jalali = key=>{ try{ return new Intl.DateTimeFormat("fa-IR",{day:"numeric",month:"long"}).format(new Date(key+"T12:00:00")); }
-  catch(e){ return key; } };
-const jalaliFull = key=>{ try{ return new Intl.DateTimeFormat("fa-IR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date(key+"T12:00:00")); }
-  catch(e){ return key; } };
-const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const normDigits = s=>String(s??"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
-
-/* ================= وضعیت و ذخیره‌سازی محلی =================
-   پیشرفت فقط در localStorage همین دستگاه ذخیره می‌شود؛ هیچ کلید یا سرویسی در کار نیست. */
-let user=null;
-let state = { name:"", pin:"", items:{}, days:{}, placement:null, updatedAt:0 };
-
-function slugify(name){ return name.trim().replace(/\s+/g,"-").replace(/\//g,"-").toLowerCase(); }
-function localKey(slug){ return "autocad:"+slug; }
-function saveLocal(){ try{ localStorage.setItem(localKey(slugify(state.name)), JSON.stringify(state)); }catch(e){} }
-function loadLocal(slug){ try{ const r=localStorage.getItem(localKey(slug)); return r?JSON.parse(r):null; }catch(e){ return null; } }
-function persist(){ state.updatedAt=Date.now(); saveLocal(); }
-function itemState(id){ return state.items[id]||{status:0,count:0,last:null}; }
-function setItem(id,patch){ state.items[id]={...itemState(id),...patch}; persist(); renderAll(); }
-
-/* ================= ورود ================= */
-function doLogin(){
-  const name=$("#loginName").value.trim(), pin=normDigits($("#loginPin").value.trim()), err=$("#loginErr");
-  if(name.length<2){ err.textContent="اسمت رو بنویس."; return; }
-  if(!/^\d{4}$/.test(pin)){ err.textContent="رمز باید چهار رقم باشه."; return; }
-  const slug=slugify(name);
-  const existing=loadLocal(slug);
-  if(existing && existing.pin && existing.pin!==pin){
-    err.textContent="این اسم قبلاً با رمز دیگه‌ای ثبت شده. رمز درست رو بزن."; return;
-  }
-  state={ name, pin, items:{}, days:{}, placement:null, updatedAt:0 };
-  if(existing) state={...state, ...existing, name, pin};
-  user=slug;
-  try{ localStorage.setItem("autocad:lastUser", JSON.stringify({name})); }catch(e){}
-  persist();
-  $("#login").hidden=true; $("#app").hidden=false; $("#tabBar").hidden=false;
-  buildLogOptions(); renderAll();
-  const splash=$("#splash"); splash.hidden=false;
-  requestAnimationFrame(()=>splash.classList.add("show"));
-  const closeSplash=()=>{ if(splash.hidden) return;
-    splash.classList.remove("show");
-    document.body.classList.add("entered");
-    setTimeout(()=>{ splash.hidden=true;
-      if(!state.placement) openPlacement(); },820); };
-  splash.onclick=closeSplash;
-  setTimeout(closeSplash,2200);
-  err.textContent="";
-}
-$("#loginBtn").addEventListener("click",doLogin);
-$("#loginPin").addEventListener("keydown",e=>{ if(e.key==="Enter") doLogin(); });
-$("#logoutBtn").addEventListener("click",()=>{
-  try{ localStorage.removeItem("autocad:lastUser"); }catch(e){}
-  location.reload();
-});
-(function prefill(){ try{ const r=JSON.parse(localStorage.getItem("autocad:lastUser")||"null");
-  if(r&&r.name) $("#loginName").value=r.name; }catch(e){} })();
-
-/* ================= تب‌ها ================= */
-function goTab(tab){
-  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
-  document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("active",s.id==="page-"+tab));
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>goTab(b.dataset.tab)));
-document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>goTab(b.dataset.go)));
-
-/* ================= آمار ================= */
-function phaseById(id){ return PHASES.find(p=>p.id===id); }
+const DATA = {"install": [{"year": 2016, "vid": "6Qt20m-sTxA", "title": "تعلم اوتوكاد 2016 - 1) المقدمة", "lang": "عربی", "note": "قسمت اول دوره‌ی اتوکد ۲۰۱۶؛ دانلود و آشنایی با محیط را پوشش می‌دهد. ویدیوی نصب اختصاصی انگلیسی/فارسی برای ۲۰۱۶ پیدا نشد.", "steps": ["قبل از نصب: حداقل ۸ گیگ رم (۱۶ بهتر)، حدود ۱۰ گیگ فضای خالی و ویندوز ۶۴بیتی آماده کن؛ آنتی‌ویروس را موقتاً غیرفعال و برنامه‌های باز را ببند.", "فایل نصب نسخه‌ی خودت را اجرا کن (راست‌کلیک ← Run as administrator). اگر فایل چندبخشی (.sfx) است، اول بخش اول را اجرا کن تا فایل‌ها در C:\\Autodesk استخراج شوند.", "در پنجره‌ی نصب روی Install بزن، توافق‌نامه را I Accept کن و Next را بزن.", "مسیر نصب را پیش‌فرض بگذار؛ اجزای اضافی را فقط اگر لازم داری تیک بزن و Install را شروع کن (۱۰ تا ۳۰ دقیقه طول می‌کشد).", "بعد از اتمام Finish را بزن و اگر خواست، سیستم را Restart کن.", "اتوکد را اولین بار اجرا کن و با حساب اتودسک/لایسنس خودت وارد شو. نسخه‌های ۲۰۱۶ تا ۲۰۲۰ سریال و Product Key می‌خواهند؛ ۲۰۲۱ به بعد بیشتر با ورود به حساب فعال می‌شوند.", "تست نصب: یک فایل جدید باز کن، دستور UNITS را اجرا و واحد را Millimeter کن، یک خط با LINE بکش و فایل را ذخیره کن. اگر این‌ها کار کرد، نصب سالم است."], "vnote": "نسخه‌ی ۲۰۱۶ روی ویندوزهای جدید گاهی خطای .NET می‌دهد؛ آپدیت‌های ویندوز را کامل کن."}, {"year": 2017, "vid": "DIkmmEekOB8", "title": "How To Download, Install and Activate AutoCAD 2017 for Free", "lang": "انگلیسی", "note": "دانلود و نصب نسخه‌ی ۲۰۱۷ قدم‌به‌قدم.", "steps": ["قبل از نصب: حداقل ۸ گیگ رم (۱۶ بهتر)، حدود ۱۰ گیگ فضای خالی و ویندوز ۶۴بیتی آماده کن؛ آنتی‌ویروس را موقتاً غیرفعال و برنامه‌های باز را ببند.", "فایل نصب نسخه‌ی خودت را اجرا کن (راست‌کلیک ← Run as administrator). اگر فایل چندبخشی (.sfx) است، اول بخش اول را اجرا کن تا فایل‌ها در C:\\Autodesk استخراج شوند.", "در پنجره‌ی نصب روی Install بزن، توافق‌نامه را I Accept کن و Next را بزن.", "مسیر نصب را پیش‌فرض بگذار؛ اجزای اضافی را فقط اگر لازم داری تیک بزن و Install را شروع کن (۱۰ تا ۳۰ دقیقه طول می‌کشد).", "بعد از اتمام Finish را بزن و اگر خواست، سیستم را Restart کن.", "اتوکد را اولین بار اجرا کن و با حساب اتودسک/لایسنس خودت وارد شو. نسخه‌های ۲۰۱۶ تا ۲۰۲۰ سریال و Product Key می‌خواهند؛ ۲۰۲۱ به بعد بیشتر با ورود به حساب فعال می‌شوند.", "تست نصب: یک فایل جدید باز کن، دستور UNITS را اجرا و واحد را Millimeter کن، یک خط با LINE بکش و فایل را ذخیره کن. اگر این‌ها کار کرد، نصب سالم است."], "vnote": ""}, {"year": 2018, "vid": "rzWYtuV258g", "title": "AutoCAD 2018: Descargar e instalar gratis + algunos problemas frecuentes", "lang": "اسپانیایی", "note": "نصب ۲۰۱۸ و خطاهای رایج نصب.", "steps": ["قبل از نصب: حداقل ۸ گیگ رم (۱۶ بهتر)، حدود ۱۰ گیگ فضای خالی و ویندوز ۶۴بیتی آماده کن؛ آنتی‌ویروس را موقتاً غیرفعال و برنامه‌های باز را ببند.", "فایل نصب نسخه‌ی خودت را اجرا کن (راست‌کلیک ← Run as administrator). اگر فایل چندبخشی (.sfx) است، اول بخش اول را اجرا کن تا فایل‌ها در C:\\Autodesk استخراج شوند.", "در پنجره‌ی نصب روی Install بزن، توافق‌نامه را I Accept کن و Next را بزن.", "مسیر نصب را پیش‌فرض بگذار؛ اجزای اضافی را فقط اگر لازم داری تیک بزن و Install را شروع کن (۱۰ تا ۳۰ دقیقه طول می‌کشد).", "بعد از اتمام Finish را بزن و اگر خواست، سیستم را Restart کن.", "اتوکد را اولین بار اجرا کن و با حساب اتودسک/لایسنس خودت وارد شو. نسخه‌های ۲۰۱۶ تا ۲۰۲۰ سریال و Product Key می‌خواهند؛ ۲۰۲۱ به بعد بیشتر با ورود به حساب فعال می‌شوند.", "تست نصب: یک فایل جدید باز کن، دستور UNITS را اجرا و واحد را Millimeter کن، یک خط با LINE بکش و فایل را ذخیره کن. اگر این‌ها کار کرد، نصب سالم است."], "vnote": ""}, {"year": 2019, "vid": "IzLWM9sMMmc", "title": "Scaricare gratis Autocad 2019 Student", "lang": "ایتالیایی", "note": "روش دانلود نسخه‌ی دانشجویی ۲۰۱۹. ویدیوی نصب اختصاصی انگلیسی/فارسی برای ۲۰۱۹ پیدا نشد؛ آموزش متنی زیر کامل است.", "steps": ["قبل از نصب: حداقل ۸ گیگ رم (۱۶ بهتر)، حدود ۱۰ گیگ فضای خالی و ویندوز ۶۴بیتی آماده کن؛ آنتی‌ویروس را موقتاً غیرفعال و برنامه‌های باز را ببند.", "فایل نصب نسخه‌ی خودت را اجرا کن (راست‌کلیک ← Run as administrator). اگر فایل چندبخشی (.sfx) است، اول بخش اول را اجرا کن تا فایل‌ها در C:\\Autodesk استخراج شوند.", "در پنجره‌ی نصب روی Install بزن، توافق‌نامه را I Accept کن و Next را بزن.", "مسیر نصب را پیش‌فرض بگذار؛ اجزای اضافی را فقط اگر لازم داری تیک بزن و Install را شروع کن (۱۰ تا ۳۰ دقیقه طول می‌کشد).", "بعد از اتمام Finish را بزن و اگر خواست، سیستم را Restart کن.", "اتوکد را اولین بار اجرا کن و با حساب اتودسک/لایسنس خودت وارد شو. نسخه‌های ۲۰۱۶ تا ۲۰۲۰ سریال و Product Key می‌خواهند؛ ۲۰۲۱ به بعد بیشتر با ورود به حساب فعال می‌شوند.", "تست نصب: یک فایل جدید باز کن، دستور UNITS را اجرا و واحد را Millimeter کن، یک خط با LINE بکش و فایل را ذخیره کن. اگر این‌ها کار کرد، نصب سالم است."], "vnote": "برای ۲۰۱۹ حتماً Windows 10 نسخه‌ی 1607 یا بالاتر لازم است."}, {"year": 2020, "vid": "kYh_-gtuP0k", "title": "AutoCAD Tutorials - How to Download and Install AutoCAD 2020", "lang": "انگلیسی", "note": "دانلود و نصب ۲۰۲۰.", "steps": ["قبل از نصب: حداقل ۸ گیگ رم (۱۶ بهتر)، حدود ۱۰ گیگ فضای خالی و ویندوز ۶۴بیتی آماده کن؛ آنتی‌ویروس را موقتاً غیرفعال و برنامه‌های باز را ببند.", "فایل نصب نسخه‌ی خودت را اجرا کن (راست‌کلیک ← Run as administrator). اگر فایل چندبخشی (.sfx) است، اول بخش اول را اجرا کن تا فایل‌ها در C:\\Autodesk استخراج شوند.", "در پنجره‌ی نصب روی Install بزن، توافق‌نامه را I Accept کن و Next را بزن.", "مسیر نصب را پیش‌فرض بگذار؛ اجزای اضافی را فقط اگر لازم داری تیک بزن و Install را شروع کن (۱۰ تا ۳۰ دقیقه طول می‌کشد).", "بعد از اتمام Finish را بزن و اگر خواست، سیستم را Restart کن.", "اتوکد را اولین بار اجرا کن و با حساب اتودسک/لایسنس خودت وارد شو. نسخه‌های ۲۰۱۶ تا ۲۰۲۰ سریال و Product Key می‌خواهند؛ ۲۰۲۱ به بعد بیشتر با ورود به حساب فعال می‌شوند.", "تست نصب: یک فایل جدید باز کن، دستور UNITS را اجرا و واحد را Millimeter کن، یک خط با LINE بکش و فایل را ذخیره کن. اگر این‌ها کار کرد، نصب سالم است."], "vnote": ""}, {"year": 2021, "vid": "z5G8invsSgE", "title": "How to Download and Install AutoCAD 2021 for FREE | Student Version", "lang": "انگلیسی", "note": "نصب نسخه‌ی دانشجویی ۲۰۲۱.", "steps": ["قبل از نصب: حداقل ۸ گیگ رم (۱۶ بهتر)، حدود ۱۰ گیگ فضای خالی و ویندوز ۶۴بیتی آماده کن؛ آنتی‌ویروس را موقتاً غیرفعال و برنامه‌های باز را ببند.", "فایل نصب نسخه‌ی خودت را اجرا کن (راست‌کلیک ← Run as administrator). اگر فایل چندبخشی (.sfx) است، اول بخش اول را اجرا کن تا فایل‌ها در C:\\Autodesk استخراج شوند.", "در پنجره‌ی نصب روی Install بزن، توافق‌نامه را I Accept کن و Next را بزن.", "مسیر نصب را پیش‌فرض بگذار؛ اجزای اضافی را فقط اگر لازم داری تیک بزن و Install را شروع کن (۱۰ تا ۳۰ دقیقه طول می‌کشد).", "بعد از اتمام Finish را بزن و اگر خواست، سیستم را Restart کن.", "اتوکد را اولین بار اجرا کن و با حساب اتودسک/لایسنس خودت وارد شو. نسخه‌های ۲۰۱۶ تا ۲۰۲۰ سریال و Product Key می‌خواهند؛ ۲۰۲۱ به بعد بیشتر با ورود به حساب فعال می‌شوند.", "تست نصب: یک فایل جدید باز کن، دستور UNITS را اجرا و واحد را Millimeter کن، یک خط با LINE بکش و فایل را ذخیره کن. اگر این‌ها کار کرد، نصب سالم است."], "vnote": ""}, {"year": 2022, "vid": "FfS9Y2QHKTs", "title": "How to download & Install AutoCAD 2022 free", "lang": "انگلیسی", "note": "دانلود و نصب ۲۰۲۲.", "steps": ["قبل از نصب: حداقل ۸ گیگ رم (۱۶ بهتر)، حدود ۱۰ گیگ فضای خالی و ویندوز ۶۴بیتی آماده کن؛ آنتی‌ویروس را موقتاً غیرفعال و برنامه‌های باز را ببند.", "فایل نصب نسخه‌ی خودت را اجرا کن (راست‌کلیک ← Run as administrator). اگر فایل چندبخشی (.sfx) است، اول بخش اول را اجرا کن تا فایل‌ها در C:\\Autodesk استخراج شوند.", "در پنجره‌ی نصب روی Install بزن، توافق‌نامه را I Accept کن و Next را بزن.", "مسیر نصب را پیش‌فرض بگذار؛ اجزای اضافی را فقط اگر لازم داری تیک بزن و Install را شروع کن (۱۰ تا ۳۰ دقیقه طول می‌کشد).", "بعد از اتمام Finish را بزن و اگر خواست، سیستم را Restart کن.", "اتوکد را اولین بار اجرا کن و با حساب اتودسک/لایسنس خودت وارد شو. نسخه‌های ۲۰۱۶ تا ۲۰۲۰ سریال و Product Key می‌خواهند؛ ۲۰۲۱ به بعد بیشتر با ورود به حساب فعال می‌شوند.", "تست نصب: یک فایل جدید باز کن، دستور UNITS را اجرا و واحد را Millimeter کن، یک خط با LINE بکش و فایل را ذخیره کن. اگر این‌ها کار کرد، نصب سالم است."], "vnote": ""}, {"year": 2023, "vid": "EUjWCrbsrZ4", "title": "Instalación del Software AutoCAD 2023", "lang": "اسپانیایی", "note": "نصب ۲۰۲۳ قدم‌به‌قدم.", "steps": ["قبل از نصب: حداقل ۸ گیگ رم (۱۶ بهتر)، حدود ۱۰ گیگ فضای خالی و ویندوز ۶۴بیتی آماده کن؛ آنتی‌ویروس را موقتاً غیرفعال و برنامه‌های باز را ببند.", "فایل نصب نسخه‌ی خودت را اجرا کن (راست‌کلیک ← Run as administrator). اگر فایل چندبخشی (.sfx) است، اول بخش اول را اجرا کن تا فایل‌ها در C:\\Autodesk استخراج شوند.", "در پنجره‌ی نصب روی Install بزن، توافق‌نامه را I Accept کن و Next را بزن.", "مسیر نصب را پیش‌فرض بگذار؛ اجزای اضافی را فقط اگر لازم داری تیک بزن و Install را شروع کن (۱۰ تا ۳۰ دقیقه طول می‌کشد).", "بعد از اتمام Finish را بزن و اگر خواست، سیستم را Restart کن.", "اتوکد را اولین بار اجرا کن و با حساب اتودسک/لایسنس خودت وارد شو. نسخه‌های ۲۰۱۶ تا ۲۰۲۰ سریال و Product Key می‌خواهند؛ ۲۰۲۱ به بعد بیشتر با ورود به حساب فعال می‌شوند.", "تست نصب: یک فایل جدید باز کن، دستور UNITS را اجرا و واحد را Millimeter کن، یک خط با LINE بکش و فایل را ذخیره کن. اگر این‌ها کار کرد، نصب سالم است."], "vnote": ""}, {"year": 2024, "vid": "MZoq8EjEMF0", "title": "How to Install AutoCAD 2024 Properly (Step-by-Step Tutorial)", "lang": "انگلیسی", "note": "نصب درست ۲۰۲۴، قدم‌به‌قدم.", "steps": ["قبل از نصب: حداقل ۸ گیگ رم (۱۶ بهتر)، حدود ۱۰ گیگ فضای خالی و ویندوز ۶۴بیتی آماده کن؛ آنتی‌ویروس را موقتاً غیرفعال و برنامه‌های باز را ببند.", "فایل نصب نسخه‌ی خودت را اجرا کن (راست‌کلیک ← Run as administrator). اگر فایل چندبخشی (.sfx) است، اول بخش اول را اجرا کن تا فایل‌ها در C:\\Autodesk استخراج شوند.", "در پنجره‌ی نصب روی Install بزن، توافق‌نامه را I Accept کن و Next را بزن.", "مسیر نصب را پیش‌فرض بگذار؛ اجزای اضافی را فقط اگر لازم داری تیک بزن و Install را شروع کن (۱۰ تا ۳۰ دقیقه طول می‌کشد).", "بعد از اتمام Finish را بزن و اگر خواست، سیستم را Restart کن.", "اتوکد را اولین بار اجرا کن و با حساب اتودسک/لایسنس خودت وارد شو. نسخه‌های ۲۰۱۶ تا ۲۰۲۰ سریال و Product Key می‌خواهند؛ ۲۰۲۱ به بعد بیشتر با ورود به حساب فعال می‌شوند.", "تست نصب: یک فایل جدید باز کن، دستور UNITS را اجرا و واحد را Millimeter کن، یک خط با LINE بکش و فایل را ذخیره کن. اگر این‌ها کار کرد، نصب سالم است."], "vnote": ""}, {"year": 2025, "vid": "gugyO3tsDzg", "title": "How to Install AutoCAD 2025 on PC/Laptop | Step-By-Step Tutorial", "lang": "انگلیسی", "note": "نصب ۲۰۲۵ روی PC/لپ‌تاپ.", "steps": ["قبل از نصب: حداقل ۸ گیگ رم (۱۶ بهتر)، حدود ۱۰ گیگ فضای خالی و ویندوز ۶۴بیتی آماده کن؛ آنتی‌ویروس را موقتاً غیرفعال و برنامه‌های باز را ببند.", "فایل نصب نسخه‌ی خودت را اجرا کن (راست‌کلیک ← Run as administrator). اگر فایل چندبخشی (.sfx) است، اول بخش اول را اجرا کن تا فایل‌ها در C:\\Autodesk استخراج شوند.", "در پنجره‌ی نصب روی Install بزن، توافق‌نامه را I Accept کن و Next را بزن.", "مسیر نصب را پیش‌فرض بگذار؛ اجزای اضافی را فقط اگر لازم داری تیک بزن و Install را شروع کن (۱۰ تا ۳۰ دقیقه طول می‌کشد).", "بعد از اتمام Finish را بزن و اگر خواست، سیستم را Restart کن.", "اتوکد را اولین بار اجرا کن و با حساب اتودسک/لایسنس خودت وارد شو. نسخه‌های ۲۰۱۶ تا ۲۰۲۰ سریال و Product Key می‌خواهند؛ ۲۰۲۱ به بعد بیشتر با ورود به حساب فعال می‌شوند.", "تست نصب: یک فایل جدید باز کن، دستور UNITS را اجرا و واحد را Millimeter کن، یک خط با LINE بکش و فایل را ذخیره کن. اگر این‌ها کار کرد، نصب سالم است."], "vnote": "از ۲۰۲۵ نصاب دو فایل است (.7z + .exe)؛ هر دو باید کنار هم باشند و فایل .exe را اجرا کنی."}, {"year": 2026, "vid": "wvGC9E-omf4", "title": "آموزش نصب اتوکد 2026", "lang": "فارسی", "note": "نصب ۲۰۲۶ به زبان فارسی — کانال ALMA CIVIL.", "steps": ["قبل از نصب: حداقل ۸ گیگ رم (۱۶ بهتر)، حدود ۱۰ گیگ فضای خالی و ویندوز ۶۴بیتی آماده کن؛ آنتی‌ویروس را موقتاً غیرفعال و برنامه‌های باز را ببند.", "فایل نصب نسخه‌ی خودت را اجرا کن (راست‌کلیک ← Run as administrator). اگر فایل چندبخشی (.sfx) است، اول بخش اول را اجرا کن تا فایل‌ها در C:\\Autodesk استخراج شوند.", "در پنجره‌ی نصب روی Install بزن، توافق‌نامه را I Accept کن و Next را بزن.", "مسیر نصب را پیش‌فرض بگذار؛ اجزای اضافی را فقط اگر لازم داری تیک بزن و Install را شروع کن (۱۰ تا ۳۰ دقیقه طول می‌کشد).", "بعد از اتمام Finish را بزن و اگر خواست، سیستم را Restart کن.", "اتوکد را اولین بار اجرا کن و با حساب اتودسک/لایسنس خودت وارد شو. نسخه‌های ۲۰۱۶ تا ۲۰۲۰ سریال و Product Key می‌خواهند؛ ۲۰۲۱ به بعد بیشتر با ورود به حساب فعال می‌شوند.", "تست نصب: یک فایل جدید باز کن، دستور UNITS را اجرا و واحد را Millimeter کن، یک خط با LINE بکش و فایل را ذخیره کن. اگر این‌ها کار کرد، نصب سالم است."], "vnote": "نسخه‌ی ۲۰۲۶ مثل ۲۰۲۵ نصاب دوفایلی دارد؛ هر دو فایل را در یک پوشه نگه دار."}], "tracks": {"mech": {"name": "مهندسی مکانیک", "course": "AutoCAD Tutorial for Mechanical Engineering", "channel": "CAD CAM Tutorials", "lang": "انگلیسی", "playlist": "https://www.youtube.com/playlist?list=PLrOFa8sDv6jfA_7hRj94PBu2MUhjBPBfa", "stages": ["مبانی و تمرین‌های پایه", "نقشه‌کشی مکانیکی و اندازه‌گذاری", "ایزومتریک و سه‌بعدی", "چاپ و مقیاس"], "lessons": [{"id": "mech-1", "n": 1, "vid": "It2jXzsXrVw", "orig": "AutoCAD Tutorial for Beginners | Lesson - 1", "fa": "درس ۱ — شروع و محیط اتوکد", "learn": "محیط، ریبون، خط فرمان و اولین ترسیم‌ها را می‌شناسی.", "cmds": [["LINE", "L"], ["CIRCLE", "C"], ["ERASE", "E"]], "steps": ["فضای کاری Drafting & Annotation را انتخاب کن و تب Home ریبون را بشناس.", "با LINE و کلیک چند نقطه، یک شکل بسته بکش؛ Enter یعنی پایان فرمان.", "با CIRCLE یک دایره با مرکز و شعاع مشخص بکش.", "با غلتک موس زوم و با نگه‌داشتن غلتک Pan کن."], "ex": "یک مستطیل و یک دایره داخلش بکش و فایل را ذخیره کن.", "stage": "مبانی و تمرین‌های پایه"}, {"id": "mech-2", "n": 2, "vid": "2RPNGuyJy-M", "orig": "AutoCAD Training Exercises for Beginners - 1", "fa": "تمرین ۱ — اولین نقشه‌های تمرینی", "learn": "با تمرین عملی، خط و دایره و دقت کلیک را جا می‌اندازی.", "cmds": [["LINE", "L"], ["UNDO", "Ctrl+Z"], ["REDO", "Ctrl+Y"]], "steps": ["شکل تمرین ویدیو را با اندازه‌های گفته‌شده بکش.", "هر جا اشتباه شد Ctrl+Z بزن، از اول شروع نکن.", "مختصات را با تایپ عدد وارد کن، نه فقط کلیک."], "ex": "همان تمرین را یک بار دیگر بدون نگاه کردن به ویدیو بکش.", "stage": "مبانی و تمرین‌های پایه"}, {"id": "mech-3", "n": 3, "vid": "kj1VDAaJdrk", "orig": "AutoCAD Tutorial for Beginners | Lesson - 2", "fa": "درس ۲ — ابزارهای ترسیم پایه", "learn": "ابزارهای اصلی ترسیم دوبعدی را یاد می‌گیری.", "cmds": [["ARC", "A"], ["RECTANGLE", "REC"], ["POLYGON", "POL"]], "steps": ["کمان را با سه نقطه و با مرکز/شروع/پایان بکش.", "مستطیل را با دو گوشه‌ی روبه‌رو رسم کن.", "چندضلعی منتظم را محاطی و محیطی امتحان کن."], "ex": "یک پلاک شش‌ضلعی با دایره‌ی وسطش بکش.", "stage": "مبانی و تمرین‌های پایه"}, {"id": "mech-4", "n": 4, "vid": "c-00PgoauRs", "orig": "AutoCAD Training Exercises for Beginners - 2", "fa": "تمرین ۲ — ترسیم دقیق‌تر", "learn": "ترکیب ابزارهای پایه در یک شکل واقعی.", "cmds": [["PLINE", "PL"], ["OFFSET", "O"], ["TRIM", "TR"]], "steps": ["شکل تمرین را مرحله‌به‌مرحله مثل ویدیو بساز.", "برای خطوط موازی از OFFSET استفاده کن.", "اضافه‌ها را با TRIM ببر (اول مرز، بعد قسمت اضافی)."], "ex": "تمرین را با اندازه‌ی متفاوت (مثلاً ۱٫۵ برابر) تکرار کن.", "stage": "مبانی و تمرین‌های پایه"}, {"id": "mech-5", "n": 5, "vid": "QBBp9Ny-_Go", "orig": "AutoCAD Training Tutorial for Beginners | Lesson - 3", "fa": "درس ۳ — ویرایش و جابه‌جایی", "learn": "Move/Copy/Rotate/Mirror، نصف سرعت نقشه‌کشی.", "cmds": [["MOVE", "M"], ["COPY", "CO"], ["ROTATE", "RO"], ["MIRROR", "MI"]], "steps": ["جسم را انتخاب کن، فرمان را بزن، نقطه‌ی مبنا را دقیق بگیر.", "کپی چندتایی با گزینه‌ی Multiple در COPY.", "چرخش با زاویه‌ی عددی و آینه حول یک محور مشخص."], "ex": "یک قطعه‌ی نامتقارن بکش و قرینه‌اش را با MIRROR بساز.", "stage": "مبانی و تمرین‌های پایه"}, {"id": "mech-6", "n": 6, "vid": "VPe8D0hekUo", "orig": "AutoCAD Training Exercises for Beginners - 3", "fa": "تمرین ۳ — تمرین ویرایش", "learn": "ویرایش را روی شکل تمرینی تثبیت می‌کنی.", "cmds": [["FILLET", "F"], ["CHAMFER", "CHA"], ["SCALE", "SC"]], "steps": ["گوشه‌ها را با FILLET گرد و با CHAMFER پخ بزن.", "مقیاس شکل را با SCALE و ضریب عددی تغییر بده.", "شعاع/فاصله‌ها را قبل از اجرا در خط فرمان تنظیم کن."], "ex": "همان شکل را با شعاع‌های متفاوت دوباره بساز.", "stage": "مبانی و تمرین‌های پایه"}, {"id": "mech-7", "n": 7, "vid": "uUOIa7R-ts0", "orig": "AutoCAD Training Tutorial for Beginners | Lesson - 4", "fa": "درس ۴ — اسنپ و دقت", "learn": "Object Snap یعنی کلیک دقیق روی مرکز، گوشه و تقاطع.", "cmds": [["OSNAP", "F3"], ["ORTHO", "F8"], ["POLAR", "F10"]], "steps": ["با F3 اسنپ را روشن کن و Endpoint/Center/Midpoint را فعال کن.", "با F8 فقط افقی/عمودی بکش؛ با F10 روی زاویه‌های مشخص قفل شو.", "نشانگر اسنپ را بشناس: مربع=گوشه، دایره=مرکز، مثلث=وسط."], "ex": "دو دایره بکش و مراکز و نقاط مماسشان را با خط وصل کن.", "stage": "مبانی و تمرین‌های پایه"}, {"id": "mech-8", "n": 8, "vid": "oRt_ydvTYjQ", "orig": "AutoCAD Training Exercises for Beginners - 4", "fa": "تمرین ۴ — تمرین دقت", "learn": "شکل تمرینی با اسنپ و اندازه‌ی دقیق.", "cmds": [["DIST", "DI"], ["ID", "ID"]], "steps": ["تمرین ویدیو را فقط با اسنپ و عدد بکش، بدون حدس.", "با DIST فاصله‌ی دو نقطه را چک کن تا از دقت مطمئن شوی."], "ex": "یک شکل را بکش و همه‌ی اندازه‌هایش را با DIST بررسی کن.", "stage": "مبانی و تمرین‌های پایه"}, {"id": "mech-9", "n": 9, "vid": "sFK7k8UypMs", "orig": "AutoCAD Training Tutorial for Beginners | Lesson - 5", "fa": "درس ۵ — لایه و خواص", "learn": "لایه‌بندی یعنی نظم نقشه: خط اصلی، اندازه، خط‌چین جدا.", "cmds": [["LAYER", "LA"], ["PROPERTIES", "Ctrl+1"]], "steps": ["با LA لایه بساز: رنگ، نوع خط و ضخامت بده.", "اشیا را به لایه‌ی درست منتقل کن.", "لایه را خاموش/قفل کن و اثرش را ببین."], "ex": "نقشه‌ی تمرین قبلی را به سه لایه‌ی «اصلی، اندازه، کمکی» تقسیم کن.", "stage": "مبانی و تمرین‌های پایه"}, {"id": "mech-10", "n": 10, "vid": "aBYpL-YuL58", "orig": "AutoCAD Training Tutorial for Beginners | Lesson - 6", "fa": "درس ۶ — هاشور و الگو", "learn": "برش قطعه با هاشور خوانا می‌شود.", "cmds": [["HATCH", "H"], ["BHATCH", "H"]], "steps": ["داخل یک ناحیه‌ی بسته HATCH بزن و الگو را انتخاب کن.", "مقیاس و زاویه‌ی هاشور را تنظیم کن تا خوانا شود.", "هاشور را روی لایه‌ی جدا بگذار."], "ex": "یک مقطع ساده‌ی مستطیلی با دو سوراخ هاشور بزن.", "stage": "مبانی و تمرین‌های پایه"}, {"id": "mech-11", "n": 11, "vid": "e03iGD_eq4g", "orig": "AutoCAD Tutorial for Mechanical Engineering", "fa": "نقشه‌کشی مکانیکی — نمای کلی", "learn": "از ابزار به نقشه‌ی قطعه‌ی مکانیکی می‌رسی.", "cmds": [["LINE", "L"], ["CIRCLE", "C"], ["OFFSET", "O"]], "steps": ["نمای قطعه را از خطوط اصلی شروع کن، جزئیات بعد.", "سوراخ‌ها را با دایره و خط مرکز مشخص کن.", "تقارن قطعه را با MIRROR نصف‌کاری کن."], "ex": "نمای جلوی یک فلنج ساده با چهار سوراخ بکش.", "stage": "مبانی و تمرین‌های پایه"}, {"id": "mech-12", "n": 12, "vid": "fzdlP4fbn1Q", "orig": "AutoCAD Training Exercises for Beginners - 5", "fa": "تمرین ۵ — تمرین قطعه", "learn": "یک قطعه‌ی تمرینی کامل می‌کشی.", "cmds": [["ARRAY", "AR"], ["TRIM", "TR"]], "steps": ["تمرین ویدیو را کامل و با اندازه بکش.", "سوراخ‌های تکراری را با ARRAY قطبی بچین."], "ex": "همان قطعه را با ۶ سوراخ به‌جای ۴ تا بکش.", "stage": "مبانی و تمرین‌های پایه"}, {"id": "mech-13", "n": 13, "vid": "Z_gUc1eXjoM", "orig": "Creating Pedestal Bearing Block 2D Drawing", "fa": "پروژه — یاتاقان پایه‌دار (Pedestal Bearing)", "learn": "یک نقشه‌ی مکانیکی واقعی از صفر تا کامل.", "cmds": [["PLINE", "PL"], ["FILLET", "F"], ["MIRROR", "MI"]], "steps": ["نیمه‌ی قطعه را بکش و قرینه کن.", "سوراخ یاتاقان و پیچ‌ها را با دایره‌های هم‌مرکز بساز.", "گوشه‌های ریخته‌گری را FILLET بزن و خطوط مرکز را اضافه کن."], "ex": "همین یاتاقان را با قطر سوراخ متفاوت از اول بکش.", "stage": "نقشه‌کشی مکانیکی و اندازه‌گذاری"}, {"id": "mech-14", "n": 14, "vid": "TZ_oEnW6pT4", "orig": "How to Create Text in AutoCAD | Lesson - 7", "fa": "درس ۷ — متن در نقشه", "learn": "متن تک‌خطی و چندخطی و استایل متن.", "cmds": [["TEXT", "DT"], ["MTEXT", "T"], ["STYLE", "ST"]], "steps": ["با DT متن تک‌خطی و با T متن چندخطی بنویس.", "با ST فونت و ارتفاع استایل را تنظیم کن.", "متن را روی لایه‌ی جدا بگذار."], "ex": "عنوان و مشخصات یک نقشه را بالای کادر بنویس.", "stage": "نقشه‌کشی مکانیکی و اندازه‌گذاری"}, {"id": "mech-15", "n": 15, "vid": "un7atXBHZuo", "orig": "AutoCAD Title Block Creation Tutorial Complete", "fa": "جدول عنوان نقشه (Title Block)", "learn": "جدول مشخصات استاندارد پایین نقشه.", "cmds": [["TABLE", "TB"], ["BLOCK", "B"]], "steps": ["کادر نقشه و جدول عنوان را با اندازه‌ی استاندارد بکش.", "خانه‌های جدول: نام قطعه، مقیاس، جنس، طراح، تاریخ.", "جدول را BLOCK کن تا در همه‌ی نقشه‌ها استفاده شود."], "ex": "تایتل‌بلوک شخصی خودت را بساز و ذخیره کن.", "stage": "نقشه‌کشی مکانیکی و اندازه‌گذاری"}, {"id": "mech-16", "n": 16, "vid": "LJHAD2CJGuo", "orig": "How to Create Dimensions in AutoCAD", "fa": "اندازه‌گذاری کامل", "learn": "اندازه‌ی خطی، شعاع، قطر و زاویه + استایل اندازه.", "cmds": [["DIMLINEAR", "DLI"], ["DIMRADIUS", "DRA"], ["DIMDIAMETER", "DDI"], ["DIMSTYLE", "D"]], "steps": ["برای هر اندازه فرمان درست را انتخاب کن: خطی/شعاع/قطر.", "با D استایل بساز: اندازه‌ی متن، فلش و دقت اعشار.", "اندازه‌ها را روی لایه‌ی جدا و بیرون شکل بچین."], "ex": "نقشه‌ی یاتاقان را کامل اندازه‌گذاری کن.", "stage": "نقشه‌کشی مکانیکی و اندازه‌گذاری"}, {"id": "mech-17", "n": 17, "vid": "6reJsWxvGyM", "orig": "AutoCAD Isometric Drawing Basics", "fa": "ایزومتریک — مبانی", "learn": "نقشه‌ی سه‌نما به‌صورت ایزومتریک دوبعدی.", "cmds": [["ISODRAFT", "—"], ["ELLIPSE", "EL"]], "steps": ["حالت Isometric Drafting را از نوار وضعیت فعال کن.", "با F5 بین صفحه‌های ایزو (چپ/راست/بالا) جابه‌جا شو.", "دایره در ایزو با ELLIPSE و گزینه‌ی Isocircle کشیده می‌شود."], "ex": "یک مکعب ایزومتریک با سوراخ روی وجه بالا بکش.", "stage": "ایزومتریک و سه‌بعدی"}, {"id": "mech-18", "n": 18, "vid": "8x1pDUQsi9A", "orig": "How to draw Isometric Drawing in AutoCAD", "fa": "ایزومتریک — تمرین عملی", "learn": "یک قطعه را ایزومتریک می‌کشی.", "cmds": [["LINE", "L"], ["TRIM", "TR"]], "steps": ["از گوشه‌ی مبنا شروع کن و در سه جهت ایزو پیش برو.", "خطوط اضافی را با TRIM تمیز کن."], "ex": "قطعه‌ی تمرین قبلی را ایزومتریک بکش.", "stage": "ایزومتریک و سه‌بعدی"}, {"id": "mech-19", "n": 19, "vid": "Let-gSagobI", "orig": "AutoCAD 3D Tutorial for Beginners - 1 of 3", "fa": "سه‌بعدی ۱ از ۳ — شروع حجم‌سازی", "learn": "از نقشه‌ی دوبعدی به حجم: اکسترود و چرخش.", "cmds": [["EXTRUDE", "EXT"], ["REVOLVE", "REV"], ["BOX", "BOX"]], "steps": ["به فضای کاری 3D Modeling برو.", "یک پروفایل بسته را EXTRUDE کن تا حجم شود.", "پروفایل را حول محور REVOLVE کن (مثل شفت و فلنج)."], "ex": "یک فلنج سه‌بعدی با REVOLVE بساز.", "stage": "ایزومتریک و سه‌بعدی"}, {"id": "mech-20", "n": 20, "vid": "eMdCDFISkiw", "orig": "AutoCAD 3D Basics Training Exercises - 1 of 3", "fa": "تمرین سه‌بعدی ۱", "learn": "حجم‌های پایه را تمرین می‌کنی.", "cmds": [["CYLINDER", "CYL"], ["SPHERE", "SPH"], ["UNION", "UNI"]], "steps": ["حجم‌های آماده (مکعب/استوانه/کره) را بساز.", "با UNION حجم‌ها را یکی کن و با SUBTRACT کم کن."], "ex": "یک بلوک با سوراخ استوانه‌ای بساز.", "stage": "ایزومتریک و سه‌بعدی"}, {"id": "mech-21", "n": 21, "vid": "sNEJxXHT3Ys", "orig": "AutoCAD 3D Tutorial for Beginners - 2 of 3", "fa": "سه‌بعدی ۲ از ۳ — ویرایش حجم", "learn": "برش، پوسته و گرد کردن لبه‌های حجم.", "cmds": [["SUBTRACT", "SU"], ["FILLETEDGE", "—"], ["SHELL", "—"]], "steps": ["سوراخ‌ها را با SUBTRACT از حجم کم کن.", "لبه‌ها را با FILLETEDGE گرد کن.", "با SHELL حجم را توخالی کن."], "ex": "یک محفظه‌ی توخالی با لبه‌های گرد بساز.", "stage": "ایزومتریک و سه‌بعدی"}, {"id": "mech-22", "n": 22, "vid": "fmyUHtNc_bI", "orig": "AutoCAD 3D Basics Training Exercises - 2 of 3", "fa": "تمرین سه‌بعدی ۲", "learn": "ترکیب حجم‌ها در یک قطعه.", "cmds": [["INTERSECT", "IN"], ["SECTION", "SEC"]], "steps": ["تمرین ویدیو را با ترکیب حجم‌ها بساز.", "از حجم برش (SECTION) بگیر و مقطع را ببین."], "ex": "قطعه را از یک جهت دیگر برش بزن و مقطع را ذخیره کن.", "stage": "ایزومتریک و سه‌بعدی"}, {"id": "mech-23", "n": 23, "vid": "mwZcCmnbRlA", "orig": "AutoCAD 3D Tutorial for Beginners - 3 of 3 | Revolve, Sweep, Spring & Loft", "fa": "سه‌بعدی ۳ از ۳ — Sweep و Loft و فنر", "learn": "حجم‌سازی پیشرفته: مسیر، مقطع‌های متغیر و فنر.", "cmds": [["SWEEP", "—"], ["LOFT", "—"], ["HELIX", "—"]], "steps": ["با SWEEP یک پروفایل را در مسیر حرکت بده.", "با LOFT بین چند مقطع حجم بساز.", "با HELIX مسیر فنر و بعد SWEEP خود فنر را بساز."], "ex": "یک فنر فشاری با قطر و گام مشخص بساز.", "stage": "ایزومتریک و سه‌بعدی"}, {"id": "mech-24", "n": 24, "vid": "2NGSuLP-aWs", "orig": "AutoCAD 3D Basics Training Exercises - 3 of 3", "fa": "تمرین سه‌بعدی ۳", "learn": "تمرین نهایی حجم‌سازی.", "cmds": [["PRESSPULL", "—"]], "steps": ["تمرین ویدیو را کامل بساز.", "با PRESSPULL روی وجه‌ها حجم اضافه/کم کن."], "ex": "یک قطعه‌ی دلخواه از اطرافت را سه‌بعدی مدل کن.", "stage": "ایزومتریک و سه‌بعدی"}, {"id": "mech-25", "n": 25, "vid": "nJfhRH-jrjc", "orig": "How to Print Drawing in AutoCAD", "fa": "چاپ و خروجی PDF", "learn": "لی‌اوت، مقیاس چاپ و خروجی تمیز.", "cmds": [["PLOT", "Ctrl+P"], ["LAYOUT", "—"]], "steps": ["در Layout یک ویوپورت بساز و مقیاس را تنظیم کن.", "با Ctrl+P چاپگر/PDF، اندازه‌ی کاغذ و محدوده را انتخاب کن.", "قبل از چاپ Preview بگیر."], "ex": "نقشه‌ی یاتاقان را PDF با مقیاس ۱:۱ خروجی بگیر.", "stage": "چاپ و مقیاس"}, {"id": "mech-26", "n": 26, "vid": "RaWR9toeuyM", "orig": "AutoCAD Scale Drawing Without Changing Dimensions", "fa": "مقیاس بدون تغییر اندازه‌ها", "learn": "شکل را بزرگ/کوچک کن ولی عدد اندازه‌ها ثابت بماند.", "cmds": [["SCALE", "SC"], ["DIMSTYLE", "D"]], "steps": ["دلیل تغییر اندازه‌ها بعد از SCALE را بفهم.", "با ضریب مقیاس در استایل اندازه (Scale factor) جبران کن.", "یا اندازه‌ها را در Layout بزن تا از مقیاس مدل جدا باشند."], "ex": "یک نقشه را نصف کن و اندازه‌هایش را درست نگه دار.", "stage": "چاپ و مقیاس"}]}, "arch": {"name": "معماری", "course": "دوره رایگان اتوکد", "channel": "Ma Memaria (مامعماریا) — ستاره پورمصداقی", "lang": "فارسی", "playlist": "https://www.youtube.com/playlist?list=PLy4OUaWatnyFq6lWMEfbW7tWrwKJA_Ho5", "stages": ["ترسیم پایه", "ویرایش و تمیزکاری", "پروژه، متن و اندازه‌گذاری", "لایه، بلاک و خروجی"], "lessons": [{"id": "arch-1", "n": 1, "vid": "vgWgmLW-Tnc", "orig": "جلسه ۱ — آشنایی با محیط نرم‌افزار", "fa": "جلسه ۱ — آشنایی با محیط نرم‌افزار", "learn": "محیط اتوکد، ریبون و شروع کار را می‌شناسی.", "cmds": [["LINE", "L"]], "steps": ["فضای کاری و تب‌های ریبون را بشناس.", "نوار وضعیت و خط فرمان پایین صفحه را پیدا کن.", "اولین خط‌ها را بکش و فایل را ذخیره کن."], "ex": "محیط را بچین و یک شکل ساده بکش و ذخیره کن.", "stage": "ترسیم پایه"}, {"id": "arch-2", "n": 2, "vid": "CuFMiNuNuN8", "orig": "جلسه ۲ — ابزارها، موس و انتخاب (Select)", "fa": "جلسه ۲ — ابزارها، موس و انتخاب (Select)", "learn": "انتخاب اشیا و کار با موس، پایه‌ی همه‌چیز.", "cmds": [["SELECT", "—"], ["ERASE", "E"]], "steps": ["انتخاب تکی، پنجره‌ای (چپ به راست) و عبوری (راست به چپ) را تمرین کن.", "زوم با غلتک و Pan با نگه‌داشتن غلتک.", "حذف و برگرداندن با Ctrl+Z."], "ex": "ده شکل بکش و با هر سه روش انتخابشان کن.", "stage": "ترسیم پایه"}, {"id": "arch-3", "n": 3, "vid": "_2_LxWIBXZ8", "orig": "جلسه ۳ — ابزارهای کمک‌ترسیمی", "fa": "جلسه ۳ — ابزارهای کمک‌ترسیمی", "learn": "Ortho، Polar، Object Snap و ردیابی اسنپ.", "cmds": [["ORTHO", "F8"], ["OSNAP", "F3"], ["POLAR", "F10"]], "steps": ["F8 برای خط افقی/عمودی، F10 برای زاویه‌های مشخص.", "F3 و اسنپ‌های Endpoint/Center/Midpoint را فعال کن.", "ردیابی اسنپ (F11) برای هم‌راستا کردن نقاط."], "ex": "یک پلان مستطیلی فقط با Ortho و اسنپ بکش.", "stage": "ترسیم پایه"}, {"id": "arch-4", "n": 4, "vid": "N1o0oWmLYNM", "orig": "جلسه ۴ — Line, Polyline, Spline, Xline", "fa": "جلسه ۴ — Line, Polyline, Spline, Xline", "learn": "چهار ابزار خطی اصلی و تفاوت‌هایشان.", "cmds": [["LINE", "L"], ["PLINE", "PL"], ["SPLINE", "SPL"], ["XLINE", "XL"]], "steps": ["LINE تکه‌تکه است، PLINE یکپارچه و قابل ضخامت.", "SPLINE برای منحنی نرم، XLINE خط بی‌نهایت کمکی.", "پلی‌لاین بسته با گزینه‌ی Close."], "ex": "دیوارهای یک اتاق را با PLINE یکپارچه بکش.", "stage": "ترسیم پایه"}, {"id": "arch-5", "n": 5, "vid": "41LLX_UC308", "orig": "جلسه ۵ — دایره، کمان، مستطیل، چندضلعی، بیضی", "fa": "جلسه ۵ — دایره، کمان، مستطیل، چندضلعی، بیضی", "learn": "شکل‌های پایه‌ی ترسیم معماری.", "cmds": [["CIRCLE", "C"], ["ARC", "A"], ["RECTANGLE", "REC"], ["ELLIPSE", "EL"]], "steps": ["دایره با مرکز/شعاع و قطر؛ کمان با سه نقطه.", "مستطیل با دو گوشه؛ چندضلعی منتظم محاطی/محیطی.", "بیضی با دو محور."], "ex": "یک میز گرد و صندلی‌های دورش را از بالا بکش.", "stage": "ترسیم پایه"}, {"id": "arch-6", "n": 6, "vid": "_WvIK9kvV0s", "orig": "جلسه ۶ — Hatch, Gradient, Boundary", "fa": "جلسه ۶ — Hatch, Gradient, Boundary", "learn": "هاشور برای مصالح و برش دیوار.", "cmds": [["HATCH", "H"], ["BOUNDARY", "BO"]], "steps": ["داخل ناحیه‌ی بسته هاشور بزن و الگوی مصالح را انتخاب کن.", "مقیاس و زاویه‌ی هاشور را خوانا تنظیم کن.", "با BO از یک ناحیه مرز بسته بساز."], "ex": "برش یک دیوار را با هاشور آجر نشان بده.", "stage": "ترسیم پایه"}, {"id": "arch-7", "n": 7, "vid": "-hFHLWACQZY", "orig": "جلسه ۷ — Divide و Measure", "fa": "جلسه ۷ — Divide و Measure", "learn": "تقسیم مسیر به قسمت‌های مساوی.", "cmds": [["DIVIDE", "DIV"], ["MEASURE", "ME"]], "steps": ["DIVIDE مسیر را به N قسمت مساوی تقسیم می‌کند.", "MEASURE با طول مشخص نقطه می‌گذارد.", "نقطه‌ها را با استایل نقطه (PTYPE) خوانا کن."], "ex": "یک دیوار را به ۵ دهانه‌ی مساوی برای پنجره تقسیم کن.", "stage": "ترسیم پایه"}, {"id": "arch-8", "n": 8, "vid": "i7_w-dp4EDg", "orig": "جلسه ۸ — Move, Copy, Stretch", "fa": "جلسه ۸ — Move, Copy, Stretch", "learn": "جابه‌جایی، کپی و کشش اشیا.", "cmds": [["MOVE", "M"], ["COPY", "CO"], ["STRETCH", "S"]], "steps": ["نقطه‌ی مبنا را دقیق با اسنپ بگیر.", "STRETCH فقط با انتخاب عبوری درست کار می‌کند.", "کپی چندتایی برای مبلمان تکراری."], "ex": "چیدمان یک اتاق را با Copy کامل کن.", "stage": "ویرایش و تمیزکاری"}, {"id": "arch-9", "n": 9, "vid": "U2XR065ZzJs", "orig": "جلسه ۹ — Rotate, Mirror, Scale", "fa": "جلسه ۹ — Rotate, Mirror, Scale", "learn": "چرخش، قرینه و تغییر مقیاس.", "cmds": [["ROTATE", "RO"], ["MIRROR", "MI"], ["SCALE", "SC"]], "steps": ["چرخش با زاویه‌ی عددی؛ قرینه حول محور دیوار.", "مقیاس با ضریب یا با Reference (اندازه‌ی مرجع)."], "ex": "یک واحد مسکونی را قرینه کن و دو واحد بساز.", "stage": "ویرایش و تمیزکاری"}, {"id": "arch-10", "n": 10, "vid": "cYuQgywQTjw", "orig": "جلسه ۱۰ — Erase, Trim, Extend", "fa": "جلسه ۱۰ — Erase, Trim, Extend", "learn": "حذف، برش و امتداد خطوط.", "cmds": [["TRIM", "TR"], ["EXTEND", "EX"]], "steps": ["اول مرز برش، بعد قسمت اضافی را انتخاب کن.", "EXTEND خط را تا مرز می‌رساند.", "در نسخه‌های جدید TRIM/EXTEND سریع (Quick) هم هست."], "ex": "بازشوهای در و پنجره را در دیوار با Trim باز کن.", "stage": "ویرایش و تمیزکاری"}, {"id": "arch-11", "n": 11, "vid": "S5AthDeqM2s", "orig": "جلسه ۱۱ — Fillet و Chamfer", "fa": "جلسه ۱۱ — Fillet و Chamfer", "learn": "گرد کردن و پخ زدن گوشه‌ها.", "cmds": [["FILLET", "F"], ["CHAMFER", "CHA"]], "steps": ["شعاع Fillet را قبل از انتخاب دو خط تنظیم کن.", "Fillet با شعاع صفر یعنی گوشه‌ی تیز و اتصال دو خط.", "Chamfer با دو فاصله یا فاصله+زاویه."], "ex": "گوشه‌های یک کانتر آشپزخانه را گرد کن.", "stage": "ویرایش و تمیزکاری"}, {"id": "arch-12", "n": 12, "vid": "9Zy7X2BeQ5c", "orig": "جلسه ۱۲ — Array (آرایه)", "fa": "جلسه ۱۲ — Array (آرایه)", "learn": "تکرار منظم: مستطیلی، قطبی و مسیری.", "cmds": [["ARRAY", "AR"]], "steps": ["آرایه‌ی مستطیلی برای ستون‌ها و صندلی‌ها.", "آرایه‌ی قطبی حول یک مرکز.", "تعداد و فاصله را بعد از ساخت هم می‌شود ویرایش کرد."], "ex": "ستون‌های یک پارکینگ را با Array بچین.", "stage": "ویرایش و تمیزکاری"}, {"id": "arch-13", "n": 13, "vid": "sAW2E2v6I48", "orig": "جلسه ۱۳ — Explode, Offset, Align", "fa": "جلسه ۱۳ — Explode, Offset, Align", "learn": "منفجر کردن، خط موازی و هم‌ترازی.", "cmds": [["OFFSET", "O"], ["EXPLODE", "X"], ["ALIGN", "AL"]], "steps": ["OFFSET برای ضخامت دیوار: خط را به اندازه‌ی دیوار موازی کن.", "EXPLODE بلوک/پلی‌لاین را به اجزا می‌شکند.", "ALIGN جسم را روی دو نقطه‌ی مقصد می‌نشاند."], "ex": "دیوارهای پلان را با Offset ضخیم کن.", "stage": "ویرایش و تمیزکاری"}, {"id": "arch-14", "n": 14, "vid": "jZvwmaXV4eM", "orig": "جلسه ۱۴ — Break, Join, Overkill, NCopy", "fa": "جلسه ۱۴ — Break, Join, Overkill, NCopy", "learn": "ابزارهای تمیزکاری نقشه.", "cmds": [["BREAK", "BR"], ["JOIN", "J"], ["OVERKILL", "—"]], "steps": ["BREAK خط را از یک نقطه می‌برد (برای بازشو).", "JOIN خطوط هم‌راستا را یکی می‌کند.", "OVERKILL خطوط تکراری روی هم را پاک می‌کند."], "ex": "یک نقشه‌ی شلوغ را با Overkill تمیز کن.", "stage": "ویرایش و تمیزکاری"}, {"id": "arch-15", "n": 15, "vid": "9gtZkf4aHlU", "orig": "جلسه ۱۵ — ترتیب نمایش (Draw Order)", "fa": "جلسه ۱۵ — ترتیب نمایش (Draw Order)", "learn": "کدام شیء روی کدام دیده شود.", "cmds": [["DRAWORDER", "DR"]], "steps": ["Bring to Front و Send to Back برای هاشور و متن.", "هاشور را عقب بفرست تا خطوط رویش دیده شوند."], "ex": "روی یک هاشور متن بگذار و ترتیب را درست کن.", "stage": "ویرایش و تمیزکاری"}, {"id": "arch-16", "n": 16, "vid": "kP09LGpo79Y", "orig": "جلسه ۱۶ — پروژه‌ی معماری: پلان و مقطع", "fa": "جلسه ۱۶ — پروژه‌ی معماری: پلان و مقطع", "learn": "یک پروژه‌ی واقعی: پلان و برش ساختمان.", "cmds": [["PLINE", "PL"], ["OFFSET", "O"], ["TRIM", "TR"]], "steps": ["محورها و دیوارها را با اندازه‌ی واقعی بکش.", "بازشوها، در و پنجره را جاگذاری کن.", "خط برش را مشخص و مقطع را از پلان استخراج کن."], "ex": "پلان خانه‌ی خودت را با اندازه‌ی تقریبی بکش.", "stage": "پروژه، متن و اندازه‌گذاری"}, {"id": "arch-17", "n": 17, "vid": "DTuBUmFh0-4", "orig": "جلسه ۱۷ — متن: Single/Multiline و استایل", "fa": "جلسه ۱۷ — متن: Single/Multiline و استایل", "learn": "نوشتن عنوان فضاها و توضیحات نقشه.", "cmds": [["TEXT", "DT"], ["MTEXT", "T"], ["STYLE", "ST"]], "steps": ["DT برای متن تک‌خطی، T برای پاراگراف.", "استایل متن: فونت و ارتفاع متناسب با مقیاس نقشه.", "نام فضاها را وسط هر اتاق بنویس."], "ex": "نام همه‌ی فضاهای پلان پروژه را بنویس.", "stage": "پروژه، متن و اندازه‌گذاری"}, {"id": "arch-18", "n": 18, "vid": "IsjZZ3XDUyQ", "orig": "جلسه ۱۸ — فارسی‌نویسی و کاتب (KATEB)", "fa": "جلسه ۱۸ — فارسی‌نویسی و کاتب (KATEB)", "learn": "فارسی درست در اتوکد با فونت و کاتب.", "cmds": [["STYLE", "ST"]], "steps": ["فونت فارسی مناسب را در استایل متن انتخاب کن.", "با کاتب متن فارسی را درست (نه برعکس/جدا) وارد کن.", "جهت و تراز متن را چک کن."], "ex": "عنوان فارسی نقشه و نام فضاها را با کاتب بنویس.", "stage": "پروژه، متن و اندازه‌گذاری"}, {"id": "arch-19", "n": 19, "vid": "YeV5VpSJvik", "orig": "جلسه ۱۹ — اندازه‌گذاری (Dimension)", "fa": "جلسه ۱۹ — اندازه‌گذاری (Dimension)", "learn": "اندازه‌ی خطی، زنجیره‌ای و کلی پلان.", "cmds": [["DIMLINEAR", "DLI"], ["DIMCONTINUE", "DCO"], ["DIMALIGNED", "DAL"]], "steps": ["اندازه‌ها را بیرون پلان و در چند ردیف بچین.", "DIMCONTINUE برای اندازه‌های زنجیره‌ای دیوار.", "اندازه‌ی کلی ساختمان در ردیف آخر."], "ex": "پلان پروژه را کامل اندازه‌گذاری کن.", "stage": "پروژه، متن و اندازه‌گذاری"}, {"id": "arch-20", "n": 20, "vid": "dAl_yoSCqNk", "orig": "جلسه ۲۰ — استایل اندازه‌گذاری", "fa": "جلسه ۲۰ — استایل اندازه‌گذاری", "learn": "متن، فلش و دقت اندازه‌ها را یکدست کن.", "cmds": [["DIMSTYLE", "D"]], "steps": ["با D استایل بساز: ارتفاع متن، اندازه‌ی فلش/تیک معماری.", "دقت اعشار و واحد را تنظیم کن.", "مقیاس کلی استایل را با مقیاس نقشه هماهنگ کن."], "ex": "استایل اندازه‌ی معماری خودت را بساز و ذخیره کن.", "stage": "پروژه، متن و اندازه‌گذاری"}, {"id": "arch-21", "n": 21, "vid": "pveupglSe94", "orig": "جلسه ۲۱ — Leader و استایل آن", "fa": "جلسه ۲۱ — Leader و استایل آن", "learn": "اشاره‌گر برای توضیح مصالح و جزئیات.", "cmds": [["MLEADER", "MLD"]], "steps": ["با MLD اشاره‌گر و متن توضیح بساز.", "استایل لیدر: شکل فلش و اندازه‌ی متن."], "ex": "برای سه مصالح مقطع، لیدر توضیح بنویس.", "stage": "پروژه، متن و اندازه‌گذاری"}, {"id": "arch-22", "n": 22, "vid": "uX74DJlQVCQ", "orig": "جلسه ۲۲ — لایه‌بندی (Layers)", "fa": "جلسه ۲۲ — لایه‌بندی (Layers)", "learn": "نظم حرفه‌ای نقشه با لایه‌ها.", "cmds": [["LAYER", "LA"]], "steps": ["لایه‌های دیوار، در/پنجره، اندازه، متن، مبلمان را بساز.", "رنگ و ضخامت هر لایه را استاندارد کن.", "خاموش/قفل کردن لایه هنگام ویرایش."], "ex": "پلان پروژه را کامل لایه‌بندی کن.", "stage": "لایه، بلاک و خروجی"}, {"id": "arch-23", "n": 23, "vid": "n2w59V9oNF0", "orig": "جلسه ۲۳ — بلاک‌ها و بلاک پویا", "fa": "جلسه ۲۳ — بلاک‌ها و بلاک پویا", "learn": "در، پنجره و مبلمان را یک بار بساز، همه‌جا استفاده کن.", "cmds": [["BLOCK", "B"], ["INSERT", "I"], ["BEDIT", "BE"]], "steps": ["از یک در، BLOCK بساز و نقطه‌ی مبنا را درست بگیر.", "با INSERT در اندازه‌های مختلف جاگذاری کن.", "بلاک پویا: پارامتر کشش برای عرض‌های مختلف در."], "ex": "بلاک پویای در با عرض قابل تغییر بساز.", "stage": "لایه، بلاک و خروجی"}, {"id": "arch-24", "n": 24, "vid": "MW7q2x5aavw", "orig": "جلسه ۲۴ — Properties (خواص اشیا)", "fa": "جلسه ۲۴ — Properties (خواص اشیا)", "learn": "رنگ، لایه، ضخامت و مقیاس هر شیء.", "cmds": [["PROPERTIES", "Ctrl+1"], ["MATCHPROP", "MA"]], "steps": ["با Ctrl+1 خواص شیء انتخابی را ببین و عوض کن.", "با MA خواص یک شیء را روی بقیه کپی کن."], "ex": "خواص چند دیوار را با Matchprop یکدست کن.", "stage": "لایه، بلاک و خروجی"}, {"id": "arch-25", "n": 25, "vid": "PerrCwb4-6Y", "orig": "جلسه ۲۵ — گروه‌ها (Group)", "fa": "جلسه ۲۵ — گروه‌ها (Group)", "learn": "چند شیء را موقتاً یک دسته کن.", "cmds": [["GROUP", "G"]], "steps": ["مبلمان یک اتاق را Group کن تا با هم جابه‌جا شوند.", "تفاوت Group و Block را بفهم: گروه برای نظم موقت."], "ex": "چیدمان نشیمن را گروه‌بندی و جابه‌جا کن.", "stage": "لایه، بلاک و خروجی"}, {"id": "arch-26", "n": 26, "vid": "QnXWpEAXDxk", "orig": "جلسه ۲۶ — Select Similar و Quick Select", "fa": "جلسه ۲۶ — Select Similar و Quick Select", "learn": "انتخاب هوشمند بر اساس نوع و خواص.", "cmds": [["QSELECT", "—"]], "steps": ["Select Similar همه‌ی اشیای هم‌نوع را می‌گیرد.", "Quick Select با فیلتر لایه/رنگ/نوع انتخاب می‌کند."], "ex": "همه‌ی متن‌های نقشه را یکجا انتخاب و بزرگ کن.", "stage": "لایه، بلاک و خروجی"}, {"id": "arch-27", "n": 27, "vid": "OmyeN7FAqGk", "orig": "جلسه ۲۷ — اندازه‌گیری سریع و مساحت", "fa": "جلسه ۲۷ — اندازه‌گیری سریع و مساحت", "learn": "مساحت فضاها و طول‌ها را سریع بگیر.", "cmds": [["AREA", "AA"], ["DIST", "DI"]], "steps": ["با AA دور فضا را کلیک کن تا مساحت و محیط بدهد.", "مساحت زیربنا را برای هر واحد حساب کن."], "ex": "مساحت همه‌ی فضاهای پلان را جدول کن.", "stage": "لایه، بلاک و خروجی"}, {"id": "arch-28", "n": 28, "vid": "XCJdhmGX6jo", "orig": "جلسه ۲۸ — خروجی و چاپ (Plot)", "fa": "جلسه ۲۸ — خروجی و چاپ (Plot)", "learn": "نقشه را با مقیاس درست چاپ و PDF کن.", "cmds": [["PLOT", "Ctrl+P"], ["LAYOUT", "—"]], "steps": ["در Layout کادر و تایتل‌بلوک بگذار و ویوپورت با مقیاس تنظیم کن.", "ضخامت خط‌ها در چاپ را با Plot Style کنترل کن.", "خروجی PDF بگیر و قبلش Preview چک کن."], "ex": "پلان پروژه را PDF با مقیاس ۱:۱۰۰ خروجی بگیر.", "stage": "لایه، بلاک و خروجی"}]}}};
+const $=s=>document.querySelector(s);
+const faNum=n=>String(n).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const normDigits=s=>String(s??"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+const todayKey=(d=new Date())=>{const p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());};
+const jalali=k=>{try{return new Intl.DateTimeFormat("fa-IR",{day:"numeric",month:"long"}).format(new Date(k+"T12:00:00"));}catch(e){return k;}};
+const jalaliFull=k=>{try{return new Intl.DateTimeFormat("fa-IR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date(k+"T12:00:00"));}catch(e){return k;}};
+let state=null, selYear=2026, mood=3;
+function slugify(n){return n.trim().replace(/\s+/g,"-").toLowerCase();}
+function save(){try{localStorage.setItem("autocad:"+slugify(state.name),JSON.stringify(state));}catch(e){}}
+function load(slug){try{const r=localStorage.getItem("autocad:"+slug);return r?JSON.parse(r):null;}catch(e){return null;}}
+function fresh(name,pin){return {name,pin,track:null,items:{},install:{},days:{},updatedAt:Date.now()};}
+function track(){return DATA.tracks[state.track||"mech"];}
+function itemState(id){return state.items[id]||{status:0,count:0,last:null};}
 function stats(){
-  const days=Object.keys(state.days).sort();
-  const minutes=days.reduce((s,d)=>s+(+state.days[d].minutes||0),0);
-  let streak=0; const cur=new Date(); cur.setHours(12,0,0,0);
-  if(!state.days[todayKey(cur)]) cur.setDate(cur.getDate()-1);
-  while(state.days[todayKey(cur)]){ streak++; cur.setDate(cur.getDate()-1); }
-  const lessons=ALL_ITEMS.filter(it=>it.kind==="lesson"&&itemState(it.id).status===2).length;
-  const projects=ALL_ITEMS.filter(it=>it.kind==="project"&&itemState(it.id).status>=1).length;
-  const score=ALL_ITEMS.reduce((s,it)=>s+itemState(it.id).status,0);
-  const pct=Math.round(score/(ALL_ITEMS.length*2)*100);
-  return {days:days.length,minutes,streak,lessons,projects,pct};
+ const days=Object.keys(state.days).sort();
+ const minutes=days.reduce((s,d)=>s+(+state.days[d].minutes||0),0);
+ let streak=0;const cur=new Date();cur.setHours(12,0,0,0);
+ if(!state.days[todayKey(cur)])cur.setDate(cur.getDate()-1);
+ while(state.days[todayKey(cur)]){streak++;cur.setDate(cur.getDate()-1);}
+ const lessons=track().lessons.filter(l=>itemState(l.id).status===2).length;
+ const pct=Math.round(lessons/track().lessons.length*100);
+ const installs=Object.values(state.install).filter(Boolean).length;
+ return {days:days.length,minutes,streak,lessons,pct,installs};
 }
-function phasePct(phase){
-  const score=phase.items.reduce((s,it)=>s+itemState(it.id).status,0);
-  return Math.round(score/(phase.items.length*2)*100);
+function cmdsHtml(cmds){return '<div class="cmds">'+cmds.map(c=>'<span class="cmd"><b>'+esc(c[0])+'</b> <span>'+esc(c[1])+'</span></span>').join("")+"</div>";}
+function videoHtml(vid,title){
+ return '<div class="vid-box"><div class="vid-actions">'+
+ '<a class="btn ghost" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+vid+'">▶ تماشا در یوتیوب</a>'+
+ '<button class="btn ghost" data-embed="'+vid+'">پخش همین‌جا</button></div>'+
+ '<div data-embedbox="'+vid+'"></div>'+
+ '<div style="font-size:12.5px;color:var(--faint);margin-top:6px" dir="auto">'+esc(title)+'</div></div>';
 }
-const PHASE_ORDER=PHASES.map(p=>p.id);
-function nextItem(){
-  let ids=PHASE_ORDER.slice();
-  const start=state.placement&&state.placement.startPhase;
-  if(start&&ids.includes(start)){
-    const i=ids.indexOf(start);
-    ids=ids.slice(i).concat(ids.slice(0,i));
-  }
-  const order=ids.flatMap(id=>phaseById(id).items);
-  return order.find(it=>itemState(it.id).status===0)
-      || order.find(it=>itemState(it.id).status===1) || null;
+function textHtml(steps,ex){
+ return '<details class="txt"><summary>آموزش متنی — بدون ویدیو هم می‌تونی یاد بگیری</summary><ol>'+
+ steps.map(s=>"<li>"+esc(s)+"</li>").join("")+"</ol>"+
+ (ex?'<div class="exercise"><b>تمرین:</b> '+esc(ex)+"</div>":"")+"</details>";
 }
-function cmdsHtml(it){
-  if(!it.cmds||!it.cmds.length) return "";
-  return '<div class="cmds">'+it.cmds.map(c=>
-    '<span class="cmd"><b>'+esc(c[0])+"</b>"+(c[1]?' <span>'+esc(c[1])+"</span>":"")+"</span>").join("")+"</div>";
+function renderInstall(){
+ const cur=DATA.install.find(i=>i.year===selYear);
+ $("#installBox").innerHTML='<div class="card"><b style="color:var(--amber);font-size:18px">قدم صفر — آموزش نصب اتوکد</b>'+
+ '<p style="color:var(--muted);font-size:14px;margin:6px 0 0">نسخه‌ات رو انتخاب کن؛ ویدیوی نصب همون نسخه و زیرش آموزش متنی قدم‌به‌قدم هست.</p>'+
+ '<div class="year-row">'+DATA.install.map(i=>'<button data-year="'+i.year+'" class="'+(i.year===selYear?"on":"")+(state.install[i.year]?" done":"")+'">'+faNum(i.year)+(state.install[i.year]?" ✓":"")+"</button>").join("")+"</div>"+
+ '<b>نصب اتوکد '+faNum(cur.year)+'</b> <span class="chip cy">ویدیو: '+esc(cur.lang)+"</span>"+
+ '<p style="font-size:14px;color:#C4D2E6;margin:8px 0 0">'+esc(cur.note)+"</p>"+
+ videoHtml(cur.vid,cur.title)+
+ textHtml(cur.steps.concat(cur.vnote?["نکته‌ی این نسخه: "+cur.vnote]:[]),"بعد از نصب، یک فایل جدید باز کن، واحد را Millimeter کن و اولین خطت را بکش.")+
+ '<button class="btn ghost done-btn" data-installdone="'+cur.year+'">'+(state.install[cur.year]?"✓ نصب شده":"نصبش کردم")+"</button></div>";
+ document.querySelectorAll("[data-year]").forEach(b=>b.onclick=()=>{selYear=+b.dataset.year;renderInstall();bindEmbeds();});
+ document.querySelectorAll("[data-installdone]").forEach(b=>b.onclick=()=>{
+   const y=b.dataset.installdone;state.install[y]=!state.install[y];save();renderAll();});
 }
-</script>
-<script>
-"use strict";
-/* ================= خانه ================= */
+function renderTracks(){
+ $("#trackGrid").innerHTML=Object.entries(DATA.tracks).map(([k,t])=>
+  '<button class="track-card'+(state.track===k?" on":"")+'" data-track="'+k+'"><b>'+esc(t.name)+"</b>"+
+  "<span>دوره: "+esc(t.course)+"<br>کانال: "+esc(t.channel)+"<br>"+faNum(t.lessons.length)+" درس ویدیویی · زبان دوره: "+esc(t.lang)+"</span></button>").join("");
+ document.querySelectorAll("[data-track]").forEach(b=>b.onclick=()=>{state.track=b.dataset.track;save();renderAll();});
+ const t=track();
+ $("#courseInfo").innerHTML=state.track?
+  'مسیر فعلی: <b>'+esc(t.name)+'</b> — <a target="_blank" rel="noopener" href="'+t.playlist+'">پلی‌لیست کامل دوره در یوتیوب ←</a>':
+  "هنوز مسیری انتخاب نکردی؛ یکی رو بزن تا درس‌ها بر اساس همون دوره چیده بشن.";
+}
+function nextLesson(){return track().lessons.find(l=>itemState(l.id).status<2);}
 function renderHome(){
-  const st=stats();
-  $("#helloName").textContent="سلام "+state.name;
-  $("#helloDate").textContent=jalaliFull(todayKey());
-  $("#stStreak").textContent=faNum(st.streak);
-  $("#stMinutes").textContent=faNum(st.minutes);
-  $("#stPct").textContent=faNum(st.pct)+"٪";
-  $("#homeBar").style.width=st.pct+"%";
-  const today=state.days[todayKey()];
-  $("#homeSummary").innerHTML=
-    "تا امروز <b>"+faNum(st.lessons)+"</b> درس رو کامل کردی و <b>"+faNum(st.projects)+
-    "</b> پروژه انجام دادی، توی <b>"+faNum(st.days)+"</b> روز تمرین."+
-    (today? "<br>تمرین امروزت ثبت شده: "+faNum(today.minutes)+" دقیقه. آفرین، زنجیره‌ت ادامه داره."
-          : "<br>امروز هنوز تمرینی ثبت نکردی؛ حتی بیست دقیقه کشیدن هم زنجیره رو نگه می‌داره.");
-  const nx=nextItem(), box=$("#nextBox");
-  if(!nx){
-    box.innerHTML='<div class="card" style="text-align:center;padding:28px 20px">'+
-      '<div style="font-size:20px;font-weight:800;color:var(--cyan)">رودمپ رو کامل کردی</div>'+
-      '<p style="color:var(--muted);margin:6px 0 0">حالا پروژه‌ی واقعی بکش و سرعتت رو با میانبرها بالا ببر. این مهارت دیگه مال خودته.</p></div>';
-    return;
-  }
-  const ph=PHASES.find(p=>p.items.some(i=>i.id===nx.id));
-  box.innerHTML=
-   '<div class="card next-card"><div class="next-blue">'+
-     '<svg viewBox="0 0 700 150" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">'+
-     '<circle cx="560" cy="75" r="46" stroke="#38BDF8" stroke-width="2"/>'+
-     '<circle cx="560" cy="75" r="26" stroke="#F5B544" stroke-width="1.6" stroke-dasharray="5 5"/>'+
-     '<path d="M560 8v134M493 75h134" stroke="rgba(120,180,240,.5)" stroke-width="1"/>'+
-     '<rect x="90" y="35" width="180" height="80" stroke="#38BDF8" stroke-width="2"/>'+
-     '<path d="M90 35l180 80M270 35L90 115" stroke="rgba(245,181,68,.65)" stroke-width="1.4"/>'+
-     '<path d="M90 132h180M90 126v12M270 126v12" stroke="#93A5BF" stroke-width="1.4"/>'+
-     '<circle cx="390" cy="75" r="4" fill="#E8EEF7"/></svg></div>'+
-   '<div class="next-body"><div class="kicker">امروز چی کار کنم؟ — قدم بعدی تو</div>'+
-     '<h3>'+esc(nx.fa)+'</h3><div class="en">'+esc(nx.en)+' · ~'+faNum(nx.min)+' دقیقه</div>'+
-     '<p>'+esc(nx.learn)+'</p>'+cmdsHtml(nx)+
-     '<div class="exercise"><b>تمرین عملی:</b> '+esc(nx.ex)+'</div>'+
-     '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
-       '<button class="btn amber" style="width:auto;padding:11px 22px" id="nextDone">انجامش دادم</button>'+
-       '<button class="btn ghost" data-go2="roadmap">دیدن در رودمپ</button>'+
-     '</div><div style="margin-top:12px"><span class="chip cy">'+esc(ph.title)+'</span></div>'+
-   '</div></div>';
-  box.querySelector("[data-go2]").addEventListener("click",()=>goTab("roadmap"));
-  $("#nextDone").addEventListener("click",()=>{
-    const cur=itemState(nx.id);
-    setItem(nx.id,{status:Math.min(2,cur.status+1),count:cur.count+1,last:todayKey()});
-    goTab("log");
-    $("#logWhat").value=nx.id; onWhatChange();
-    if(!$("#logMinutes").value) $("#logMinutes").value=nx.min;
-  });
+ const st=stats();
+ $("#helloName").textContent="سلام "+state.name;
+ $("#helloDate").textContent=jalaliFull(todayKey());
+ $("#stStreak").textContent=faNum(st.streak);
+ $("#stMinutes").textContent=faNum(st.minutes);
+ $("#stPct").textContent=faNum(st.pct)+"٪";
+ const nx=state.track?nextLesson():null;
+ $("#nextBox").innerHTML=!state.track?"":
+  nx?'<div class="card"><span class="chip">امروز چی کار کنم؟</span><h3 style="margin:10px 0 2px">درس '+faNum(nx.n)+" — "+esc(nx.fa)+"</h3>"+
+     '<p style="color:#C4D2E6;font-size:14.5px;margin:6px 0">'+esc(nx.learn)+"</p>"+cmdsHtml(nx.cmds)+
+     '<button class="btn" data-go="roadmap">رفتن به درس</button></div>'
+    :'<div class="card"><b style="color:var(--green)">مسیر کامل شد 🎉</b><p style="color:#C4D2E6">همه‌ی درس‌های این مسیر رو تموم کردی. حالا پروژه‌ی خودت رو بکش یا مسیر دیگه رو شروع کن.</p></div>';
+ document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>goTab(b.dataset.go));
 }
-
-/* ================= رودمپ ================= */
-function itemCard(phase,it,idx){
-  const s=itemState(it.id);
-  const seg=phase.labels.map((lb,i)=>
-    '<button data-id="'+it.id+'" data-st="'+i+'" class="'+(s.status===i?"on s"+i:"")+'">'+lb+'</button>').join("");
-  const meta=[];
-  meta.push("<span>~"+faNum(it.min)+" دقیقه تمرین</span>");
-  if(s.count>0) meta.push("<span>"+faNum(s.count)+" بار تمرین</span>");
-  if(s.last) meta.push("<span>آخرین بار: "+jalali(s.last)+"</span>");
-  return '<div class="item'+(s.status===2?" done":"")+'">'+
-    '<div class="top"><span class="num">'+faNum(idx+1)+'</span>'+
-    '<div><h3>'+esc(it.fa)+'</h3><div class="en">'+esc(it.en)+'</div></div></div>'+
-    '<p class="learn">'+esc(it.learn)+'</p>'+cmdsHtml(it)+
-    '<div class="exercise"><b>تمرین:</b> '+esc(it.ex)+'</div>'+
-    '<div class="seg">'+seg+'</div>'+
-    '<div class="meta">'+meta.join("")+
-      '<span class="count-ctl"><button data-dec="'+it.id+'" aria-label="کم کردن">−</button>'+
-      '<span>تعداد تمرین</span><button data-inc="'+it.id+'" aria-label="اضافه کردن">+</button></span>'+
-    '</div></div>';
+function lessonCard(l){
+ const s=itemState(l.id);
+ const seg=["شروع نکردم","در حال یادگیری","یاد گرفتم"].map((lb,i)=>
+  '<button data-id="'+l.id+'" data-st="'+i+'" class="'+(s.status===i?"on s"+i:"")+'">'+lb+"</button>").join("");
+ return '<div class="item'+(s.status===2?" done":"")+'"><div class="top"><div class="num">'+faNum(l.n)+"</div>"+
+ "<div><h3>"+esc(l.fa)+'</h3><div class="en">'+esc(l.orig)+"</div></div></div>"+
+ '<p class="learn">'+esc(l.learn)+"</p>"+cmdsHtml(l.cmds)+
+ videoHtml(l.vid,l.orig)+textHtml(l.steps,l.ex)+
+ '<div class="seg">'+seg+"</div>"+
+ '<div class="meta"><span>تمرین: '+faNum(s.count)+' بار</span>'+
+ '<span class="count-ctl"><button data-dec="'+l.id+'">−</button><button data-inc="'+l.id+'">+</button></span>'+
+ (s.last?"<span>آخرین بار: "+jalali(s.last)+"</span>":"")+"</div></div>";
 }
 function renderRoadmap(){
-  const nums=["۱","۲","۳","۴","۵","۶"];
-  $("#roadmapBox").innerHTML=PHASES.map((p,pi)=>{
-    const pct=phasePct(p);
-    const quick=pct<100
-      ? '<button class="quick-mark" data-quickmark="'+p.id+'">همه‌ی این مرحله رو بلدم</button>' : "";
-    return '<h2 class="sec"><span class="n">'+nums[pi]+'</span>'+esc(p.title)+'</h2>'+
-      '<p class="sec-sub">'+esc(p.sub)+'</p>'+
-      '<div class="phase-head"><span class="chip cy">'+faNum(p.items.filter(it=>itemState(it.id).status===2).length)+
-        ' از '+faNum(p.items.length)+' کامل</span><span class="pct">'+faNum(pct)+'٪</span></div>'+
-      '<div class="bar phase-bar"><i style="width:'+pct+'%"></i></div>'+quick+
-      p.items.map((it,i)=>itemCard(p,it,i)).join("");
-  }).join("");
-  document.querySelectorAll("[data-quickmark]").forEach(b=>b.addEventListener("click",()=>{
-    const p=phaseById(b.dataset.quickmark);
-    if(!confirm("همه‌ی درس‌های «"+p.title+"» به‌عنوان کامل علامت بخورن؟")) return;
-    p.items.forEach(it=>{ const cur=itemState(it.id);
-      state.items[it.id]={status:2,count:Math.max(1,cur.count),last:cur.last||todayKey()}; });
-    persist(); renderAll();
-  }));
-  document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{
-    const id=b.dataset.id, st=+b.dataset.st, cur=itemState(id);
-    setItem(id,{status:st,last:st>0?todayKey():cur.last,
-                count:st>0&&cur.count===0?1:cur.count});
-  }));
-  document.querySelectorAll("[data-inc]").forEach(b=>b.addEventListener("click",()=>{
-    const cur=itemState(b.dataset.inc);
-    setItem(b.dataset.inc,{count:cur.count+1,last:todayKey(),
-      status:cur.status===0?1:cur.status});
-  }));
-  document.querySelectorAll("[data-dec]").forEach(b=>b.addEventListener("click",()=>{
-    const cur=itemState(b.dataset.dec);
-    setItem(b.dataset.dec,{count:Math.max(0,cur.count-1)});
-  }));
+ if(!state.track){$("#roadmapBox").innerHTML='<div class="card"><b>اول مسیرت رو انتخاب کن</b><p style="color:var(--muted)">از صفحه‌ی خانه مکانیک یا معماری رو بزن تا درس‌های همون دوره اینجا بیان.</p></div>';return;}
+ const t=track();
+ $("#roadmapBox").innerHTML='<h2 class="sec"><span class="n">▶</span> درس‌های '+esc(t.name)+"</h2>"+
+ '<p class="sec-sub">به ترتیب پلی‌لیست «'+esc(t.course)+'» از کانال '+esc(t.channel)+' ('+esc(t.lang)+'). هر درس: ویدیو + آموزش متنی + تمرین.</p>'+
+ t.stages.map(stage=>{
+   const ls=t.lessons.filter(l=>l.stage===stage);
+   const done=ls.filter(l=>itemState(l.id).status===2).length;
+   return '<div class="group-head">'+esc(stage)+" — "+faNum(done)+"/"+faNum(ls.length)+"</div>"+ls.map(lessonCard).join("");
+ }).join("");
+ document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{
+   const id=b.dataset.id,st=+b.dataset.st,cur=itemState(id);
+   state.items[id]={...cur,status:st,last:st>0?todayKey():cur.last};save();renderAll();});
+ document.querySelectorAll("[data-inc]").forEach(b=>b.onclick=()=>{const cur=itemState(b.dataset.inc);
+   state.items[b.dataset.inc]={...cur,count:cur.count+1,last:todayKey()};save();renderAll();});
+ document.querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>{const cur=itemState(b.dataset.dec);
+   state.items[b.dataset.dec]={...cur,count:Math.max(0,cur.count-1)};save();renderAll();});
 }
-
-/* ================= ثبت تمرین ================= */
-const MOODS=["خسته","معمولی","خوب","متمرکز","عالی"];
-let moodSel=3;
+function bindEmbeds(){
+ document.querySelectorAll("[data-embed]").forEach(b=>b.onclick=()=>{
+  const box=document.querySelector('[data-embedbox="'+b.dataset.embed+'"]');
+  if(box&&!box.innerHTML)box.innerHTML='<div class="vid-frame" style="margin-top:10px"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/'+b.dataset.embed+'" title="YouTube video" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+ });
+}
 function buildLogOptions(){
-  const sel=$("#logWhat");
-  sel.innerHTML=PHASES.map(p=>'<optgroup label="'+esc(p.title)+'">'+
-    p.items.map(it=>'<option value="'+it.id+'">'+esc(it.fa)+'</option>').join("")+"</optgroup>").join("")+
-    '<option value="free">تمرین آزاد / پروژه‌ی شخصی</option>';
-  $("#moodRow").innerHTML=MOODS.map((m,i)=>{
-    const smile=["M8 16c1.5-1.6 6.5-1.6 8 0","M8.5 15.5h7","M8 14.5c1.5 1.8 6.5 1.8 8 0",
-                 "M7.5 14c1.8 2.6 7.2 2.6 9 0","M7.5 13.5c1.8 3.2 7.2 3.2 9 0"][i];
-    return '<button type="button" data-mood="'+(i+1)+'" class="'+(moodSel===i+1?"on":"")+'">'+
-      '<svg class="face" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">'+
-      '<circle cx="12" cy="12" r="9"/><circle cx="8.6" cy="10" r=".6" fill="currentColor"/><circle cx="15.4" cy="10" r=".6" fill="currentColor"/>'+
-      '<path d="'+smile+'"/></svg>'+m+'</button>';
-  }).join("");
-  document.querySelectorAll("#moodRow button").forEach(b=>b.addEventListener("click",()=>{
-    moodSel=+b.dataset.mood;
-    document.querySelectorAll("#moodRow button").forEach(x=>x.classList.toggle("on",+x.dataset.mood===moodSel));
-  }));
-  const d=$("#logDate"); d.value=todayKey(); d.max=todayKey(); fillLogForm();
+ const sel=$("#logWhat");
+ sel.innerHTML=track().stages.map(stage=>'<optgroup label="'+esc(stage)+'">'+
+  track().lessons.filter(l=>l.stage===stage).map(l=>'<option value="'+l.id+'">درس '+faNum(l.n)+" — "+esc(l.fa)+"</option>").join("")+"</optgroup>").join("")+
+  '<option value="free">تمرین آزاد</option>';
 }
-function onWhatChange(){ $("#logWhatFreeWrap").hidden=$("#logWhat").value!=="free"; }
-$("#logWhat").addEventListener("change",onWhatChange);
-function fillLogForm(){
-  const e=state.days[$("#logDate").value];
-  if(e){ $("#logMinutes").value=e.minutes||"";
-    $("#logWhat").value=ITEM_BY_ID[e.whatId]?e.whatId:"free";
-    $("#logWhatFree").value=ITEM_BY_ID[e.whatId]?"":(e.what||"");
-    moodSel=e.mood||3; $("#logNote").value=e.note||"";
-    document.querySelectorAll("#moodRow button").forEach(x=>x.classList.toggle("on",+x.dataset.mood===moodSel));
-  } else { $("#logMinutes").value=""; $("#logNote").value=""; $("#logWhatFree").value=""; }
-  onWhatChange();
+function renderLog(){
+ buildLogOptions();
+ $("#moodRow").innerHTML=[1,2,3,4,5].map(i=>'<button data-mood="'+i+'" class="'+(mood===i?"on":"")+'">'+faNum(i)+"</button>").join("");
+ document.querySelectorAll("[data-mood]").forEach(b=>b.onclick=()=>{mood=+b.dataset.mood;renderLog();});
+ const days=Object.keys(state.days).sort().reverse();
+ $("#historyBox").innerHTML=days.length?days.map(d=>{const e=state.days[d];
+  return '<div class="hist-item"><div class="d"><b>'+faNum(d.slice(8))+"</b><span>"+jalali(d)+"</span></div>"+
+  '<div><div class="what">'+esc(e.what)+'</div><div class="sub">'+faNum(e.minutes)+" دقیقه · تمرکز "+faNum(e.focus||3)+"/۵"+(e.note?" · "+esc(e.note):"")+"</div></div></div>";}).join("")
+  :'<div class="empty">هنوز تمرینی ثبت نشده. امروز اولین خط رو بکش.</div>';
 }
-$("#logDate").addEventListener("change",fillLogForm);
-$("#logSave").addEventListener("click",()=>{
-  const date=$("#logDate").value||todayKey();
-  const minutes=parseInt(normDigits($("#logMinutes").value),10);
-  const msg=$("#logMsg");
-  if(!minutes||minutes<1){ msg.style.color="var(--red)"; msg.textContent="چند دقیقه تمرین کردی؟ اونو بنویس."; return; }
-  const whatId=$("#logWhat").value;
-  const what=whatId==="free"?($("#logWhatFree").value.trim()||"تمرین آزاد"):ITEM_BY_ID[whatId].fa;
-  state.days[date]={minutes,what,whatId:whatId==="free"?null:whatId,mood:moodSel,
-                    note:$("#logNote").value.trim()};
-  if(whatId!=="free"){ const cur=itemState(whatId);
-    state.items[whatId]={status:Math.max(1,cur.status),count:cur.count+1,last:date}; }
-  persist(); renderAll();
-  msg.style.color="var(--green)";
-  msg.textContent="ثبت شد. "+faNum(minutes)+" دقیقه به مسیرت اضافه شد.";
-});
-function renderHistory(){
-  const dates=Object.keys(state.days).sort().reverse();
-  const box=$("#historyBox");
-  if(!dates.length){ box.innerHTML='<div class="empty">هنوز تمرینی ثبت نشده. اولینش رو امروز بنویس.</div>'; return; }
-  box.innerHTML=dates.slice(0,60).map(d=>{ const e=state.days[d];
-    const parts=jalali(d).split(" ");
-    return '<div class="hist-item"><div class="d"><b>'+esc(parts[0]||"")+'</b><span>'+esc(parts.slice(1).join(" "))+'</span></div>'+
-      '<div><div class="what">'+esc(e.what||"تمرین")+'</div>'+
-      '<div class="sub">'+faNum(e.minutes)+" دقیقه · تمرکز: "+(MOODS[(e.mood||3)-1]||"")+
-      (e.note?" · "+esc(e.note):"")+'</div></div></div>';
-  }).join("");
-}
-
-/* ================= پیشرفت و نشان‌ها ================= */
-function maxStreak(){
-  const set=new Set(Object.keys(state.days)); let best=0;
-  set.forEach(d=>{ const prev=new Date(d+"T12:00:00"); prev.setDate(prev.getDate()-1);
-    if(set.has(todayKey(prev))) return;
-    let len=0; const cur=new Date(d+"T12:00:00");
-    while(set.has(todayKey(cur))){ len++; cur.setDate(cur.getDate()+1); }
-    best=Math.max(best,len); });
-  return best;
-}
-const phaseDone=id=>phaseById(id).items.every(it=>itemState(it.id).status===2);
 const BADGES=[
- {t:"اولین خط",d:"اولین تمرین ثبت شد",ok:s=>s.days>=1},
- {t:"سه روز پیاپی",d:"زنجیره‌ی ۳ روزه",ok:()=>maxStreak()>=3},
- {t:"یک هفته‌ی کامل",d:"زنجیره‌ی ۷ روزه",ok:()=>maxStreak()>=7},
- {t:"محیط رو شناختی",d:"مرحله‌ی اول تموم شد",ok:()=>phaseDone("p1")},
- {t:"ترسیم پایه کامل",d:"مرحله‌ی دوم تموم شد",ok:()=>phaseDone("p2")},
- {t:"دست ویرایشگر",d:"مرحله‌ی سوم تموم شد",ok:()=>phaseDone("p3")},
- {t:"نقشه‌ی خوانا",d:"مرحله‌ی چهارم تموم شد",ok:()=>phaseDone("p4")},
- {t:"اولین پروژه",d:"یک پروژه انجام دادی",ok:s=>s.projects>=1},
- {t:"نقشه‌کش کاربردی",d:"مرحله‌ی پنجم تموم شد",ok:()=>phaseDone("p5")},
- {t:"۱۰۰۰ دقیقه",d:"مجموع تمرین به ۱۰۰۰ دقیقه رسید",ok:s=>s.minutes>=1000},
- {t:"نیمه‌ی راه",d:"پیشرفت رودمپ از ۵۰٪ گذشت",ok:s=>s.pct>=50},
- {t:"حرفه‌ای",d:"مرحله‌ی ششم تموم شد",ok:()=>phaseDone("p6")},
- {t:"رودمپ کامل",d:"همه‌ی مرحله‌ها تموم شد",ok:s=>s.pct>=100}
+ ["اولین خط","اولین تمرین ثبت شد",s=>s.days>=1],
+ ["نصب‌کار","یک نسخه اتوکد نصب شد",s=>s.installs>=1],
+ ["سه روز پیاپی","زنجیره‌ی ۳ روزه",s=>s.streak>=3],
+ ["یک هفته","زنجیره‌ی ۷ روزه",s=>s.streak>=7],
+ ["ده درس","۱۰ درس کامل شد",s=>s.lessons>=10],
+ ["نیمه‌ی راه","۵۰٪ مسیر کامل شد",s=>s.pct>=50],
+ ["صد دقیقه","۱۰۰ دقیقه تمرین",s=>s.minutes>=100],
+ ["پایان مسیر","همه‌ی درس‌های مسیر کامل شد",s=>s.pct>=100],
 ];
-const badgeSvg='<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="26" r="16" fill="rgba(245,181,68,.18)" stroke="#F5B544" stroke-width="2.5"/>'+
- '<circle cx="32" cy="26" r="7" stroke="#38BDF8" stroke-width="2"/>'+
- '<path d="M32 10v9M32 33v9M16 26h9M39 26h9" stroke="#38BDF8" stroke-width="2"/>'+
- '<path d="M24 40l-4 14 12-6 12 6-4-14" fill="#B45309"/></svg>';
 function renderProgress(){
-  const st=stats();
-  $("#pStreak").textContent=faNum(st.streak);
-  $("#pDays").textContent=faNum(st.days);
-  $("#pMinutes").textContent=faNum(st.minutes);
-  $("#pLessons").textContent=faNum(st.lessons);
-  $("#pProjects").textContent=faNum(st.projects);
-  $("#pPct").textContent=faNum(st.pct)+"٪";
-  const today=new Date(); today.setHours(12,0,0,0);
-  const start=new Date(today); start.setDate(start.getDate()-83);
-  start.setDate(start.getDate()-((start.getDay()+1)%7)); /* شروع از شنبه */
-  let cells="";
-  for(let i=0;i<84;i++){ const d=new Date(start); d.setDate(d.getDate()+i);
-    if(d>today){ cells+='<i style="visibility:hidden"></i>'; continue; }
-    const e=state.days[todayKey(d)]; const m=e?+e.minutes||0:0;
-    const lvl=m===0?"":m<15?"l1":m<30?"l2":m<60?"l3":"l4";
-    cells+='<i class="'+lvl+'" title="'+jalali(todayKey(d))+(m?" — "+faNum(m)+" دقیقه":"")+'"></i>';
-  }
-  $("#heatBox").innerHTML=cells;
-  $("#badgeBox").innerHTML=BADGES.map(b=>
-    '<div class="badge'+(b.ok(st)?" got":"")+'">'+badgeSvg+"<b>"+b.t+"</b><span>"+b.d+"</span></div>").join("");
+ const st=stats();
+ $("#pStreak").textContent=faNum(st.streak);$("#pDays").textContent=faNum(st.days);
+ $("#pMinutes").textContent=faNum(st.minutes);$("#pLessons").textContent=faNum(st.lessons);
+ $("#pInstall").textContent=faNum(st.installs);$("#pPct").textContent=faNum(st.pct)+"٪";
+ let cells="";
+ for(let w=11;w>=0;w--)for(let d=6;d>=0;d--){
+  const dt=new Date();dt.setDate(dt.getDate()-(w*7+d));
+  const e=state.days[todayKey(dt)];const m=e?+e.minutes:0;
+  const lvl=m===0?0:m<20?1:m<40?2:m<70?3:4;
+  cells+='<i class="'+(lvl?"l"+lvl:"")+'"></i>';}
+ $("#heatBox").innerHTML=cells;
+ $("#badgeBox").innerHTML=BADGES.map(b=>'<div class="badge'+(b[2](st)?" got":"")+'"><b>'+b[0]+"</b><span>"+b[1]+"</span></div>").join("");
 }
-function renderAll(){ renderHome(); renderRoadmap(); renderHistory(); renderProgress(); }
-
-/* ================= پشتیبان ================= */
-$("#exportBtn").addEventListener("click",()=>{
-  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download="autocad-progress-"+todayKey()+".json";
-  a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
-  $("#backupMsg").textContent="فایل پشتیبان دانلود شد.";
-});
-$("#importBtn").addEventListener("click",()=>$("#importFile").click());
-$("#importFile").addEventListener("change",e=>{
-  const f=e.target.files[0]; if(!f) return;
-  const msg=$("#backupMsg");
-  f.text().then(t=>{
-    const data=JSON.parse(t);
-    if(!data||typeof data!=="object"||!data.items||!data.days) throw new Error("bad");
-    state={...state, items:data.items||{}, days:data.days||{},
-           placement:data.placement||state.placement};
-    persist(); buildLogOptions(); renderAll();
-    msg.style.color="var(--green)"; msg.textContent="پشتیبان وارد شد و پیشرفتت به‌روز شد.";
-  }).catch(()=>{ msg.style.color="var(--red)"; msg.textContent="این فایل پشتیبان معتبر نیست."; });
-  e.target.value="";
-});
-
-/* ================= تست تعیین سطح ================= */
-const PLACE_QS=[
- {key:"exp", q:"تجربه‌ت با اتوکد چقدره؟", type:"single", opts:[
-   ["تازه شروع می‌کنم",0],["چند هفته‌ست تمرین می‌کنم",1],
-   ["چند ماهه نقشه می‌کشم",2],["حرفه‌ای نقشه می‌کشم",3]]},
- {key:"skills", q:"کدوم‌ها رو راحت انجام می‌دی؟", hint:"هرکدوم رو که بلدی انتخاب کن؛ هیچ‌کدوم هم اشکالی نداره.", type:"multi", opts:[
-   ["کشیدن خط و دایره با اندازه‌ی دقیق",1],["مختصات نسبی و قطبی",2],
-   ["Trim و Fillet و Offset",2],["لایه‌بندی نقشه",2],
-   ["اندازه‌گذاری و هاشور",3],["بلوک ساختن",3],
-   ["Layout و چاپ PDF با مقیاس",4],["مدل‌سازی سه‌بعدی",4]]},
- {key:"shortcuts", q:"با میانبرها چقدر کار می‌کنی؟", type:"single", opts:[
-   ["فقط با موس و ریبون",0],["چند میانبر اصلی رو بلدم",1],
-   ["بیشتر فرمان‌ها رو تایپ می‌کنم",2]]},
- {key:"goal", q:"هدفت چیه؟", hint:"می‌تونی چند تا رو انتخاب کنی.", type:"multi", opts:[
-   ["نقشه‌ی قطعات مکانیکی",0],["پلان و معماری",0],
-   ["دانشگاه و درس نقشه‌کشی",0],["کار و پروژه‌ی واقعی",0]]}
-];
-let placeAns={};
-function openPlacement(){
-  placeAns={};
-  const retake=!!state.placement;
-  $("#placeWrap").innerHTML=
-    "<h2>تست تعیین سطح</h2>"+
-    '<p class="place-sub">چند سؤال کوتاه تا مسیر رو از جای درست شروع کنی. صادقانه جواب بده؛ جواب غلطی وجود نداره.</p>'+
-    PLACE_QS.map((q,qi)=>
-      '<div class="q-card"><h3>'+esc(q.q)+"</h3>"+
-      (q.hint?'<p class="hint">'+esc(q.hint)+"</p>":"")+
-      '<div class="opts">'+q.opts.map((o,oi)=>
-        '<button type="button" data-q="'+qi+'" data-o="'+oi+'">'+esc(o[0])+"</button>").join("")+
-      "</div></div>").join("")+
-    '<button class="btn amber" id="placeSubmit">دیدن نتیجه</button>'+
-    '<div class="login-err" id="placeErr"></div>'+
-    '<button class="place-skip" id="placeSkip">'+(retake?"بستن":"فعلاً ردش کن")+"</button>";
-  $("#placement").hidden=false;
-  $("#placement").scrollTop=0;
-  document.querySelectorAll("#placeWrap .opts button").forEach(b=>b.addEventListener("click",()=>{
-    const q=PLACE_QS[+b.dataset.q], oi=+b.dataset.o;
-    if(q.type==="single"){
-      placeAns[q.key]=[oi];
-      b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
-    } else {
-      const arr=placeAns[q.key]||(placeAns[q.key]=[]);
-      const i=arr.indexOf(oi);
-      if(i>=0) arr.splice(i,1); else arr.push(oi);
-      b.classList.toggle("on",i<0);
-    }
-  }));
-  $("#placeSkip").addEventListener("click",()=>{
-    if(!state.placement){
-      state.placement={skipped:true,date:todayKey()};
-      persist();
-    }
-    $("#placement").hidden=true;
-  });
-  $("#placeSubmit").addEventListener("click",submitPlacement);
+function renderAll(){renderInstall();renderTracks();renderHome();renderRoadmap();renderLog();renderProgress();bindEmbeds();}
+function goTab(tab){
+ document.querySelectorAll("section.page").forEach(p=>p.classList.toggle("active",p.id==="page-"+tab));
+ document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-function submitPlacement(){
-  const missing=PLACE_QS.filter(q=>q.type==="single"&&!(placeAns[q.key]||[]).length);
-  if(missing.length){
-    $("#placeErr").textContent="به همه‌ی سؤال‌ها جواب بده تا نتیجه دقیق بشه.";
-    return;
-  }
-  let score=0;
-  const answers={};
-  PLACE_QS.forEach(q=>{
-    const sel=placeAns[q.key]||[];
-    answers[q.key]=sel.map(oi=>q.opts[oi][0]);
-    sel.forEach(oi=>{ score+=q.opts[oi][1]; });
-  });
-  let level,startPhase,explain;
-  if(score>=16){
-    level="پیشرفته"; startPhase="p6";
-    explain="پایه و نقشه‌کشی کاربردی رو بلدی. برو سراغ سه‌بعدی، بلوک پویا و سرعت حرفه‌ای؛ پروژه‌ی نهایی رو هم جدی بگیر.";
-  } else if(score>=11){
-    level="نقشه‌کش در مسیر حرفه‌ای شدن"; startPhase="p5";
-    explain="ابزارها رو بلدی؛ حالا وقتشه نقشه‌ی واقعی بکشی و چاپ کنی. از پروژه‌های کاربردی شروع کن و هرجا کم آوردی برگرد به درسش.";
-  } else if(score>=6){
-    level="در مسیر"; startPhase="p3";
-    explain="کشیدن پایه رو بلدی. از ویرایش و دقت شروع کن تا سرعتت بالا بره، بعد اندازه‌گذاری و بلوک.";
-  } else if(score>=3){
-    level="تازه‌کارِ آشنا با محیط"; startPhase="p2";
-    explain="محیط رو می‌شناسی؛ حالا ترسیم پایه رو اصولی و با میانبر یاد بگیر، درس‌به‌درس با تمرین.";
-  } else {
-    level="تازه‌کار"; startPhase="p1";
-    explain="بهترین شروع، شروع از پایه‌ست: اول محیط و مختصات، بعد کشیدن. چند هفته‌ی دیگه خودت تعجب می‌کنی چقدر جلو رفتی.";
-  }
-  state.placement={answers,score,level,startPhase,date:todayKey()};
-  persist();
-  const startTitle=phaseById(startPhase).title;
-  const earlier=PHASE_ORDER.slice(0,PHASE_ORDER.indexOf(startPhase));
-  $("#placeWrap").innerHTML=
-    '<div class="place-result">'+
-    '<span class="chip cy">نتیجه‌ی تست تعیین سطح</span>'+
-    '<div class="lvl">سطح تو: '+esc(level)+"</div>"+
-    "<p>"+esc(explain)+"</p>"+
-    '<p>نقطه‌ی شروع پیشنهادی: <b style="color:var(--cyan)">'+esc(startTitle)+"</b></p>"+
-    '<div class="place-actions">'+
-      '<button class="btn amber" id="placeStart">از اینجا شروع کن</button>'+
-      (earlier.length
-        ? '<button class="btn ghost" id="placeMark" style="width:100%">مرحله‌های قبلی رو بلدم</button>'+
-          '<button class="place-skip" id="placeKeep">نه، مرحله‌های قبلی باز بمونن</button>'
-        : "")+
-    "</div></div>";
-  $("#placement").scrollTop=0;
-  const close=()=>{ $("#placement").hidden=true; renderAll(); };
-  $("#placeStart").addEventListener("click",()=>{ close(); goTab("roadmap"); });
-  if(earlier.length){
-    $("#placeMark").addEventListener("click",()=>{
-      earlier.forEach(pid=>phaseById(pid).items.forEach(it=>{
-        const cur=itemState(it.id);
-        state.items[it.id]={status:2,count:Math.max(1,cur.count),last:cur.last||todayKey()};
-      }));
-      persist(); close(); goTab("roadmap");
-    });
-    $("#placeKeep").addEventListener("click",close);
-  }
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
+function doLogin(){
+ const name=$("#loginName").value.trim(),pin=normDigits($("#loginPin").value.trim()),err=$("#loginErr");
+ if(!name){err.textContent="اسمت رو بنویس.";return;}
+ if(!/^\d{4}$/.test(pin)){err.textContent="رمز باید چهار رقم باشه.";return;}
+ const existing=load(slugify(name));
+ if(existing&&existing.pin!==pin){err.textContent="رمز اشتباهه.";return;}
+ state=existing||fresh(name,pin);
+ state.items=state.items||{};state.install=state.install||{};state.days=state.days||{};
+ if(!("track" in state))state.track=null;
+ save();
+ try{localStorage.setItem("autocad:lastUser",JSON.stringify({name}));}catch(e){}
+ $("#login").hidden=true;
+ const splash=$("#splash");splash.hidden=false;
+ requestAnimationFrame(()=>splash.classList.add("show"));
+ const close=()=>{if(splash.hidden)return;splash.hidden=true;
+   $("#app").hidden=false;$("#tabBar").hidden=false;document.body.classList.add("entered");renderAll();};
+ splash.onclick=close;setTimeout(close,1600);
 }
-$("#placeBtnHome").addEventListener("click",openPlacement);
-$("#placeBtnProgress").addEventListener("click",openPlacement);
+$("#loginBtn").onclick=doLogin;
+$("#loginPin").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin();});
+(function prefill(){try{const r=JSON.parse(localStorage.getItem("autocad:lastUser")||"null");
+ if(r&&r.name)$("#loginName").value=r.name;}catch(e){}})();
+$("#logWhat").onchange=()=>{$("#logWhatFreeWrap").hidden=$("#logWhat").value!=="free";};
+$("#logSave").onclick=()=>{
+ const date=$("#logDate").value||todayKey();
+ const minutes=parseInt(normDigits($("#logMinutes").value),10);
+ const msg=$("#logMsg");
+ if(!minutes||minutes<=0){msg.style.color="var(--red)";msg.textContent="دقیقه‌ها رو درست وارد کن.";return;}
+ const whatId=$("#logWhat").value;
+ const lesson=track().lessons.find(l=>l.id===whatId);
+ const what=whatId==="free"?($("#logWhatFree").value.trim()||"تمرین آزاد"):("درس "+faNum(lesson.n)+" — "+lesson.fa);
+ state.days[date]={minutes,what,focus:mood,note:$("#logNote").value.trim()};
+ if(lesson){const cur=itemState(lesson.id);
+   state.items[lesson.id]={...cur,count:cur.count+1,last:date,status:Math.max(cur.status,1)};}
+ save();msg.style.color="var(--green)";msg.textContent="ثبت شد. آفرین، زنجیره ادامه داره.";
+ renderAll();
+};
+$("#logDate").value=todayKey();$("#logDate").max=todayKey();
+$("#exportBtn").onclick=()=>{
+ const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="autocad-progress-"+slugify(state.name)+".json";a.click();
+ $("#backupMsg").textContent="پشتیبان دانلود شد.";};
+$("#importBtn").onclick=()=>$("#importFile").click();
+$("#importFile").onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ f.text().then(t=>{try{const data=JSON.parse(t);
+   if(!data||!data.days)throw 0;
+   state={...state,...data,name:state.name,pin:state.pin};save();renderAll();
+   $("#backupMsg").textContent="پشتیبان وارد شد.";
+ }catch(_){$("#backupMsg").textContent="فایل پشتیبان معتبر نیست.";}});};
+$("#logoutBtn").onclick=()=>{
+ try{localStorage.removeItem("autocad:lastUser");}catch(e){}
+ location.reload();};
 </script>
 </body>
 </html>
